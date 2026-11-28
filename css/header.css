@@ -249,6 +249,11 @@
   position: relative;
 }
 
+/* Itens que só existem na gaveta do celular (ex.: Minha conta) */
+.main-nav__item--mobile {
+  display: none;
+}
+
 .nav-pill {
   display: inline-flex;
   align-items: center;
@@ -516,6 +521,10 @@
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+  }
+
+  .main-nav__item--mobile {
+    display: block;
   }
 
   .nav-pill {

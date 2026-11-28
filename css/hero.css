@@ -271,8 +271,10 @@
 }
 
 @media (max-width: 599px) {
+  /* No celular o banner fica mais alto e alinhado à direita, para a mensagem da oferta continuar visível */
   .hero__slide img {
     aspect-ratio: 16 / 9;
+    object-position: right center;
   }
 
   .perks__list {
