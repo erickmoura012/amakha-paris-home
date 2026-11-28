@@ -46,3 +46,28 @@ Medidas do cabeçalho: barra de anúncio 47px de altura, cabeçalho 139px, campo
 
 Commits pequenos, no imperativo e em português, um por "pedaço" entregue:
 `feat:` nova funcionalidade, `style:` só CSS/visual, `fix:` correção, `docs:` README/estudo, `chore:` configuração.
+
+## 7. Cabeçalho e menu (header.css + navigation.js)
+
+**Por que `<button>` e não `<a>` nas categorias?**
+O elemento abre e fecha um painel, não leva a outra página. Botão já vem com Enter/Espaço e foco por teclado. `aria-expanded` avisa ao leitor de tela se o submenu está aberto e `aria-controls` aponta para o painel.
+
+**Como o submenu abre?**
+- CSS: o painel existe sempre no HTML, mas fica com `opacity: 0; visibility: hidden`. A classe `.is-open` no `<li>` o revela com uma transição curta.
+- JS (`navigation.js`): adiciona/remove `.is-open` em três situações: clique no botão, `mouseenter` no item (só no desktop, checado com `matchMedia`) e saída de foco (`focusout`) para fechar quando o Tab passa para o próximo item. `Escape` fecha e devolve o foco ao botão.
+- O `::before` do `.submenu` cria uma "ponte" invisível de 8px: sem ela o mouse "cai" no vão entre a pílula e o painel e o menu fecha.
+
+**Por que `visibility` junto com `opacity`?**
+`opacity: 0` sozinho deixa os links invisíveis mas ainda clicáveis e focáveis. `visibility: hidden` tira isso.
+
+**Gaveta no celular**
+Abaixo de 1024px o `<nav>` recebe `position: fixed` e `transform: translateX(-100%)`. Abrir é só tirar o translate. Usei `transform` em vez de animar `left` porque transform roda na GPU e não força relayout. Enquanto a gaveta está aberta o `body` recebe `overflow: hidden` para a página de trás não rolar.
+
+**`matchMedia` no JS**
+Em vez de ler `window.innerWidth` a cada evento, `window.matchMedia("(min-width: 1024px)")` responde se a media query está ativa. É a mesma regra do CSS, então JS e CSS nunca discordam sobre o que é "desktop".
+
+**Sprite SVG**
+Todos os ícones ficam em `assets/icons/sprite.svg` como `<symbol id="icon-x">`. No HTML: `<svg><use href="assets/icons/sprite.svg#icon-x"></use></svg>`. Com `stroke="currentColor"` o ícone herda a cor do texto, então o hover muda tudo junto.
+
+**`aria-hidden="true"` nos ícones + `.sr-only`**
+Um ícone sozinho não diz nada ao leitor de tela. Escondo o SVG e coloco um texto invisível ("Buscar", "Favoritos", "Abrir carrinho, 0 itens") que só o leitor lê.

@@ -32,6 +32,7 @@ css/
   header.css      -> cabeçalho e navegação
 js/
   main.js         -> ponto de entrada
+  components/     -> um módulo por comportamento (navigation.js, ...)
 assets/           -> imagens, ícones e fontes
 tools/            -> scripts de apoio (não vão para a página)
 docs/             -> anotações de estudo
@@ -39,7 +40,11 @@ docs/             -> anotações de estudo
 
 ## Decisões
 
-_Em construção._
+- **Submenu das categorias**: o Figma não mostra o menu aberto. Optei por um dropdown simples (lista em coluna, sombra leve) que abre com hover, clique e teclado. O gatilho é um `<button aria-expanded>` em vez de link, porque aqui não há páginas de categoria e o botão é a forma acessível de "abrir/fechar" algo.
+- **Conteúdo dos submenus**: usei a árvore de categorias real do site da Amakha Paris para o menu não ficar com links falsos.
+- **Celular e tablet (abaixo de 1024px)**: logo e ícones ficam na primeira linha, a busca ocupa a linha inteira e o menu vira uma gaveta lateral com acordeão. O botão "Minha conta" some nessa faixa (como no site real, o acesso fica dentro do menu).
+- **Ícones**: um único sprite SVG (`assets/icons/sprite.svg`) referenciado por `<use>`. Um arquivo só, cacheado, e a cor segue o texto via `currentColor`.
+- **Fonte**: Poppins pelo Google Fonts com `preconnect`, só nos pesos usados no layout.
 
 ## O que faria com mais tempo
 
