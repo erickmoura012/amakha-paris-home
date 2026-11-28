@@ -5,7 +5,8 @@
     <path d="M19.5 10.5a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
     <path d="M22.67 22.67 19.5 19.5"/>
   </symbol>
-  <!-- O preenchimento do coração vem da variável --icon-fill: "none" por padrão, currentColor quando favoritado -->
+  <!-- O preenchimento do coração vem da variável CSS "icon-fill": none por padrão, currentColor quando favoritado.
+       (comentários XML não aceitam dois hífens seguidos, por isso o nome aparece sem eles aqui) -->
   <symbol id="icon-heart" viewBox="0 0 22 22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
     <path style="fill: var(--icon-fill, none)" d="M11.57 19.08c-.31.11-.83.11-1.14 0C7.77 18.17 1.83 14.38 1.83 7.97c0-2.83 2.28-5.13 5.1-5.13 1.67 0 3.14.81 4.07 2.05a5.07 5.07 0 0 1 4.07-2.05c2.81 0 5.1 2.3 5.1 5.13 0 6.41-5.94 10.2-8.6 11.11Z"/>
   </symbol>
