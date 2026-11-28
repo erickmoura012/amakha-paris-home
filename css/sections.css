@@ -13,7 +13,9 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
-  margin-top: 8px;   /* título 26px + 20px até os cards, como no Figma */
+  /* 20px entre o título e os cards. A margem de 16px do título e esta se fundem
+     (margin collapse), então vale a maior, não a soma. */
+  margin-top: 20px;
 }
 
 .post-card {
