@@ -5,11 +5,12 @@
 // Uso (PowerShell):   $env:FIGMA_TOKEN="seu_token"; node tools/figma-export.mjs
 // Uso (bash):         FIGMA_TOKEN=seu_token node tools/figma-export.mjs
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const FILE_KEY = "b2TxEm7rvvj0ocG48zB4eP";
-const OUT_DIR = new URL("../.figma/", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+const OUT_DIR = fileURLToPath(new URL("../.figma/", import.meta.url));
 const token = process.env.FIGMA_TOKEN;
 
 if (!token) {
@@ -85,7 +86,6 @@ for (const img of images) {
   const type = await download(url, tmpPath);
   const ext = type.includes("png") ? "png" : type.includes("jpeg") ? "jpg" : type.includes("gif") ? "gif" : type.includes("webp") ? "webp" : "bin";
   const finalPath = `${tmpPath}.${ext}`;
-  const { renameSync } = await import("node:fs");
   renameSync(tmpPath, finalPath);
   manifest.push({ ...img, file: `images/${base}.${ext}` });
 }
