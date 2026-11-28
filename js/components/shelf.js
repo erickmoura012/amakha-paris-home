@@ -1,5 +1,5 @@
 // Vitrines: monta os cards a partir do <template> do HTML e dos dados em data/products.js.
-import { shelves } from "../data/products.js";
+import { discountOf, shelves } from "../data/products.js";
 import { formatInstallments, formatPrice } from "../utils/format.js";
 
 const template = document.getElementById("product-card-template");
@@ -16,7 +16,7 @@ export function createProductCard(product) {
   image.src = product.image;
   image.alt = product.name;
 
-  fragment.querySelector(".product-card__discount").textContent = `${product.discount}%`;
+  fragment.querySelector(".product-card__discount").textContent = `${discountOf(product)}%`;
   fragment.querySelector(".product-card__name a").textContent = product.name;
   fragment.querySelector(".product-card__old-price").append(formatPrice(product.oldPrice));
   fragment.querySelector(".product-card__price").append(formatPrice(product.price));
