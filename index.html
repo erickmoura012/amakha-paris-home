@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="css/banners.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/minicart.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -666,6 +667,62 @@
     <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-whatsapp"></use></svg>
     <span class="sr-only">Fale conosco pelo WhatsApp (abre em nova aba)</span>
   </a>
+
+  <!-- Mini cart (carrinho lateral) -->
+  <aside class="minicart" id="minicart" role="dialog" aria-modal="true" aria-labelledby="minicart-titulo" aria-hidden="true">
+    <header class="minicart__header">
+      <h2 class="minicart__title" id="minicart-titulo">Meu carrinho (<span data-cart-count>0</span>)</h2>
+      <button class="minicart__close" type="button" data-cart-close>
+        <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-close"></use></svg>
+        <span class="sr-only">Fechar carrinho</span>
+      </button>
+    </header>
+
+    <div class="minicart__body">
+      <div class="minicart__empty" data-cart-empty>
+        <svg aria-hidden="true" width="48" height="48"><use href="assets/icons/sprite.svg#icon-bag"></use></svg>
+        <p>Seu carrinho está vazio.</p>
+        <button class="button button--ghost" type="button" data-cart-close style="padding-inline: 24px">Continuar comprando</button>
+      </div>
+      <ul class="minicart__items" data-cart-items hidden></ul>
+    </div>
+
+    <footer class="minicart__footer" data-cart-footer hidden>
+      <div class="shipping-progress">
+        <p data-cart-shipping></p>
+        <div class="shipping-progress__track" aria-hidden="true"><div class="shipping-progress__bar" data-cart-shipping-bar></div></div>
+      </div>
+      <p class="minicart__subtotal"><span>Subtotal</span> <span data-cart-subtotal>R$ 0</span></p>
+      <a class="button button--primary" href="#checkout">Finalizar compra</a>
+      <button class="button button--ghost" type="button" data-cart-close>Continuar comprando</button>
+    </footer>
+  </aside>
+  <div class="minicart__backdrop" data-cart-backdrop hidden></div>
+
+  <template id="cart-item-template">
+    <li class="cart-item">
+      <img class="cart-item__image" src="" alt="" width="64" height="64">
+      <div class="cart-item__info">
+        <p class="cart-item__name"></p>
+        <div class="quantity" role="group" aria-label="Quantidade">
+          <button class="quantity__button" type="button" data-cart-decrease>
+            <svg aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-minus"></use></svg>
+            <span class="sr-only">Diminuir quantidade de <span data-product-name></span></span>
+          </button>
+          <span class="quantity__value" data-cart-quantity aria-live="polite">1</span>
+          <button class="quantity__button" type="button" data-cart-increase>
+            <svg aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-plus"></use></svg>
+            <span class="sr-only">Aumentar quantidade de <span data-product-name></span></span>
+          </button>
+        </div>
+        <p class="cart-item__price"></p>
+      </div>
+      <button class="cart-item__remove" type="button" data-cart-remove>
+        <svg aria-hidden="true" width="20" height="20"><use href="assets/icons/sprite.svg#icon-trash"></use></svg>
+        <span class="sr-only">Remover <span data-product-name></span> do carrinho</span>
+      </button>
+    </li>
+  </template>
 
   <!-- Modelo do card de produto: clonado pelo JS para cada item das vitrines -->
   <template id="product-card-template">

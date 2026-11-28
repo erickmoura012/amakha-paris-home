@@ -52,6 +52,11 @@ button {
   cursor: pointer;
 }
 
+/* O atributo hidden vence qualquer display definido nas classes */
+[hidden] {
+  display: none !important;
+}
+
 /* Foco visível apenas para navegação por teclado */
 :focus-visible {
   outline: 2px solid var(--color-yellow);
