@@ -18,34 +18,66 @@ Depois abra `http://localhost:8080` (ou a porta indicada). Abrir o `index.html` 
 
 ## Tecnologias
 
-- **HTML5 semântico**
-- **CSS puro** com variáveis (design tokens) e metodologia BEM nos nomes de classe
-- **JavaScript puro (ES Modules)**, sem bibliotecas
+- **HTML5 semântico**: `header`, `nav`, `main`, `section`, `article`, `footer`, `address`, `template`.
+- **CSS puro** com variáveis (design tokens), nomes de classe no padrão BEM e um arquivo por área da página.
+- **JavaScript puro (ES Modules)**, sem bibliotecas. Um módulo por comportamento.
 
 ## Estrutura
 
 ```
 index.html
 css/
-  tokens.css      -> variáveis de cor, fonte, espaçamento
-  base.css        -> reset e estilos globais
-  header.css      -> cabeçalho e navegação
+  tokens.css        -> variáveis de cor, fonte, espaçamento
+  base.css          -> reset, utilitários (.container, .section, .sr-only)
+  header.css        -> barra de anúncio, cabeçalho, mega menu, gaveta mobile
+  hero.css          -> banner principal, contador, benefícios, botão do WhatsApp
+  product-card.css  -> card de produto
+  shelf.css         -> vitrines (carrossel de cards)
+  banners.css       -> blocos de banners (lançamentos, cronograma, consultor)
+  sections.css      -> blog, causas, redes sociais
+  footer.css        -> newsletter e rodapé
+  minicart.css      -> carrinho lateral
 js/
-  main.js         -> ponto de entrada
-  components/     -> um módulo por comportamento (navigation.js, ...)
-assets/           -> imagens, ícones e fontes
-tools/            -> scripts de apoio (não vão para a página)
-docs/             -> anotações de estudo
+  main.js           -> ponto de entrada: só importa e inicializa os módulos
+  data/products.js  -> catálogo (em um projeto real viria de uma API)
+  utils/format.js   -> formatação de preço e parcelas
+  components/
+    navigation.js   -> mega menu, dropdown de Revenda e gaveta mobile
+    carousel.js     -> carrossel genérico (banner em fade; vitrines em rolagem)
+    countdown.js    -> contador regressivo da oferta
+    shelf.js        -> monta os cards a partir do <template> e do catálogo
+    cart.js         -> estado do carrinho (localStorage + evento cart:change)
+    minicart.js     -> painel lateral do carrinho e botão COMPRAR
+    wishlist.js     -> favoritos
+    newsletter.js   -> validação do formulário
+assets/
+  icons/sprite.svg  -> todos os ícones (vuesax linear, exportados do Figma)
+  images/           -> imagens otimizadas em 2x
+tools/              -> scripts de apoio (não vão para a página)
+docs/estudo.md      -> anotações explicando cada decisão
 ```
 
 ## Decisões
 
-- **Mega menu**: o Figma não mostra o menu aberto, então segui o site real da Amakha Paris: um painel de largura total com colunas de links (ex.: Perfumaria, Corpo e banho, Tamanho, Família olfativa) e um banner à direita. Abre com hover, clique e teclado. O gatilho é um `<button aria-expanded>` em vez de link, porque aqui não há páginas de categoria e o botão é a forma acessível de "abrir/fechar" algo.
-- **Conteúdo dos submenus**: copiado da navegação real do site para o menu não ficar com links falsos.
-- **Celular e tablet (abaixo de 1024px)**: logo e ícones ficam na primeira linha, a busca ocupa a linha inteira e o menu vira uma gaveta lateral com acordeão. O botão "Minha conta" some nessa faixa (como no site real, o acesso fica dentro do menu).
-- **Ícones**: um único sprite SVG (`assets/icons/sprite.svg`) referenciado por `<use>`. Um arquivo só, cacheado, e a cor segue o texto via `currentColor`.
-- **Fonte**: Poppins pelo Google Fonts com `preconnect`, só nos pesos usados no layout.
+- **Sem framework e sem build.** O teste pede uma página só, sem estado complexo. React traria dependências e bundle para resolver um problema que não existe aqui. Sem build, o avaliador abre o código e vê exatamente o que roda no navegador.
+- **Medidas e imagens direto da API do Figma.** Em vez de "chutar" valores olhando o layout, o script `tools/figma-export.mjs` baixa o JSON do arquivo (posições, cores, tipografia de cada camada) e exporta as imagens e os ícones em SVG. Todas as medidas do CSS vêm daí.
+- **Imagens otimizadas em 2x.** As fontes do Figma vinham em até 2566px de largura (24 MB no total). O script `tools/optimize-images.ps1` redimensiona para o dobro do tamanho de exibição (telas retina) e comprime. Resultado: cerca de 1,2 MB para a página inteira.
+- **Largura fixa de 1280px centralizada no desktop.** O Figma é um frame de 1280px; acima disso o conteúdo fica centralizado e só os fundos das faixas (barra de anúncio, ofertas, benefícios, causas, rodapé) se estendem.
+- **Mega menu seguindo o site real.** O Figma não mostra o menu aberto, então copiei o padrão do site da Amakha: painel de largura total com colunas de links e banner à direita. O único submenu que o Figma mostra é o de Revenda (card com quatro botões), e esse foi reproduzido exatamente.
+- **Gatilhos de menu são `<button aria-expanded>`**, não links: abrem e fecham um painel. Hover, clique, teclado (Enter, Esc, Tab) e toque funcionam.
+- **Vitrines montadas por JavaScript** a partir de um `<template>` e de um catálogo em `data/products.js`, como uma loja real faria com uma API. Um único card serve para as três vitrines e para o mini cart.
+- **Card de produto:** o Figma mostra o primeiro card com botão COMPRAR e flags ("Cupom com 15%OFF", "Dia do consumidor"); interpretei o botão como estado de hover (ele sobe de baixo da imagem) e as flags como dado do produto (nem todo produto tem cupom). Em telas de toque o botão fica sempre visível.
+- **Carrinho:** estado em módulo próprio, salvo no `localStorage`. Cada mudança dispara o evento `cart:change`; o contador do cabeçalho e o mini cart escutam esse evento sem conhecer um ao outro. O mini cart não existe no Figma; desenhei com as cores e raios do restante da página, com quantidade, remoção, subtotal e barra de progresso para o frete grátis (R$ 199,90, o valor da barra de anúncio).
+- **Contador:** o prazo é calculado na primeira visita (2 dias, 12h, 25min, 45s, os números do layout) e guardado no `localStorage`, para não reiniciar a cada recarga.
+- **Responsivo em três faixas:** desktop (≥ 1024px) igual ao Figma; tablet e celular com menu em gaveta lateral, busca em linha própria, vitrines roláveis com o dedo, grids de banners em 2 e 1 colunas. O banner principal no celular fica alinhado à direita para a mensagem da oferta continuar visível.
+- **Acessibilidade:** link "pular para o conteúdo", `:focus-visible`, texto alternativo em todas as imagens, botões de ícone com texto para leitor de tela, `aria-expanded`/`aria-controls` nos menus, `role="dialog"` com foco preso no mini cart, `prefers-reduced-motion` desliga animações e autoplay.
+- **Ícones em sprite SVG** com `currentColor`: um arquivo, cacheado, e a cor segue o texto.
+- **Fonte Poppins pelo Google Fonts** com `preconnect`, apenas nos pesos usados.
 
 ## O que faria com mais tempo
 
-_Em construção._
+- Converter as imagens para WebP/AVIF (hoje JPEG/PNG) e hospedar a fonte localmente para melhorar ainda mais o Lighthouse.
+- Testes automatizados dos módulos de carrinho, formatação e contador (Vitest) e um teste de ponta a ponta do fluxo de compra (Playwright).
+- Páginas de categoria e produto para os links do menu, e uma busca funcional sobre o catálogo.
+- Banner próprio para celular, em vez de reaproveitar o do desktop.
+- Skeleton de carregamento nas vitrines e imagens dos produtos em `srcset` por densidade.

@@ -1,6 +1,6 @@
 # Caderno de estudo – Teste Wicomm
 
-Anotações para entender (e conseguir explicar) cada decisão do projeto.
+Anotações para entender (e conseguir explicar) cada decisão do projeto. A ordem segue a ordem em que as coisas foram construídas.
 
 ## 1. Por que HTML + CSS puro + JavaScript puro?
 
@@ -12,68 +12,131 @@ Anotações para entender (e conseguir explicar) cada decisão do projeto.
 ## 2. Organização dos arquivos
 
 - `css/tokens.css`: só variáveis. Se a cor do botão mudar, muda em um lugar.
-- `css/base.css`: reset enxuto e regras globais (fonte, foco visível, `.container`, `.sr-only`).
-- Um arquivo CSS por área da página (`header.css`, `product-card.css`, ...). Vários `<link>` carregam em paralelo com HTTP/2; usar `@import` dentro do CSS seria pior porque baixa em cadeia.
-- `js/main.js` só importa e inicializa módulos. Cada comportamento (menu, carrossel, carrinho, contador) vive em seu arquivo.
+- `css/base.css`: reset enxuto e regras globais (fonte, foco visível, `.container`, `.section`, `.sr-only`).
+- Um arquivo CSS por área da página. Vários `<link>` carregam em paralelo com HTTP/2; usar `@import` dentro do CSS seria pior porque baixa em cadeia.
+- `js/main.js` só importa e inicializa módulos. Cada comportamento vive em seu arquivo.
 
 ## 3. Nomes de classe (BEM)
 
 `bloco__elemento--modificador`. Exemplo: `.product-card__price--old`.
 Evita conflito de estilos e deixa claro, só pelo nome, a que componente o elemento pertence.
 
-## 4. Tokens retirados do Figma
+## 4. Como tirei as medidas do Figma
+
+O Figma estava em modo de visualização (sem Dev Mode). Dava para clicar camada por camada e ler o painel de propriedades, mas é lento e não entrega imagens. A alternativa foi a **API REST do Figma**:
+
+- `GET /v1/files/:key` devolve o arquivo inteiro em JSON: cada camada com posição absoluta, tamanho, preenchimentos, bordas, sombras, fonte, peso, tamanho, altura de linha e o texto.
+- `GET /v1/files/:key/images` devolve a URL de cada imagem usada como preenchimento.
+- `GET /v1/images/:key?ids=...&format=svg` exporta camadas vetoriais (ícones, logos) em SVG.
+
+O script `tools/figma-export.mjs` faz os três passos e salva tudo em `.figma/` (fora do git). O token de acesso vai por variável de ambiente, nunca no código. Depois, um script em Python (`.figma/outline.py`, local) percorre o JSON e gera um resumo texto do frame com `nome (x,y largura×altura) fill=... font=...` por linha. Foi dessa lista que saíram todos os números do CSS.
+
+Exemplos do que o JSON revelou e que a olho nu passaria batido:
+- o cabeçalho tem 139px = 15 (cima) + 55 (linha do logo) + 16 (gap) + 36 (menu) + 17 (baixo);
+- as pílulas do menu têm padding 8/18, raio 4 e espaço de 8 entre texto e seta;
+- a barra de anúncio tem cinco elipses claras (#FEC3A7) sobre o pêssego (#F3A07A), reproduzidas com `radial-gradient`;
+- a seção de Revenda é o único submenu desenhado: card 172×192 com quatro botões de 152×40.
+
+## 5. Otimização de imagens
+
+As fontes vieram em 2x (ex.: banner 2566×744, 1,2 MB em PNG). `tools/optimize-images.ps1` usa o `System.Drawing` do Windows (nada para instalar) para:
+1. redimensionar para **o dobro da largura de exibição** (telas retina mostram 2 pixels físicos por pixel CSS; menos que isso fica borrado, mais que isso é desperdício);
+2. salvar foto como JPEG qualidade 82 e imagens com transparência como PNG.
+
+De 24 MB para ~1,2 MB. Todas as imagens têm `width`/`height` no HTML (evita "pulo" de layout, o CLS do Lighthouse) e `loading="lazy"` fora da primeira dobra. O banner principal tem `fetchpriority="high"` porque é o maior elemento visível (LCP).
+
+## 6. Tokens retirados do Figma
 
 | Token | Valor | Onde aparece |
 |---|---|---|
 | Fonte | Poppins | Toda a página |
 | Preto | `#000000` | Textos principais |
-| Gray-2 | `#FAFAFA` | Borda do campo de busca |
-| Gray-3 | `#F5F5F5` | Fundo do campo de busca |
-| Gray-8 | `#595959` | Títulos como "OFERTAS LIMITADAS" |
-| Yellow/Normal | `#FFB802` | Botão de busca, "Minha conta", "Promoções" |
+| Gray-2 | `#FAFAFA` | Pílulas do menu, borda da busca |
+| Gray-3 | `#F5F5F5` | Fundo da busca, benefícios |
+| Gray-8 | `#595959` | "OFERTAS LIMITADAS" e contador |
+| Yellow/Normal | `#FFB802` | Botões e destaques |
 | Pêssego | `#F3A07A` | Barra de anúncio |
+| Cinza do rodapé | `#EEEEEE` | Rodapé e "Nossas causas" |
 
-Medidas do cabeçalho: barra de anúncio 47px de altura, cabeçalho 139px, campo de busca 703×52px com raio 5px, itens do menu Poppins 500 14px.
+Ritmo vertical: as seções têm 32px entre si (o Figma repete esse valor do início ao fim). Título de seção: Poppins 600 20px centralizado, 16px acima do conteúdo.
 
-## 5. Acessibilidade
+## 7. Acessibilidade
 
-- `skip-link` ("Pular para o conteúdo"): primeiro elemento focável, aparece só com Tab. Ajuda quem navega por teclado a não passar por todo o menu.
-- `:focus-visible` em vez de `:focus`: mostra o contorno só para teclado, não para clique do mouse.
-- `.sr-only`: texto que existe para leitor de tela mas não aparece (ex.: nome de um botão que só tem ícone).
-- `prefers-reduced-motion`: desliga animações para quem configurou isso no sistema.
+- `skip-link` ("Pular para o conteúdo"): primeiro elemento focável, aparece só com Tab.
+- `:focus-visible` em vez de `:focus`: contorno só para teclado, não para clique.
+- `.sr-only`: texto que existe para leitor de tela mas não aparece (ex.: "Abrir carrinho, 2 itens").
+- `aria-hidden="true"` nos SVGs decorativos; `alt` descritivo nas imagens que carregam mensagem (banners) e `alt=""` nas puramente decorativas ao lado de um título.
+- `prefers-reduced-motion`: desliga animações e o autoplay do banner.
+- `[hidden] { display: none !important }`: sem isso, uma classe com `display: flex` "vence" o atributo `hidden` e o elemento aparece mesmo escondido. Foi um bug real do mini cart.
 
-## 6. Git
-
-Commits pequenos, no imperativo e em português, um por "pedaço" entregue:
-`feat:` nova funcionalidade, `style:` só CSS/visual, `fix:` correção, `docs:` README/estudo, `chore:` configuração.
-
-## 7. Cabeçalho e menu (header.css + navigation.js)
+## 8. Cabeçalho e menu (header.css + navigation.js)
 
 **Por que `<button>` e não `<a>` nas categorias?**
 O elemento abre e fecha um painel, não leva a outra página. Botão já vem com Enter/Espaço e foco por teclado. `aria-expanded` avisa ao leitor de tela se o submenu está aberto e `aria-controls` aponta para o painel.
 
 **Como o submenu abre?**
 - CSS: o painel existe sempre no HTML, mas fica com `opacity: 0; visibility: hidden`. A classe `.is-open` no `<li>` o revela com uma transição curta.
-- JS (`navigation.js`): adiciona/remove `.is-open` em três situações: clique no botão, `mouseenter` no item (só no desktop, checado com `matchMedia`) e saída de foco (`focusout`) para fechar quando o Tab passa para o próximo item. `Escape` fecha e devolve o foco ao botão.
-- O `::before` do `.submenu` cria uma "ponte" invisível de 8px: sem ela o mouse "cai" no vão entre a pílula e o painel e o menu fecha.
+- JS: adiciona/remove `.is-open` em três situações: clique no botão, `mouseenter` no item (só no desktop, checado com `matchMedia`) e saída de foco (`focusout`) para fechar quando o Tab passa para o próximo item. `Escape` fecha e devolve o foco ao botão.
+- O `::before` do painel cria uma "ponte" invisível de 17px: sem ela o mouse "cai" no vão entre a pílula e o painel e o menu fecha.
 
 **Por que o mega menu ocupa a largura toda?**
-O painel `.megamenu` tem `position: absolute; left: 0; right: 0`. Um elemento absoluto se posiciona em relação ao ancestral mais próximo que tenha `position` diferente de `static`. Esse ancestral é o `<nav class="main-nav">` (que recebeu `position: relative`), e não o `<li>`. Por isso o `<li>` NÃO pode ter `position: relative`, senão o painel ficaria estreito, preso à largura da pílula. Foi exatamente o bug que apareceu na primeira versão.
-
-**Por que `<p>` e não `<h3>` nos títulos das colunas?**
-Títulos de coluna de menu não fazem parte do conteúdo da página. Se fossem `<h3>`, apareceriam no "sumário" que leitores de tela montam a partir dos headings, antes mesmo do `<h1>`. Um `<p>` estilizado resolve o visual sem poluir a estrutura.
+`.megamenu` tem `position: absolute; left: 0; right: 0`. Um elemento absoluto se posiciona em relação ao ancestral mais próximo com `position` diferente de `static`. Esse ancestral é o `<nav>` (`position: relative`), e não o `<li>`. Já o dropdown de Revenda precisa ficar embaixo da própria pílula, então só aquele `<li>` recebe `position: relative`.
 
 **Por que `visibility` junto com `opacity`?**
 `opacity: 0` sozinho deixa os links invisíveis mas ainda clicáveis e focáveis. `visibility: hidden` tira isso.
 
+**Por que `<p>` e não `<h3>` nos títulos das colunas do menu?**
+Títulos de coluna de menu não fazem parte do conteúdo da página. Se fossem `<h3>`, apareceriam no "sumário" que leitores de tela montam a partir dos headings.
+
 **Gaveta no celular**
-Abaixo de 1024px o `<nav>` recebe `position: fixed` e `transform: translateX(-100%)`. Abrir é só tirar o translate. Usei `transform` em vez de animar `left` porque transform roda na GPU e não força relayout. Enquanto a gaveta está aberta o `body` recebe `overflow: hidden` para a página de trás não rolar.
+Abaixo de 1024px o `<nav>` recebe `position: fixed` e `transform: translateX(-100%)`. Abrir é só tirar o translate. `transform` em vez de animar `left` porque roda na GPU e não força relayout. Com a gaveta aberta o `body` recebe `overflow: hidden`.
 
 **`matchMedia` no JS**
-Em vez de ler `window.innerWidth` a cada evento, `window.matchMedia("(min-width: 1024px)")` responde se a media query está ativa. É a mesma regra do CSS, então JS e CSS nunca discordam sobre o que é "desktop".
+`window.matchMedia("(min-width: 1024px)")` responde se a media query está ativa. É a mesma regra do CSS, então JS e CSS nunca discordam sobre o que é "desktop".
 
-**Sprite SVG**
-Todos os ícones ficam em `assets/icons/sprite.svg` como `<symbol id="icon-x">`. No HTML: `<svg><use href="assets/icons/sprite.svg#icon-x"></use></svg>`. Com `stroke="currentColor"` o ícone herda a cor do texto, então o hover muda tudo junto.
+## 9. Carrossel (carousel.js)
 
-**`aria-hidden="true"` nos ícones + `.sr-only`**
-Um ícone sozinho não diz nada ao leitor de tela. Escondo o SVG e coloco um texto invisível ("Buscar", "Favoritos", "Abrir carrinho, 0 itens") que só o leitor lê.
+Um módulo só, com dois modos escolhidos pelo `data-mode`:
+- **fade** (banner): todos os slides ocupam a mesma célula de um `grid` (`grid-area: 1 / 1`); o ativo recebe `.is-active` e os outros ficam com `opacity: 0`.
+- **scroll** (vitrines e Instagram): a faixa é um `overflow-x: auto` com `scroll-snap-type: x mandatory`. As setas chamam `track.scrollTo({ left: página × largura })`. No celular o dedo rola a faixa nativamente, sem JS, e um `scroll` listener só atualiza a bolinha ativa.
+
+Por que `scroll-snap`? O navegador faz o "encaixe" no card mais próximo com física nativa, sem eu calcular posições.
+
+Autoplay: só no banner (`data-autoplay="6000"`). Pausa com mouse em cima, com foco dentro (teclado) e quando a aba fica oculta (`visibilitychange`). Desligado se o usuário prefere menos movimento.
+
+Número de páginas no modo scroll: `ceil((scrollWidth - clientWidth - 2) / clientWidth) + 1`. A tolerância de 2px existe porque 10 cards de 226 + 9 espaços de 9 dá 2341px e a faixa tem 1170px: 2341/1170 = 2,0008, e `ceil` arredondaria para 3 páginas (a terceira com 1px).
+
+## 10. Contador (countdown.js)
+
+- O prazo vem de `data-duration="2d 12h 25m 45s"`, convertido em milissegundos com uma regex. É calculado uma vez e salvo no `localStorage`; nas próximas visitas, continua de onde parou.
+- `setInterval` de 1s chama `render()`, que calcula dias/horas/minutos/segundos com divisão e resto (`%`).
+- `padStart(2, "0")` garante "05" em vez de "5".
+- A animação de "virada" do número é uma classe CSS reaplicada: remover a classe, forçar um reflow com `void element.offsetWidth` e adicionar de novo, senão o navegador não reinicia a animação.
+
+## 11. Card de produto e vitrines (shelf.js)
+
+- O HTML tem um `<template id="product-card-template">`. O conteúdo de um `<template>` não é renderizado nem carrega imagens; o JS clona (`template.content.cloneNode(true)`) e preenche.
+- Por que montar por JS? Três vitrines com os mesmos cards: em HTML estático seriam 30 blocos repetidos. Com dados + template, o card existe uma vez e os dados ficam em `data/products.js`, como viriam de uma API.
+- `Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" })` formata R$ do jeito certo (vírgula, espaço fino). "R$ 320" sem centavos quando o valor é inteiro, como no layout.
+- O botão COMPRAR fica `transform: translateY(100%)` (escondido abaixo da imagem, com `overflow: hidden` no container) e sobe no hover/`focus-within`. Em telas de toque (`@media (hover: none)`) não existe hover, então fica sempre visível.
+- `-webkit-line-clamp: 2` corta o nome em duas linhas com reticências.
+
+**Bug que vale lembrar:** o texto `.sr-only` é `position: absolute`. Dentro do card, seu "ancestral posicionado" era o `.shelf__carousel` (fora da faixa rolável), então esses spans escapavam da faixa e criavam uma barra de rolagem horizontal na página inteira. Solução: `position: relative` no `.product-card`, para o texto invisível ficar contido no card.
+
+## 12. Carrinho (cart.js + minicart.js)
+
+Separação em dois módulos:
+- `cart.js` é o **estado**: um array `{ id, quantity }` salvo no `localStorage`. Expõe `addItem`, `setQuantity`, `removeItem`, `getItems`, `getSubtotal`. Não sabe nada de HTML.
+- `minicart.js` é a **interface**: escuta o evento `cart:change` e redesenha a lista.
+
+Por que um evento (`document.dispatchEvent(new CustomEvent("cart:change"))`)? O contador do cabeçalho, o mini cart e qualquer coisa futura (ex.: um toast) reagem à mudança sem o `cart.js` precisar conhecer nenhum deles. É o padrão observador, com a API nativa do navegador.
+
+Delegação de eventos: os itens do painel são recriados a cada render, então em vez de registrar um clique por botão, registro **um** listener na lista e descubro o alvo com `event.target.closest("button")`. O mesmo vale para os botões COMPRAR dos cards.
+
+Acessibilidade do painel: `role="dialog"`, `aria-modal="true"`, foco vai para o botão de fechar ao abrir e volta ao elemento que abriu ao fechar, Tab fica preso dentro do painel enquanto aberto, Esc fecha.
+
+## 13. Git
+
+Commits pequenos, no imperativo e em português, um por "pedaço" entregue:
+`feat:` nova funcionalidade, `style:` só CSS/visual, `fix:` correção, `docs:` README/estudo, `chore:` configuração.
+`.gitattributes` com `* text=auto eol=lf` para o repositório guardar sempre LF, mesmo editando no Windows.
