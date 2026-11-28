@@ -14,6 +14,7 @@ export function initNavigation() {
   const nav = document.getElementById("menu-principal");
   const items = [...nav.querySelectorAll("[data-nav-item]")];
   const menuToggle = document.querySelector("[data-menu-toggle]");
+  const menuClose = document.querySelector("[data-menu-close]");
   const backdrop = document.querySelector("[data-menu-backdrop]");
 
   const closeAll = (except = null) => {
@@ -75,6 +76,10 @@ export function initNavigation() {
 
   menuToggle.addEventListener("click", () => setDrawerOpen(!nav.classList.contains(OPEN_CLASS)));
   backdrop.addEventListener("click", () => setDrawerOpen(false));
+  menuClose.addEventListener("click", () => {
+    setDrawerOpen(false);
+    menuToggle.focus();
+  });
 
   // Se a janela crescer com a gaveta aberta, limpa o estado
   window.matchMedia(DESKTOP_QUERY).addEventListener("change", (event) => {
