@@ -203,6 +203,13 @@
   text-decoration: underline;
 }
 
+/* Ajuda: no Figma é um bloco único com altura de linha de 194% (27px) e sem quebra de linha */
+.footer-nav__list--tight {
+  gap: 0;
+  line-height: 27px;
+  white-space: nowrap;
+}
+
 .footer-nav__list--contact li {
   display: flex;
   gap: 10px;
@@ -222,8 +229,13 @@
   color: #292632;
 }
 
-.footer-nav__list--contact small {
+.footer-nav__list--contact small,
+.footer-nav__list--contact address {
   font-size: 0.75rem;
+}
+
+.footer-nav__list--contact address strong {
+  font-size: 0.875rem;
 }
 
 /* --- Pagamentos ----------------------------------------------------------- */

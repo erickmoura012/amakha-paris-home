@@ -139,14 +139,14 @@
   font-size: 2rem;
   font-weight: 700;
   font-style: italic;
-  line-height: 1;
+  line-height: 26px;
   text-transform: uppercase;
 }
 
 .offer-bar__subtitle {
   margin-top: 4px;
   font-size: 1rem;
-  line-height: 1.2;
+  line-height: 15px;
 }
 
 /* Contador: 4 blocos de 44px com dois pontos entre eles */
@@ -217,6 +217,7 @@
   display: flex;
   justify-content: center;
   gap: 20px;
+  padding-right: 5px;   /* no Figma o grupo fica 3px à esquerda do centro exato */
   max-width: var(--container-max);
   margin-inline: auto;
   padding: 45px var(--container-gutter);
@@ -228,6 +229,12 @@
   gap: 12px;
   color: #545454;
 }
+
+/* Larguras de cada item no Figma, para as posições baterem */
+.perk:nth-child(1) { width: 129px; }
+.perk:nth-child(2) { width: 130px; }
+.perk:nth-child(3) { width: 137px; }
+.perk:nth-child(4) { width: 128px; }
 
 .perk img {
   flex-shrink: 0;
