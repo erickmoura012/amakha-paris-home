@@ -1,0 +1,8 @@
+# Material bruto exportado do Figma (apenas apoio local)
+.figma/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/
