@@ -166,3 +166,14 @@ O ícone vem de um sprite externo via `<use>`. CSS da página não alcança o in
 ## 17. Banners em WebP
 
 Os três banners novos vieram em WebP de 1,1 MB a 1,4 MB. O `System.Drawing` do Windows não lê WebP, então a recompressão foi feita no próprio navegador: desenhar a imagem em um `<canvas>` de 2560px e exportar com `canvas.toBlob(cb, "image/webp", 0.78)`. É a mesma técnica que um editor de imagens online usa.
+
+## 18. Conferência pixel a pixel (Perfect Pixel)
+
+Com o print do Figma sobreposto no modo Difference, a página tinha o topo alinhado e ia "descendo" até 160px no rodapé. O método: medir com JS o `getBoundingClientRect().top + scrollY` de cada seção e comparar com o `y` do JSON do Figma. Achados que valem lembrar:
+
+- **Grid com imagens esticando**: `grid-template-rows: 1fr 1fr` com `img { height: 100% }` deixou as linhas crescerem. Travar a proporção com `aspect-ratio: 556 / 681` resolveu e ainda evita pulo de layout antes da imagem carregar.
+- **Margens que se fundem (margin collapse)**: a margem de 16px do título e a de 8px do grid abaixo não somam 24, valem 16 (a maior). Para ter 20px de distância, a margem do grid precisou ser 20.
+- **`1fr` não é "um quinto"**: `1fr` equivale a `minmax(auto, 1fr)`, e `auto` respeita o conteúdo mínimo. Um e-mail sem espaços alargou a 4ª coluna do rodapé e empurrou as outras. `repeat(5, minmax(0, 1fr))` força colunas iguais.
+- **Altura de linha padrão arredonda diferente**: 14px × 1,31 = 18,34px por linha; em blocos de várias linhas sobra 1 a 2px por bloco. Onde o layout é apertado (card, blog, rodapé) fixei `line-height` em pixels.
+- **Fonte certa importa na largura**: endereços, telefone, newsletter e "formas de pagamento" usam Inter no Figma. Em Poppins, o texto é mais largo e quebra em uma linha a mais.
+- **O print exportado tem borda**: o frame do Figma tem sombra, então a imagem exportada veio com 4px de margem (1288×5967 em vez de 1280×5959). Na extensão, a origem correta é X = -4 e Y = -4; em 0/0 tudo parece 4px deslocado.

@@ -2,6 +2,7 @@
 :root {
   /* Tipografia */
   --font-base: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-alt: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; /* usada em poucos textos do layout */
 
   /* Cores */
   --color-white: #ffffff;
