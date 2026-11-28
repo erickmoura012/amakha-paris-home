@@ -160,6 +160,9 @@ Carrinho e favoritos têm o mesmo comportamento de abrir/fechar. Em vez de dupli
 - O balão de contagem no cabeçalho usa `hidden` quando é zero. O painel lista os favoritos com botão COMPRAR, que reaproveita o mesmo `data-add-to-cart` dos cards: o `minicart.js` ouve esse clique em qualquer lugar da página.
 - Comprar a partir dos favoritos fecha esse painel antes de abrir o carrinho: `main.js` passa `onBeforeOpen` para o mini cart, porque dois painéis `aria-modal` abertos ao mesmo tempo seria errado.
 
+**Coração preenchido**
+O ícone vem de um sprite externo via `<use>`. CSS da página não alcança o interior desse clone, mas **variáveis CSS são herdadas** e atravessam essa barreira. Por isso o `<path>` do coração tem `style="fill: var(--icon-fill, none)"` e o botão favoritado só define `--icon-fill: currentColor`. Sem a variável, teria que duplicar o ícone ou colocá-lo inline.
+
 ## 17. Banners em WebP
 
 Os três banners novos vieram em WebP de 1,1 MB a 1,4 MB. O `System.Drawing` do Windows não lê WebP, então a recompressão foi feita no próprio navegador: desenhar a imagem em um `<canvas>` de 2560px e exportar com `canvas.toBlob(cb, "image/webp", 0.78)`. É a mesma técnica que um editor de imagens online usa.

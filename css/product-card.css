@@ -89,12 +89,9 @@
   transform: scale(1.1);
 }
 
+/* Favoritado: coração preenchido de preto, como no site */
 .product-card__wishlist[aria-pressed="true"] {
-  color: #e0245e;
-}
-
-.product-card__wishlist[aria-pressed="true"] svg {
-  fill: currentColor;
+  --icon-fill: currentColor;
 }
 
 /* Botão COMPRAR: aparece ao passar o mouse ou focar o card (sempre visível no toque) */
