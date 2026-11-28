@@ -17,10 +17,19 @@ export function initCarousel(root) {
   let current = 0;
   let timer = null;
 
-  // --- Bolinhas: uma por "página" ---
-  // No modo scroll, uma "página" é a largura visível da faixa (tolerância de 2px para arredondamentos)
-  const pageCount = () =>
-    mode === "scroll" ? Math.ceil((track.scrollWidth - track.clientWidth - 2) / track.clientWidth) + 1 : slides.length;
+  // --- Páginas no modo scroll: contadas por itens inteiros, não por largura ---
+  // Ex.: 10 cards, 5 cabem por vez -> 2 páginas. Contar por largura dava uma página
+  // "fantasma" de 1px no fim (2341px de conteúdo em uma faixa de 1170px).
+  const gap = () => parseFloat(getComputedStyle(track).columnGap) || 0;
+  const itemsPerPage = () => Math.max(1, Math.floor((track.clientWidth + gap()) / (slides[0].offsetWidth + gap())));
+  const pageCount = () => (mode === "scroll" ? Math.ceil(slides.length / itemsPerPage()) : slides.length);
+
+  // Posição de rolagem em que uma página começa: o início do seu primeiro item
+  const pageOffset = (page) => {
+    const first = slides[Math.min(page * itemsPerPage(), slides.length - 1)];
+    return first.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+  };
+
   const dots = [];
 
   function buildDots() {
@@ -52,7 +61,7 @@ export function initCarousel(root) {
       track.style.transform = `translateX(-${current * 100}%)`;
       slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
     } else {
-      track.scrollTo({ left: current * track.clientWidth, behavior: "smooth" });
+      track.scrollTo({ left: pageOffset(current), behavior: "smooth" });
     }
 
     updateDots();
@@ -73,7 +82,11 @@ export function initCarousel(root) {
     track.addEventListener("scroll", () => {
       clearTimeout(scrollTimeout);
       scrollTimeout = setTimeout(() => {
-        current = Math.round(track.scrollLeft / track.clientWidth);
+        // descobre em que página a rolagem parou (a última pode começar antes de um múltiplo exato)
+        const pages = pageCount();
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+        const pageWidth = itemsPerPage() * (slides[0].offsetWidth + gap());
+        current = atEnd ? pages - 1 : Math.min(pages - 1, Math.round(track.scrollLeft / pageWidth));
         updateDots();
       }, 80);
     });

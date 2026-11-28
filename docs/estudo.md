@@ -104,7 +104,7 @@ Por que `scroll-snap`? O navegador faz o "encaixe" no card mais próximo com fí
 
 Autoplay: só no banner (`data-autoplay="6000"`). Pausa com mouse em cima, com foco dentro (teclado) e quando a aba fica oculta (`visibilitychange`). Desligado se o usuário prefere menos movimento.
 
-Número de páginas no modo scroll: `ceil((scrollWidth - clientWidth - 2) / clientWidth) + 1`. A tolerância de 2px existe porque 10 cards de 226 + 9 espaços de 9 dá 2341px e a faixa tem 1170px: 2341/1170 = 2,0008, e `ceil` arredondaria para 3 páginas (a terceira com 1px).
+Número de páginas no modo scroll: contado por **itens inteiros**, não por largura. `itensPorPágina = floor((larguraDaFaixa + gap) / (larguraDoItem + gap))` e `páginas = ceil(total / itensPorPágina)`. Com 10 cards e 5 por vez, 2 páginas. A primeira versão dividia `scrollWidth / clientWidth` e criava uma terceira página "fantasma" de 1px: a terceira bolinha não tinha para onde rolar e a animação parecia quebrada. Rolar para uma página é rolar até o `offsetLeft` do primeiro item dela, o que também casa com o `scroll-snap`.
 
 ## 10. Contador (countdown.js)
 
