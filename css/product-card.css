@@ -154,6 +154,7 @@
   display: inline-flex;
   align-items: center;
   height: 18px;
+  line-height: 17px;
   padding-inline: 8px;
   border-radius: 4px;
   background: var(--color-black);
@@ -172,6 +173,7 @@
   color: var(--color-yellow);
   font-size: 0.875rem;
   font-weight: 500;
+  line-height: 18px;
   text-transform: uppercase;
 }
 
@@ -181,6 +183,7 @@
   overflow: hidden;
   font-size: 0.875rem;
   font-weight: 500;
+  line-height: 18px;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -205,14 +208,17 @@
 .product-card__old-price {
   font-size: 0.8125rem;
   font-weight: 300;
+  line-height: 17px;
 }
 
 .product-card__price {
   font-size: 0.875rem;
   font-weight: 700;
+  line-height: 18px;
 }
 
 .product-card__installments {
   font-size: 0.875rem;
   font-weight: 300;
+  line-height: 18px;
 }
