@@ -206,10 +206,6 @@
   gap: 28px;
 }
 
-.main-nav__item {
-  position: relative;
-}
-
 .nav-pill {
   display: inline-flex;
   align-items: center;
@@ -259,50 +255,93 @@
   color: #e0a200;
 }
 
-/* Submenu (dropdown no desktop, acordeão no mobile) */
-.submenu {
+/* Mega menu: painel de largura total com colunas de links e um banner.
+   No desktop é um dropdown; no celular vira acordeão dentro da gaveta. */
+.main-nav {
+  position: relative;
+}
+
+.megamenu {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 18px);
   left: 0;
+  right: 0;
   z-index: 10;
-  min-width: 260px;
-  padding: 16px 0;
-  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 32px 24px 36px;
+  border-top: 1px solid var(--color-gray-200);
   background: var(--color-white);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 0.12);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-6px);
   transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base);
 }
 
-/* Ponte invisível para o mouse não "cair" no vão entre a pílula e o submenu */
-.submenu::before {
+/* Ponte invisível para o mouse não "cair" no vão entre a pílula e o painel */
+.megamenu::before {
   content: "";
   position: absolute;
-  top: -8px;
+  top: -18px;
   left: 0;
   right: 0;
-  height: 8px;
+  height: 18px;
 }
 
-.main-nav__item.is-open .submenu {
+.main-nav__item.is-open .megamenu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-.submenu__link {
-  display: block;
-  padding: 8px 24px;
-  font-size: 0.875rem;
-  transition: background var(--transition-fast), padding-left var(--transition-fast);
+.megamenu__columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 48px;
 }
 
-.submenu__link:hover,
-.submenu__link:focus-visible {
-  background: var(--color-gray-200);
-  padding-left: 28px;
+.megamenu__title {
+  margin-bottom: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.megamenu__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.megamenu__link {
+  display: inline-block;
+  font-size: 0.875rem;
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.megamenu__link:hover,
+.megamenu__link:focus-visible {
+  color: #d99c00;
+  transform: translateX(4px);
+}
+
+.megamenu__banner {
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.megamenu__banner img {
+  width: 300px;
+  height: 283px;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.megamenu__banner:hover img {
+  transform: scale(1.03);
 }
 
 .header__backdrop {
@@ -402,19 +441,40 @@
     margin: -8px 0 8px auto;
   }
 
-  .submenu {
+  .megamenu {
     position: static;
     display: none;
-    min-width: 0;
-    padding: 4px 0 8px;
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px 8px 16px;
+    border-top: 0;
     box-shadow: none;
     opacity: 1;
     visibility: visible;
     transform: none;
   }
 
-  .main-nav__item.is-open .submenu {
-    display: block;
+  .main-nav__item.is-open .megamenu {
+    display: flex;
+  }
+
+  .megamenu__columns {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .megamenu__title {
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+    color: var(--color-gray-700);
+  }
+
+  .megamenu__list {
+    gap: 10px;
+  }
+
+  .megamenu__banner {
+    display: none;
   }
 }
 

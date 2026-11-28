@@ -40,8 +40,8 @@ docs/             -> anotações de estudo
 
 ## Decisões
 
-- **Submenu das categorias**: o Figma não mostra o menu aberto. Optei por um dropdown simples (lista em coluna, sombra leve) que abre com hover, clique e teclado. O gatilho é um `<button aria-expanded>` em vez de link, porque aqui não há páginas de categoria e o botão é a forma acessível de "abrir/fechar" algo.
-- **Conteúdo dos submenus**: usei a árvore de categorias real do site da Amakha Paris para o menu não ficar com links falsos.
+- **Mega menu**: o Figma não mostra o menu aberto, então segui o site real da Amakha Paris: um painel de largura total com colunas de links (ex.: Perfumaria, Corpo e banho, Tamanho, Família olfativa) e um banner à direita. Abre com hover, clique e teclado. O gatilho é um `<button aria-expanded>` em vez de link, porque aqui não há páginas de categoria e o botão é a forma acessível de "abrir/fechar" algo.
+- **Conteúdo dos submenus**: copiado da navegação real do site para o menu não ficar com links falsos.
 - **Celular e tablet (abaixo de 1024px)**: logo e ícones ficam na primeira linha, a busca ocupa a linha inteira e o menu vira uma gaveta lateral com acordeão. O botão "Minha conta" some nessa faixa (como no site real, o acesso fica dentro do menu).
 - **Ícones**: um único sprite SVG (`assets/icons/sprite.svg`) referenciado por `<use>`. Um arquivo só, cacheado, e a cor segue o texto via `currentColor`.
 - **Fonte**: Poppins pelo Google Fonts com `preconnect`, só nos pesos usados no layout.

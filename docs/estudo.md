@@ -57,6 +57,12 @@ O elemento abre e fecha um painel, não leva a outra página. Botão já vem com
 - JS (`navigation.js`): adiciona/remove `.is-open` em três situações: clique no botão, `mouseenter` no item (só no desktop, checado com `matchMedia`) e saída de foco (`focusout`) para fechar quando o Tab passa para o próximo item. `Escape` fecha e devolve o foco ao botão.
 - O `::before` do `.submenu` cria uma "ponte" invisível de 8px: sem ela o mouse "cai" no vão entre a pílula e o painel e o menu fecha.
 
+**Por que o mega menu ocupa a largura toda?**
+O painel `.megamenu` tem `position: absolute; left: 0; right: 0`. Um elemento absoluto se posiciona em relação ao ancestral mais próximo que tenha `position` diferente de `static`. Esse ancestral é o `<nav class="main-nav">` (que recebeu `position: relative`), e não o `<li>`. Por isso o `<li>` NÃO pode ter `position: relative`, senão o painel ficaria estreito, preso à largura da pílula. Foi exatamente o bug que apareceu na primeira versão.
+
+**Por que `<p>` e não `<h3>` nos títulos das colunas?**
+Títulos de coluna de menu não fazem parte do conteúdo da página. Se fossem `<h3>`, apareceriam no "sumário" que leitores de tela montam a partir dos headings, antes mesmo do `<h1>`. Um `<p>` estilizado resolve o visual sem poluir a estrutura.
+
 **Por que `visibility` junto com `opacity`?**
 `opacity: 0` sozinho deixa os links invisíveis mas ainda clicáveis e focáveis. `visibility: hidden` tira isso.
 
