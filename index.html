@@ -18,7 +18,167 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <!-- barra de anúncio, cabeçalho e navegação entram aqui -->
+    <div class="announcement">
+      <p class="announcement__text">
+        SEMANA DO <strong>CONSUMIDOR</strong>
+        <svg class="announcement__star" aria-hidden="true" width="14" height="14"><use href="assets/icons/sprite.svg#icon-star"></use></svg>
+      </p>
+      <a class="announcement__badge" href="#frete-gratis">Frete grátis em compras acima de 199,90 R$</a>
+    </div>
+
+    <div class="header container">
+      <div class="header__row">
+        <button class="header__menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-toggle>
+          <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-menu"></use></svg>
+          <span class="sr-only">Abrir menu</span>
+        </button>
+
+        <a class="header__logo" href="/" aria-label="Amakha Paris - página inicial">
+          <img src="assets/images/logo-amakha.svg" alt="" width="107" height="53">
+        </a>
+
+        <form class="search" role="search" action="#" method="get">
+          <label class="sr-only" for="campo-busca">Buscar produtos</label>
+          <input class="search__input" id="campo-busca" type="search" name="q" placeholder="Qual produto você procura?" autocomplete="off">
+          <button class="search__button" type="submit">
+            <svg aria-hidden="true" width="20" height="20"><use href="assets/icons/sprite.svg#icon-search"></use></svg>
+            <span class="sr-only">Buscar</span>
+          </button>
+        </form>
+
+        <a class="account" href="#minha-conta">
+          <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-profile-circle"></use></svg>
+          <span class="account__text">
+            <strong class="account__title">Minha conta</strong>
+            <span class="account__subtitle">Entre ou cadastra-se</span>
+          </span>
+        </a>
+
+        <div class="header__actions">
+          <a class="icon-button" href="#favoritos">
+            <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-heart"></use></svg>
+            <span class="sr-only">Favoritos</span>
+          </a>
+          <button class="icon-button cart-toggle" type="button" aria-controls="minicart" aria-expanded="false" data-cart-toggle>
+            <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-bag"></use></svg>
+            <span class="cart-toggle__count" data-cart-count aria-hidden="true">0</span>
+            <span class="sr-only">Abrir carrinho, <span data-cart-count>0</span> itens</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" id="menu-principal" aria-label="Categorias">
+        <ul class="main-nav__list">
+          <li class="main-nav__item" data-nav-item>
+            <button class="nav-pill" type="button" aria-expanded="false" aria-controls="submenu-perfumaria">
+              Perfumaria
+              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+            </button>
+            <div class="submenu" id="submenu-perfumaria">
+              <ul class="submenu__list">
+                <li><a class="submenu__link" href="#perfume-feminino">Perfume Feminino</a></li>
+                <li><a class="submenu__link" href="#perfume-masculino">Perfume Masculino</a></li>
+                <li><a class="submenu__link" href="#perfume-infantil">Perfume Infantil</a></li>
+                <li><a class="submenu__link" href="#perfume-unissex">Perfume Unissex</a></li>
+                <li><a class="submenu__link" href="#body-splash">Body Splash</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="main-nav__item" data-nav-item>
+            <button class="nav-pill" type="button" aria-expanded="false" aria-controls="submenu-cabelos">
+              Cabelos
+              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+            </button>
+            <div class="submenu" id="submenu-cabelos">
+              <ul class="submenu__list">
+                <li><a class="submenu__link" href="#shampoo">Shampoo</a></li>
+                <li><a class="submenu__link" href="#condicionador">Condicionador</a></li>
+                <li><a class="submenu__link" href="#mascara-capilar">Máscara e Tratamento Capilar</a></li>
+                <li><a class="submenu__link" href="#finalizador">Finalizador de Cabelo</a></li>
+                <li><a class="submenu__link" href="#tonalizante">Tonalizante</a></li>
+                <li><a class="submenu__link" href="#tinta">Tinta para Cabelo</a></li>
+                <li><a class="submenu__link" href="#transformacao-capilar">Transformação Capilar</a></li>
+                <li><a class="submenu__link" href="#cabelo-infantil">Cabelo Infantil</a></li>
+                <li><a class="submenu__link" href="#cabelo-masculino">Cabelo Masculino</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="main-nav__item" data-nav-item>
+            <button class="nav-pill" type="button" aria-expanded="false" aria-controls="submenu-corpo">
+              Corpo e banho
+              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+            </button>
+            <div class="submenu" id="submenu-corpo">
+              <ul class="submenu__list">
+                <li><a class="submenu__link" href="#creme-hidratante">Creme Hidratante</a></li>
+                <li><a class="submenu__link" href="#desodorante">Desodorante</a></li>
+                <li><a class="submenu__link" href="#esfoliante">Esfoliante Corporal</a></li>
+                <li><a class="submenu__link" href="#cuidado-intimo">Cuidado Íntimo</a></li>
+                <li><a class="submenu__link" href="#gel-massageador">Gel Massageador</a></li>
+                <li><a class="submenu__link" href="#para-homem">Para Homem</a></li>
+                <li><a class="submenu__link" href="#creme-dental">Creme Dental</a></li>
+                <li><a class="submenu__link" href="#sabonete">Sabonete</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="main-nav__item" data-nav-item>
+            <button class="nav-pill" type="button" aria-expanded="false" aria-controls="submenu-rosto">
+              Rosto
+              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+            </button>
+            <div class="submenu" id="submenu-rosto">
+              <ul class="submenu__list">
+                <li><a class="submenu__link" href="#anti-idade">Creme Anti-idade</a></li>
+                <li><a class="submenu__link" href="#clareador">Clareador de Pele</a></li>
+                <li><a class="submenu__link" href="#mascara-facial">Máscara de Limpeza Facial</a></li>
+                <li><a class="submenu__link" href="#sabonete-facial">Sabonete Facial</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="main-nav__item" data-nav-item>
+            <button class="nav-pill" type="button" aria-expanded="false" aria-controls="submenu-nutricional">
+              Nutricional
+              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+            </button>
+            <div class="submenu" id="submenu-nutricional">
+              <ul class="submenu__list">
+                <li><a class="submenu__link" href="#suplemento-alimentar">Suplemento Alimentar</a></li>
+                <li><a class="submenu__link" href="#imunidade">Suplemento para Imunidade</a></li>
+                <li><a class="submenu__link" href="#emagrecer">Suplemento para Emagrecer</a></li>
+                <li><a class="submenu__link" href="#beleza">Suplemento para Beleza</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="main-nav__item" data-nav-item>
+            <button class="nav-pill nav-pill--outline" type="button" aria-expanded="false" aria-controls="submenu-revenda">
+              <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-people"></use></svg>
+              Revenda
+              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+            </button>
+            <div class="submenu" id="submenu-revenda">
+              <ul class="submenu__list">
+                <li><a class="submenu__link" href="#quero-ser-consultor">Quero ser um Consultor</a></li>
+                <li><a class="submenu__link" href="#ja-sou-consultor">Já sou um Consultor</a></li>
+                <li><a class="submenu__link" href="#encontre-consultor">Encontre um Consultor</a></li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="main-nav__item">
+            <a class="nav-pill nav-pill--promo" href="#promocoes">
+              <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-discount"></use></svg>
+              Promoções
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="header__backdrop" data-menu-backdrop hidden></div>
   </header>
 
   <main id="conteudo">

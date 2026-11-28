@@ -1,1 +1,417 @@
-/* Cabeçalho: barra de anúncio, busca, conta e navegação */
+/* ==========================================================================
+   Cabeçalho: barra de anúncio, linha principal (logo, busca, conta, ações)
+   e navegação por categorias com submenu.
+   Medidas do Figma: barra 47px, cabeçalho 139px, busca 703×52, pílulas 36px.
+   ========================================================================== */
+
+.site-header {
+  position: relative;
+  z-index: 50;
+  background: var(--color-white);
+  box-shadow: var(--shadow-header);
+}
+
+/* --- Barra de anúncio ----------------------------------------------------- */
+.announcement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: var(--topbar-height);
+  padding: 8px var(--container-gutter);
+  background: linear-gradient(90deg, #f7bb9c 0%, var(--color-peach) 50%, #f7bb9c 100%);
+  text-align: center;
+}
+
+.announcement__text {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.25rem;
+  font-weight: 300;
+  white-space: nowrap;
+}
+
+.announcement__text strong {
+  font-weight: 600;
+}
+
+.announcement__badge {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 0.625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background var(--transition-fast);
+}
+
+.announcement__badge:hover {
+  background: #333;
+}
+
+/* --- Linha principal ------------------------------------------------------ */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-block: 18px;
+}
+
+.header__row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header__menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-left: -10px;
+}
+
+.header__logo {
+  flex-shrink: 0;
+  margin-right: 40px;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+
+.icon-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  transition: transform var(--transition-fast);
+}
+
+.icon-button:hover {
+  transform: scale(1.08);
+}
+
+.cart-toggle__count {
+  position: absolute;
+  top: -4px;
+  right: -6px;
+  min-width: 14px;
+  height: 14px;
+  padding-inline: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 0.5rem;
+  font-weight: 600;
+  line-height: 14px;
+  text-align: center;
+}
+
+/* --- Busca ---------------------------------------------------------------- */
+.search {
+  display: flex;
+  flex: 1 1 auto;
+  max-width: 703px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--color-gray-100);
+  border-radius: var(--radius-sm);
+  background: var(--color-gray-200);
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 24px;
+  border: 0;
+  background: transparent;
+  font-size: 0.875rem;
+}
+
+.search__input::placeholder {
+  color: var(--color-gray-700);
+}
+
+.search__input:focus {
+  outline: none;
+}
+
+.search:focus-within {
+  border-color: var(--color-yellow);
+}
+
+.search__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  background: var(--color-yellow);
+  transition: filter var(--transition-fast);
+}
+
+.search__button:hover {
+  filter: brightness(0.95);
+}
+
+/* --- Minha conta ---------------------------------------------------------- */
+.account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 8px 18px;
+  border-radius: 4px;
+  background: var(--color-yellow);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  transition: filter var(--transition-fast);
+}
+
+.account:hover {
+  filter: brightness(0.95);
+}
+
+.account__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.account__title {
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.account__subtitle {
+  font-weight: 400;
+}
+
+/* --- Navegação ------------------------------------------------------------ */
+.main-nav__list {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.main-nav__item {
+  position: relative;
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 8px 18px;
+  border-radius: 4px;
+  background: var(--color-gray-100);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-pill:hover,
+.nav-pill[aria-expanded="true"] {
+  background: #efefef;
+}
+
+.nav-pill__chevron {
+  transition: transform var(--transition-base);
+}
+
+.nav-pill[aria-expanded="true"] .nav-pill__chevron {
+  transform: rotate(180deg);
+}
+
+.nav-pill--outline {
+  border: 1px solid var(--color-yellow);
+  background: var(--color-white);
+}
+
+.nav-pill--outline:hover,
+.nav-pill--outline[aria-expanded="true"] {
+  background: #fff8e3;
+}
+
+.nav-pill--promo {
+  padding-inline: 0;
+  background: transparent;
+  color: var(--color-yellow);
+}
+
+.nav-pill--promo:hover {
+  background: transparent;
+  color: #e0a200;
+}
+
+/* Submenu (dropdown no desktop, acordeão no mobile) */
+.submenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 10;
+  min-width: 260px;
+  padding: 16px 0;
+  border-radius: 4px;
+  background: var(--color-white);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base);
+}
+
+/* Ponte invisível para o mouse não "cair" no vão entre a pílula e o submenu */
+.submenu::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+
+.main-nav__item.is-open .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.submenu__link {
+  display: block;
+  padding: 8px 24px;
+  font-size: 0.875rem;
+  transition: background var(--transition-fast), padding-left var(--transition-fast);
+}
+
+.submenu__link:hover,
+.submenu__link:focus-visible {
+  background: var(--color-gray-200);
+  padding-left: 28px;
+}
+
+.header__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(0 0 0 / 0.4);
+}
+
+/* --- Tablet e celular ----------------------------------------------------- */
+@media (max-width: 1023px) {
+  .announcement__text {
+    font-size: 1rem;
+  }
+
+  .header {
+    gap: 12px;
+    padding-block: 12px;
+  }
+
+  .header__row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header__menu-toggle {
+    display: inline-flex;
+  }
+
+  .header__logo {
+    margin-right: 0;
+  }
+
+  .header__logo img {
+    width: 88px;
+    height: auto;
+  }
+
+  .account {
+    display: none;
+  }
+
+  .search {
+    order: 1;
+    flex-basis: 100%;
+    max-width: none;
+    height: 44px;
+  }
+
+  /* O menu vira uma gaveta lateral */
+  .main-nav {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 60;
+    width: min(320px, 85vw);
+    padding: 24px 16px;
+    overflow-y: auto;
+    background: var(--color-white);
+    transform: translateX(-100%);
+    transition: transform var(--transition-base);
+  }
+
+  .main-nav.is-open {
+    transform: translateX(0);
+  }
+
+  .main-nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .nav-pill {
+    width: 100%;
+    justify-content: space-between;
+    height: auto;
+    min-height: 44px;
+  }
+
+  .nav-pill--promo {
+    padding-inline: 18px;
+  }
+
+  .nav-pill__chevron {
+    margin-left: auto;
+  }
+
+  .submenu {
+    position: static;
+    display: none;
+    min-width: 0;
+    padding: 4px 0 8px;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .main-nav__item.is-open .submenu {
+    display: block;
+  }
+}
+
+@media (max-width: 599px) {
+  .announcement {
+    flex-direction: column;
+    gap: 4px;
+    padding-block: 8px;
+  }
+
+  .announcement__text {
+    font-size: 0.875rem;
+  }
+}
