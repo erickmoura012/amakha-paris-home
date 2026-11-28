@@ -1,6 +1,6 @@
 // Carrossel genérico: setas, bolinhas, teclado, autoplay opcional e arraste por toque.
 // Funciona com dois modos de exibição:
-//  - "fade": um slide por vez (banner principal), alterna a classe .is-active
+//  - "slide": um slide por vez (banner principal); a faixa desliza na horizontal com transform
 //  - "scroll": uma faixa rolável (vitrines), avança uma "página" de itens por vez
 
 export function initCarousel(root) {
@@ -9,7 +9,7 @@ export function initCarousel(root) {
   const prev = root.querySelector("[data-carousel-prev]");
   const next = root.querySelector("[data-carousel-next]");
   const dotsContainer = root.querySelector("[data-carousel-dots]");
-  const mode = root.dataset.mode ?? "fade";
+  const mode = root.dataset.mode ?? "slide";
   const autoplayDelay = Number(root.dataset.autoplay) || 0;
 
   if (slides.length < 2) return;
@@ -48,7 +48,8 @@ export function initCarousel(root) {
     const total = pageCount();
     current = (index + total) % total;
 
-    if (mode === "fade") {
+    if (mode === "slide") {
+      track.style.transform = `translateX(-${current * 100}%)`;
       slides.forEach((slide, i) => slide.classList.toggle("is-active", i === current));
     } else {
       track.scrollTo({ left: current * track.clientWidth, behavior: "smooth" });
@@ -79,11 +80,11 @@ export function initCarousel(root) {
     window.addEventListener("resize", buildDots);
   }
 
-  // --- Arraste por toque no modo fade ---
+  // --- Arraste por toque no modo slide ---
   let touchStartX = 0;
   root.addEventListener("touchstart", (event) => { touchStartX = event.touches[0].clientX; }, { passive: true });
   root.addEventListener("touchend", (event) => {
-    if (mode !== "fade") return;
+    if (mode !== "slide") return;
     const delta = event.changedTouches[0].clientX - touchStartX;
     if (Math.abs(delta) > 40) goTo(delta < 0 ? current + 1 : current - 1, true);
   });

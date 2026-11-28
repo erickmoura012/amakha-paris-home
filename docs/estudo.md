@@ -97,7 +97,7 @@ Abaixo de 1024px o `<nav>` recebe `position: fixed` e `transform: translateX(-10
 ## 9. Carrossel (carousel.js)
 
 Um módulo só, com dois modos escolhidos pelo `data-mode`:
-- **fade** (banner): todos os slides ocupam a mesma célula de um `grid` (`grid-area: 1 / 1`); o ativo recebe `.is-active` e os outros ficam com `opacity: 0`.
+- **slide** (banner): os slides ficam lado a lado em uma faixa `flex`, cada um com `flex: 0 0 100%`. Avançar é aplicar `transform: translateX(-N × 100%)` na faixa, com `transition` de 600ms. Quem recorta o que sobra é o `.hero` (`overflow: hidden`), nunca a própria faixa: se o recorte estivesse nela, ele se moveria junto e a imagem sumiria. Foi um bug real.
 - **scroll** (vitrines e Instagram): a faixa é um `overflow-x: auto` com `scroll-snap-type: x mandatory`. As setas chamam `track.scrollTo({ left: página × largura })`. No celular o dedo rola a faixa nativamente, sem JS, e um `scroll` listener só atualiza a bolinha ativa.
 
 Por que `scroll-snap`? O navegador faz o "encaixe" no card mais próximo com física nativa, sem eu calcular posições.
@@ -111,7 +111,8 @@ Número de páginas no modo scroll: `ceil((scrollWidth - clientWidth - 2) / clie
 - O prazo vem de `data-duration="2d 12h 25m 45s"`, convertido em milissegundos com uma regex. É calculado uma vez e salvo no `localStorage`; nas próximas visitas, continua de onde parou.
 - `setInterval` de 1s chama `render()`, que calcula dias/horas/minutos/segundos com divisão e resto (`%`).
 - `padStart(2, "0")` garante "05" em vez de "5".
-- A animação de "virada" do número é uma classe CSS reaplicada: remover a classe, forçar um reflow com `void element.offsetWidth` e adicionar de novo, senão o navegador não reinicia a animação.
+- Cada algarismo é uma "janela" (`.digit`, 44px de altura, `overflow: hidden`). Quando muda, o novo número é adicionado embaixo do antigo e a pilha recebe `translateY(-100%)` com transição: o antigo sai por cima e o novo entra por baixo, como no layout. No `transitionend`, o antigo é removido e a classe sai (sem transição, para o novo não "voltar").
+- Detalhe importante: entre adicionar o elemento e ligar a classe, o código lê `digit.offsetWidth`. Isso força o navegador a calcular o estilo do número recém-criado parado na posição inicial; sem isso ele já nasceria deslocado e não animaria.
 
 ## 11. Card de produto e vitrines (shelf.js)
 
