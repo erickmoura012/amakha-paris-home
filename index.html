@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="css/banners.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/footer.css">
-  <link rel="stylesheet" href="css/minicart.css">
+  <link rel="stylesheet" href="css/drawer.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -47,13 +47,16 @@
           <img src="assets/images/logo-amakha.svg" alt="" width="108" height="54">
         </a>
 
-        <form class="search" role="search" action="#" method="get">
-          <label class="sr-only" for="campo-busca">Buscar produtos</label>
-          <input class="search__input" id="campo-busca" type="search" name="q" placeholder="Qual produto você procura?" autocomplete="off">
+        <form class="search" role="search" action="#" method="get" data-search>
+          <div class="search__field">
+            <label class="sr-only" for="campo-busca">Buscar produtos</label>
+            <input class="search__input" id="campo-busca" type="search" name="q" placeholder="Qual produto você procura?" autocomplete="off" aria-autocomplete="list" aria-controls="busca-resultados" aria-expanded="false">
+          </div>
           <button class="search__button" type="submit">
             <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-search"></use></svg>
             <span class="sr-only">Buscar</span>
           </button>
+          <div class="search-results" id="busca-resultados" role="listbox" aria-label="Resultados da busca" hidden data-search-results></div>
         </form>
 
         <a class="account" href="#minha-conta">
@@ -65,13 +68,14 @@
         </a>
 
         <div class="header__actions">
-          <a class="icon-button" href="#favoritos">
+          <button class="icon-button" type="button" aria-controls="favoritos" aria-expanded="false" data-wishlist-toggle>
             <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-heart"></use></svg>
-            <span class="sr-only">Favoritos</span>
-          </a>
+            <span class="icon-button__count" data-wishlist-count aria-hidden="true" hidden>0</span>
+            <span class="sr-only">Abrir favoritos, <span data-wishlist-count>0</span> itens</span>
+          </button>
           <button class="icon-button cart-toggle" type="button" aria-controls="minicart" aria-expanded="false" data-cart-toggle>
             <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-bag"></use></svg>
-            <span class="cart-toggle__count" data-cart-count aria-hidden="true">0</span>
+            <span class="icon-button__count" data-cart-count aria-hidden="true">0</span>
             <span class="sr-only">Abrir carrinho, <span data-cart-count>0</span> itens</span>
           </button>
         </div>
@@ -289,19 +293,24 @@
     <!-- Banner principal -->
     <section class="hero" aria-roledescription="carrossel" aria-label="Destaques" data-carousel data-autoplay="6000">
       <div class="hero__slides" data-carousel-track>
-        <div class="hero__slide is-active" data-carousel-slide role="group" aria-roledescription="slide" aria-label="1 de 3">
+        <div class="hero__slide is-active" data-carousel-slide role="group" aria-roledescription="slide" aria-label="1 de 4">
           <a href="#compre-e-ganhe">
             <img src="assets/images/hero/compre-e-ganhe.jpg" alt="Compre um perfume de 100 ml e ganhe um perfume de bolso. Saiba mais." width="1280" height="372" fetchpriority="high">
           </a>
         </div>
-        <div class="hero__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="2 de 3">
-          <a href="#compre-e-ganhe">
-            <img src="assets/images/hero/compre-e-ganhe.jpg" alt="Compre um perfume de 100 ml e ganhe um perfume de bolso. Saiba mais." width="1280" height="372" loading="lazy">
+        <div class="hero__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="2 de 4">
+          <a href="#afiliados">
+            <img src="assets/images/hero/afiliados.webp" alt="Programa de afiliados: seja um afiliado Amakha Paris e ganhe até 18% de comissão. Quero ser afiliado." width="1280" height="372" loading="lazy">
           </a>
         </div>
-        <div class="hero__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="3 de 3">
-          <a href="#compre-e-ganhe">
-            <img src="assets/images/hero/compre-e-ganhe.jpg" alt="Compre um perfume de 100 ml e ganhe um perfume de bolso. Saiba mais." width="1280" height="372" loading="lazy">
+        <div class="hero__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="3 de 4">
+          <a href="#black-friday-mel-capilar">
+            <img src="assets/images/hero/black-friday-mel-capilar.webp" alt="Esquenta Black Friday: kit Nutrição Intensa Mel Capilar de R$ 362,80 por R$ 217,68 com frete grátis. Aproveitar agora." width="1280" height="372" loading="lazy">
+          </a>
+        </div>
+        <div class="hero__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="4 de 4">
+          <a href="#black-friday-kits-layering">
+            <img src="assets/images/hero/black-friday-kits-layering.webp" alt="Esquenta Black Friday: crie sua assinatura com os kits layering, de R$ 87,80 por R$ 57,07. Aproveitar agora." width="1280" height="372" loading="lazy">
           </a>
         </div>
       </div>
@@ -676,35 +685,72 @@
   </a>
 
   <!-- Mini cart (carrinho lateral) -->
-  <aside class="minicart" id="minicart" role="dialog" aria-modal="true" aria-labelledby="minicart-titulo" aria-hidden="true">
-    <header class="minicart__header">
-      <h2 class="minicart__title" id="minicart-titulo">Meu carrinho (<span data-cart-count>0</span>)</h2>
-      <button class="minicart__close" type="button" data-cart-close>
+  <aside class="drawer" id="minicart" role="dialog" aria-modal="true" aria-labelledby="minicart-titulo" aria-hidden="true">
+    <header class="drawer__header">
+      <h2 class="drawer__title" id="minicart-titulo">Meu carrinho (<span data-cart-count>0</span>)</h2>
+      <button class="drawer__close" type="button" data-cart-close>
         <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-close"></use></svg>
         <span class="sr-only">Fechar carrinho</span>
       </button>
     </header>
 
-    <div class="minicart__body">
-      <div class="minicart__empty" data-cart-empty>
+    <div class="drawer__body">
+      <div class="drawer__empty" data-cart-empty>
         <svg aria-hidden="true" width="48" height="48"><use href="assets/icons/sprite.svg#icon-bag"></use></svg>
         <p>Seu carrinho está vazio.</p>
-        <button class="button button--ghost" type="button" data-cart-close style="padding-inline: 24px">Continuar comprando</button>
+        <button class="button button--ghost button--inline" type="button" data-cart-close>Continuar comprando</button>
       </div>
-      <ul class="minicart__items" data-cart-items hidden></ul>
+      <ul class="drawer__items" data-cart-items hidden></ul>
     </div>
 
-    <footer class="minicart__footer" data-cart-footer hidden>
+    <footer class="drawer__footer" data-cart-footer hidden>
       <div class="shipping-progress">
         <p data-cart-shipping></p>
         <div class="shipping-progress__track" aria-hidden="true"><div class="shipping-progress__bar" data-cart-shipping-bar></div></div>
       </div>
-      <p class="minicart__subtotal"><span>Subtotal</span> <span data-cart-subtotal>R$ 0</span></p>
+      <p class="drawer__subtotal"><span>Subtotal</span> <span data-cart-subtotal>R$ 0</span></p>
       <a class="button button--primary" href="#checkout">Finalizar compra</a>
       <button class="button button--ghost" type="button" data-cart-close>Continuar comprando</button>
     </footer>
   </aside>
-  <div class="minicart__backdrop" data-cart-backdrop hidden></div>
+  <div class="drawer__backdrop" data-cart-backdrop hidden></div>
+
+  <!-- Favoritos (painel lateral) -->
+  <aside class="drawer" id="favoritos" role="dialog" aria-modal="true" aria-labelledby="favoritos-titulo" aria-hidden="true">
+    <header class="drawer__header">
+      <h2 class="drawer__title" id="favoritos-titulo">Meus favoritos (<span data-wishlist-count>0</span>)</h2>
+      <button class="drawer__close" type="button" data-wishlist-close>
+        <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-close"></use></svg>
+        <span class="sr-only">Fechar favoritos</span>
+      </button>
+    </header>
+    <div class="drawer__body">
+      <div class="drawer__empty" data-wishlist-empty>
+        <svg aria-hidden="true" width="48" height="48"><use href="assets/icons/sprite.svg#icon-heart"></use></svg>
+        <p>Você ainda não favoritou nenhum produto.<br>Toque no coração dos cards para guardar aqui.</p>
+        <button class="button button--ghost button--inline" type="button" data-wishlist-close>Continuar comprando</button>
+      </div>
+      <ul class="drawer__items" data-wishlist-items hidden></ul>
+    </div>
+  </aside>
+  <div class="drawer__backdrop" data-wishlist-backdrop hidden></div>
+
+  <template id="wishlist-item-template">
+    <li class="cart-item">
+      <img class="cart-item__image" src="" alt="" width="64" height="64">
+      <div class="cart-item__info">
+        <p class="cart-item__name"></p>
+        <p class="cart-item__price"></p>
+        <button class="button button--primary button--small" type="button" data-add-to-cart>
+          Comprar<span class="sr-only">: <span data-product-name></span></span>
+        </button>
+      </div>
+      <button class="cart-item__remove" type="button" data-wishlist-remove>
+        <svg aria-hidden="true" width="20" height="20"><use href="assets/icons/sprite.svg#icon-trash"></use></svg>
+        <span class="sr-only">Remover <span data-product-name></span> dos favoritos</span>
+      </button>
+    </li>
+  </template>
 
   <template id="cart-item-template">
     <li class="cart-item">

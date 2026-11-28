@@ -135,7 +135,7 @@
   transform: scale(1.08);
 }
 
-.cart-toggle__count {
+.icon-button__count {
   position: absolute;
   top: 2px;
   right: -2px;
@@ -151,8 +151,66 @@
   text-align: center;
 }
 
+/* --- Resultados da busca -------------------------------------------------- */
+.search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 8px 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 0.15);
+}
+
+.search-results__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 16px;
+  text-align: left;
+  transition: background var(--transition-fast);
+}
+
+.search-results__item:hover,
+.search-results__item[aria-selected="true"] {
+  background: var(--color-gray-200);
+}
+
+.search-results__item img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.search-results__name {
+  flex: 1;
+  font-size: 0.875rem;
+}
+
+.search-results__name mark {
+  background: #fff1c2;
+  color: inherit;
+}
+
+.search-results__price {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.search-results__empty {
+  padding: 12px 16px;
+  color: var(--color-gray-700);
+  font-size: 0.875rem;
+}
+
 /* --- Busca ---------------------------------------------------------------- */
 .search {
+  position: relative;
   display: flex;
   flex: 1 1 auto;
   max-width: 703px;
@@ -161,6 +219,16 @@
   border-radius: var(--radius-sm);
   background: var(--color-gray-200);
   transition: border-color var(--transition-fast);
+}
+
+/* O botão fica dentro da borda do campo: o "clip" garante o canto arredondado sem sobreposição */
+.search__field {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--radius-sm) - 1px);
 }
 
 .search__input {
@@ -190,8 +258,7 @@
   align-items: center;
   justify-content: center;
   width: 60px;
-  margin: -1px -1px -1px 0;
-  border: 1px solid var(--color-gray-100);
+  height: 100%;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--color-yellow);
   transition: filter var(--transition-fast);

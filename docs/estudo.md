@@ -140,3 +140,25 @@ Acessibilidade do painel: `role="dialog"`, `aria-modal="true"`, foco vai para o 
 Commits pequenos, no imperativo e em português, um por "pedaço" entregue:
 `feat:` nova funcionalidade, `style:` só CSS/visual, `fix:` correção, `docs:` README/estudo, `chore:` configuração.
 `.gitattributes` com `* text=auto eol=lf` para o repositório guardar sempre LF, mesmo editando no Windows.
+
+## 14. Busca ao vivo (search.js)
+
+- A cada `input`, filtra o catálogo por nome. A comparação é feita sem acento e sem maiúsculas: `text.normalize("NFD").replace(/[̀-ͯ]/g, "")` separa as letras dos acentos e apaga os acentos. Assim "romantico" encontra "Romântico".
+- A lista usa `role="listbox"` e cada resultado `role="option"`. O campo tem `aria-controls`, `aria-expanded` e `aria-activedescendant`, que é como um leitor de tela sabe qual opção está "selecionada" enquanto o foco continua no input. Setas sobem e descem, Enter escolhe, Esc fecha.
+- Ao escolher, `card.scrollIntoView({ block: "center" })` rola até o produto e a classe `.is-highlighted` desenha um anel amarelo por 2,5s.
+- O trecho digitado é envolvido em `<mark>` para destacar o que bateu.
+
+## 15. Painel lateral genérico (drawer.js)
+
+Carrinho e favoritos têm o mesmo comportamento de abrir/fechar. Em vez de duplicar, `createDrawer({ id, toggles, backdrop, closeSelector })` devolve `{ open, close, isOpen }` e cuida de: classe `.is-open`, `aria-expanded` nos botões que abrem, `aria-hidden` no painel, travar a rolagem do `body`, prender o Tab dentro e devolver o foco ao elemento que abriu. O CSS também é um só (`drawer.css`); o que muda é o conteúdo.
+
+## 16. Favoritos (wishlist.js)
+
+- Um `Set` de ids salvo no `localStorage`. `Set` porque não aceita repetido e `has/add/delete` deixam o código direto.
+- O mesmo produto aparece em mais de uma vitrine; por isso `render()` percorre **todos** os corações e sincroniza o `aria-pressed` pelo id, em vez de alterar só o botão clicado.
+- O balão de contagem no cabeçalho usa `hidden` quando é zero. O painel lista os favoritos com botão COMPRAR, que reaproveita o mesmo `data-add-to-cart` dos cards: o `minicart.js` ouve esse clique em qualquer lugar da página.
+- Comprar a partir dos favoritos fecha esse painel antes de abrir o carrinho: `main.js` passa `onBeforeOpen` para o mini cart, porque dois painéis `aria-modal` abertos ao mesmo tempo seria errado.
+
+## 17. Banners em WebP
+
+Os três banners novos vieram em WebP de 1,1 MB a 1,4 MB. O `System.Drawing` do Windows não lê WebP, então a recompressão foi feita no próprio navegador: desenhar a imagem em um `<canvas>` de 2560px e exportar com `canvas.toBlob(cb, "image/webp", 0.78)`. É a mesma técnica que um editor de imagens online usa.

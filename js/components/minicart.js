@@ -1,77 +1,33 @@
 // Mini cart (carrinho lateral): abre pelo ícone do cabeçalho ou ao adicionar um produto,
 // lista os itens com controle de quantidade e mostra o subtotal e o progresso do frete grátis.
 import { addItem, getCount, getItems, getSubtotal, removeItem, setQuantity } from "./cart.js";
+import { createDrawer } from "./drawer.js";
 import { formatPrice } from "../utils/format.js";
 
 const FREE_SHIPPING_FROM = 199.9;
-const OPEN_CLASS = "is-open";
 
-export function initMinicart() {
-  const drawer = document.getElementById("minicart");
-  const backdrop = document.querySelector("[data-cart-backdrop]");
-  const list = drawer.querySelector("[data-cart-items]");
-  const empty = drawer.querySelector("[data-cart-empty]");
-  const footer = drawer.querySelector("[data-cart-footer]");
-  const subtotal = drawer.querySelector("[data-cart-subtotal]");
-  const shippingText = drawer.querySelector("[data-cart-shipping]");
-  const shippingBar = drawer.querySelector("[data-cart-shipping-bar]");
-  const toggles = document.querySelectorAll("[data-cart-toggle]");
+export function initMinicart({ onBeforeOpen } = {}) {
+  const drawer = createDrawer({
+    id: "minicart",
+    toggles: document.querySelectorAll("[data-cart-toggle]"),
+    backdrop: document.querySelector("[data-cart-backdrop]"),
+    closeSelector: "[data-cart-close]",
+  });
+  const panel = document.getElementById("minicart");
+  const list = panel.querySelector("[data-cart-items]");
+  const empty = panel.querySelector("[data-cart-empty]");
+  const footer = panel.querySelector("[data-cart-footer]");
+  const subtotal = panel.querySelector("[data-cart-subtotal]");
+  const shippingText = panel.querySelector("[data-cart-shipping]");
+  const shippingBar = panel.querySelector("[data-cart-shipping-bar]");
   const counters = document.querySelectorAll("[data-cart-count]");
   const itemTemplate = document.getElementById("cart-item-template");
-  let lastFocused = null;
-
-  // --- Abrir / fechar ---
-  function open() {
-    lastFocused = document.activeElement;
-    drawer.classList.add(OPEN_CLASS);
-    drawer.setAttribute("aria-hidden", "false");
-    backdrop.hidden = false;
-    toggles.forEach((toggle) => toggle.setAttribute("aria-expanded", "true"));
-    document.body.style.overflow = "hidden";
-    drawer.querySelector("[data-cart-close]").focus();
-  }
-
-  function close() {
-    drawer.classList.remove(OPEN_CLASS);
-    drawer.setAttribute("aria-hidden", "true");
-    backdrop.hidden = true;
-    toggles.forEach((toggle) => toggle.setAttribute("aria-expanded", "false"));
-    document.body.style.overflow = "";
-    lastFocused?.focus();
-  }
-
-  toggles.forEach((toggle) => toggle.addEventListener("click", () => (drawer.classList.contains(OPEN_CLASS) ? close() : open())));
-  backdrop.addEventListener("click", close);
-  drawer.querySelectorAll("[data-cart-close]").forEach((button) => button.addEventListener("click", close));
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && drawer.classList.contains(OPEN_CLASS)) close();
-  });
-
-  // Mantém o Tab dentro do painel enquanto ele está aberto
-  drawer.addEventListener("keydown", (event) => {
-    if (event.key !== "Tab") return;
-    const focusable = [...drawer.querySelectorAll("button, a[href], input")].filter((el) => !el.disabled && el.offsetParent !== null);
-    const first = focusable[0];
-    const last = focusable.at(-1);
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  });
 
   // --- Renderização ---
   function renderItem({ product, quantity }) {
     const fragment = itemTemplate.content.cloneNode(true);
-    const root = fragment.querySelector(".cart-item");
-    root.dataset.productId = product.id;
-
-    const image = fragment.querySelector("img");
-    image.src = product.image;
-    image.alt = "";
-
+    fragment.querySelector(".cart-item").dataset.productId = product.id;
+    fragment.querySelector("img").src = product.image;
     fragment.querySelector(".cart-item__name").textContent = product.name;
     fragment.querySelector(".cart-item__price").textContent = formatPrice(product.price * quantity);
     fragment.querySelector("[data-cart-quantity]").textContent = quantity;
@@ -81,10 +37,9 @@ export function initMinicart() {
 
   function render() {
     const items = getItems();
-    const count = getCount();
     const total = getSubtotal();
 
-    counters.forEach((counter) => { counter.textContent = count; });
+    counters.forEach((counter) => { counter.textContent = getCount(); });
     list.replaceChildren(...items.map(renderItem));
 
     const hasItems = items.length > 0;
@@ -112,7 +67,7 @@ export function initMinicart() {
     if (button.matches("[data-cart-remove]")) removeItem(id);
   });
 
-  // --- Botão COMPRAR dos cards ---
+  // --- Botão COMPRAR (cards das vitrines e lista de favoritos) ---
   document.addEventListener("click", (event) => {
     const button = event.target.closest("[data-add-to-cart]");
     if (!button) return;
@@ -129,9 +84,11 @@ export function initMinicart() {
       label.textContent = original;
     }, 1500);
 
-    open();
+    onBeforeOpen?.();
+    drawer.open();
   });
 
   document.addEventListener("cart:change", render);
   render();
+  return drawer;
 }

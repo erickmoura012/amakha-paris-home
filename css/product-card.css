@@ -23,6 +23,11 @@
   transform: translateY(-2px);
 }
 
+/* Destaque temporário quando o produto é encontrado pela busca */
+.product-card.is-highlighted {
+  box-shadow: 0 0 0 3px var(--color-yellow), 0 4px 12px rgb(0 0 0 / 0.18);
+}
+
 /* --- Área da imagem ------------------------------------------------------- */
 .product-card__media {
   position: relative;

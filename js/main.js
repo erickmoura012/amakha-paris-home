@@ -5,12 +5,17 @@ import { initCountdown } from "./components/countdown.js";
 import { renderShelves } from "./components/shelf.js";
 import { initMinicart } from "./components/minicart.js";
 import { initWishlist } from "./components/wishlist.js";
+import { initSearch } from "./components/search.js";
 import { initNewsletter } from "./components/newsletter.js";
 
 initNavigation();
 renderShelves();   // antes dos carrosséis e dos favoritos: eles precisam dos cards no DOM
 initCarousels();
 initCountdown();
-initMinicart();
-initWishlist();
+
+// Comprar a partir da lista de favoritos fecha esse painel antes de abrir o carrinho
+const wishlist = initWishlist();
+initMinicart({ onBeforeOpen: () => wishlist.isOpen() && wishlist.close() });
+
+initSearch();
 initNewsletter();
