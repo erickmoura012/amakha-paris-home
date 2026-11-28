@@ -29,9 +29,9 @@
   --transition-base: 250ms ease;
 }
 
-/* No desktop o conteúdo ocupa 1166px centralizados (57px de margem em uma tela de 1280px) */
+/* No desktop o conteúdo ocupa 1168px centralizados (56px de margem em uma tela de 1280px) */
 @media (min-width: 1024px) {
   :root {
-    --container-gutter: 57px;
+    --container-gutter: 56px;
   }
 }

@@ -91,6 +91,20 @@ button {
   padding-inline: var(--container-gutter);
 }
 
+/* Seções da home: ritmo vertical de 32px e título centralizado de 20px */
+.section {
+  max-width: var(--container-max);
+  margin: 32px auto 0;
+  padding-inline: var(--container-gutter);
+}
+
+.section-title {
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+}
+
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   *,

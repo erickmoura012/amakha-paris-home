@@ -1,7 +1,8 @@
 /* ==========================================================================
    Cabeçalho: barra de anúncio, linha principal (logo, busca, conta, ações)
-   e navegação por categorias com submenu.
-   Medidas do Figma: barra 47px, cabeçalho 139px, busca 703×52, pílulas 36px.
+   e navegação por categorias.
+   Medidas do Figma: barra 47px, cabeçalho 139px (15 + 55 + 16 + 36 + 17),
+   busca 703×52, pílulas 36px com padding 8/18.
    ========================================================================== */
 
 .site-header {
@@ -13,20 +14,44 @@
 
 /* --- Barra de anúncio ----------------------------------------------------- */
 .announcement {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
   min-height: var(--topbar-height);
-  padding: 8px var(--container-gutter);
-  background: linear-gradient(90deg, #f7bb9c 0%, var(--color-peach) 50%, #f7bb9c 100%);
+  padding: 10px var(--container-gutter);
+  overflow: hidden;
+  background: var(--color-peach);
   text-align: center;
+}
+
+/* Círculos claros decorativos do Figma (5 elipses #FEC3A7), em uma faixa de 1280px centralizada */
+.announcement::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1280px;
+  height: 100%;
+  transform: translateX(-50%);
+  background-image:
+    radial-gradient(circle 76.5px at 102.5px -58.5px, #fec3a7 99%, transparent 100%),
+    radial-gradient(circle 85px at 314px 96px, #fec3a7 99%, transparent 100%),
+    radial-gradient(circle 76.5px at 639.5px -58.5px, #fec3a7 99%, transparent 100%),
+    radial-gradient(circle 85px at 966px 96px, #fec3a7 99%, transparent 100%),
+    radial-gradient(circle 76.5px at 1177.5px -58.5px, #fec3a7 99%, transparent 100%);
+  pointer-events: none;
+}
+
+.announcement > * {
+  position: relative;
 }
 
 .announcement__text {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 1.25rem;
   font-weight: 300;
   white-space: nowrap;
@@ -37,8 +62,12 @@
 }
 
 .announcement__badge {
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding-inline: 12px;
+  border-radius: 4px;
   background: var(--color-black);
   color: var(--color-white);
   font-size: 0.625rem;
@@ -56,14 +85,17 @@
 .header {
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  padding-block: 18px;
+  gap: 16px;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 15px var(--container-gutter) 17px;
 }
 
 .header__row {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 19px;
+  min-height: 55px;
 }
 
 .header__menu-toggle {
@@ -77,14 +109,15 @@
 
 .header__logo {
   flex-shrink: 0;
-  margin-right: 40px;
+  margin-right: 41px;
 }
 
 .header__actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   margin-left: auto;
+  padding-right: 8px;
 }
 
 .icon-button {
@@ -92,8 +125,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   transition: transform var(--transition-fast);
 }
 
@@ -103,8 +137,8 @@
 
 .cart-toggle__count {
   position: absolute;
-  top: -4px;
-  right: -6px;
+  top: 2px;
+  right: -2px;
   min-width: 14px;
   height: 14px;
   padding-inline: 3px;
@@ -123,23 +157,24 @@
   flex: 1 1 auto;
   max-width: 703px;
   height: 52px;
-  overflow: hidden;
   border: 1px solid var(--color-gray-100);
   border-radius: var(--radius-sm);
   background: var(--color-gray-200);
+  transition: border-color var(--transition-fast);
 }
 
 .search__input {
   flex: 1;
   min-width: 0;
-  padding-inline: 24px;
+  padding-inline: 25px;
   border: 0;
   background: transparent;
   font-size: 0.875rem;
+  letter-spacing: 0.2px;
 }
 
 .search__input::placeholder {
-  color: var(--color-gray-700);
+  color: #737373;
 }
 
 .search__input:focus {
@@ -154,7 +189,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
+  width: 60px;
+  margin: -1px -1px -1px 0;
+  border: 1px solid var(--color-gray-100);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   background: var(--color-yellow);
   transition: filter var(--transition-fast);
 }
@@ -187,15 +225,15 @@
 }
 
 .account__title {
-  font-weight: 500;
+  font-weight: 400;
   text-transform: uppercase;
 }
 
-.account__subtitle {
-  font-weight: 400;
+/* --- Navegação ------------------------------------------------------------ */
+.main-nav {
+  position: relative;
 }
 
-/* --- Navegação ------------------------------------------------------------ */
 .main-nav__close {
   display: none;
 }
@@ -203,7 +241,12 @@
 .main-nav__list {
   display: flex;
   align-items: center;
-  gap: 28px;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.main-nav__item--dropdown {
+  position: relative;
 }
 
 .nav-pill {
@@ -227,6 +270,7 @@
 }
 
 .nav-pill__chevron {
+  color: #8c8c8c;
   transition: transform var(--transition-base);
 }
 
@@ -236,34 +280,26 @@
 
 .nav-pill--outline {
   border: 1px solid var(--color-yellow);
-  background: var(--color-white);
 }
 
-.nav-pill--outline:hover,
-.nav-pill--outline[aria-expanded="true"] {
-  background: #fff8e3;
+.nav-pill--outline .nav-pill__chevron {
+  color: var(--color-black);
 }
 
 .nav-pill--promo {
-  padding-inline: 0;
   background: transparent;
   color: var(--color-yellow);
 }
 
 .nav-pill--promo:hover {
-  background: transparent;
-  color: #e0a200;
+  background: #fff8e3;
 }
 
 /* Mega menu: painel de largura total com colunas de links e um banner.
-   No desktop é um dropdown; no celular vira acordeão dentro da gaveta. */
-.main-nav {
-  position: relative;
-}
-
+   O Figma não mostra esse estado; segue o padrão do site real. */
 .megamenu {
   position: absolute;
-  top: calc(100% + 18px);
+  top: calc(100% + 17px);
   left: 0;
   right: 0;
   z-index: 10;
@@ -281,16 +317,18 @@
 }
 
 /* Ponte invisível para o mouse não "cair" no vão entre a pílula e o painel */
-.megamenu::before {
+.megamenu::before,
+.dropdown::before {
   content: "";
   position: absolute;
-  top: -18px;
+  top: -17px;
   left: 0;
   right: 0;
-  height: 18px;
+  height: 17px;
 }
 
-.main-nav__item.is-open .megamenu {
+.main-nav__item.is-open .megamenu,
+.main-nav__item.is-open .dropdown {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
@@ -344,6 +382,53 @@
   transform: scale(1.03);
 }
 
+/* Dropdown de Revenda: este o Figma mostra (card 172×192 com 4 botões de 152×40) */
+.dropdown {
+  position: absolute;
+  top: calc(100% + 17px);
+  left: -13px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 172px;
+  padding: 10px;
+  background: var(--color-white);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity var(--transition-base), transform var(--transition-base), visibility var(--transition-base);
+}
+
+.dropdown__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding-inline: 12px;
+  border-radius: 4px;
+  background: var(--color-gray-200);
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-align: center;
+  transition: background var(--transition-fast);
+}
+
+.dropdown__link:hover,
+.dropdown__link:focus-visible {
+  background: #e9e9e9;
+}
+
+.dropdown__link--primary {
+  background: var(--color-yellow);
+}
+
+.dropdown__link--primary:hover,
+.dropdown__link--primary:focus-visible {
+  background: #e9a800;
+}
+
 .header__backdrop {
   position: fixed;
   inset: 0;
@@ -353,6 +438,10 @@
 
 /* --- Tablet e celular ----------------------------------------------------- */
 @media (max-width: 1023px) {
+  .announcement {
+    gap: 12px;
+  }
+
   .announcement__text {
     font-size: 1rem;
   }
@@ -380,6 +469,10 @@
     height: auto;
   }
 
+  .header__actions {
+    padding-right: 0;
+  }
+
   .account {
     display: none;
   }
@@ -399,7 +492,7 @@
     left: 0;
     z-index: 60;
     width: min(320px, 85vw);
-    padding: 24px 16px;
+    padding: 16px;
     overflow-y: auto;
     background: var(--color-white);
     transform: translateX(-100%);
@@ -410,6 +503,15 @@
     transform: translateX(0);
   }
 
+  .main-nav__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 0 8px auto;
+  }
+
   .main-nav__list {
     flex-direction: column;
     align-items: stretch;
@@ -418,32 +520,20 @@
 
   .nav-pill {
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
     height: auto;
     min-height: 44px;
-  }
-
-  .nav-pill--promo {
-    justify-content: flex-start;
-    padding-inline: 18px;
   }
 
   .nav-pill__chevron {
     margin-left: auto;
   }
 
-  .main-nav__close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    margin: -8px 0 8px auto;
-  }
-
-  .megamenu {
+  .megamenu,
+  .dropdown {
     position: static;
     display: none;
+    width: auto;
     flex-direction: column;
     gap: 16px;
     padding: 12px 8px 16px;
@@ -454,8 +544,13 @@
     transform: none;
   }
 
-  .main-nav__item.is-open .megamenu {
+  .main-nav__item.is-open .megamenu,
+  .main-nav__item.is-open .dropdown {
     display: flex;
+  }
+
+  .dropdown {
+    gap: 4px;
   }
 
   .megamenu__columns {

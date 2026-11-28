@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Topo da home: banner principal, faixa "Ofertas limitadas" com contador
+   e faixa de benefícios da loja.
+   ========================================================================== */
+
+/* --- Hero ----------------------------------------------------------------- */
+.hero {
+  position: relative;
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.hero__slides {
+  display: grid;
+}
+
+/* Todos os slides ocupam a mesma célula; só o ativo fica visível */
+.hero__slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 600ms ease, visibility 600ms ease;
+}
+
+.hero__slide.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero__slide img {
+  width: 100%;
+  aspect-ratio: 1280 / 372;
+  object-fit: cover;
+}
+
+/* Setas: 35×35, preto a 70%, alinhadas às margens do container (56px) */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 0.7);
+  color: var(--color-white);
+  transform: translateY(-50%);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.carousel-arrow:hover {
+  background: rgb(0 0 0 / 0.85);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.carousel-arrow--prev {
+  left: var(--container-gutter);
+}
+
+.carousel-arrow--next {
+  right: var(--container-gutter);
+}
+
+/* Bolinhas: 12px, espaçamento 8px, 21px acima da base do banner */
+.carousel-dots {
+  position: absolute;
+  bottom: 21px;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.carousel-dots__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-white);
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.carousel-dots__dot:hover {
+  transform: scale(1.15);
+}
+
+.carousel-dots__dot[aria-current="true"] {
+  background: var(--color-black);
+}
+
+/* --- Botão flutuante do WhatsApp ----------------------------------------- */
+.whatsapp-button {
+  position: fixed;
+  right: 56px;
+  bottom: 32px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--color-white);
+  border-radius: 50%;
+  background: #0dc143;
+  color: var(--color-white);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+  transition: transform var(--transition-fast);
+}
+
+.whatsapp-button:hover {
+  transform: scale(1.08);
+}
+
+/* --- Faixa "Ofertas limitadas" ------------------------------------------- */
+.offer-bar {
+  background: #f0f0f0;
+}
+
+.offer-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: var(--container-max);
+  min-height: 87px;
+  margin-inline: auto;
+  padding: 10px 65px 10px 58px;
+  color: var(--color-gray-700);
+}
+
+.offer-bar__title {
+  font-size: 2rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.offer-bar__subtitle {
+  margin-top: 4px;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+/* Contador: 4 blocos de 44px com dois pontos entre eles */
+.countdown {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown__unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 44px;
+}
+
+.countdown__value {
+  display: block;
+  height: 44px;
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 44px;
+}
+
+.countdown__value.is-ticking {
+  animation: tick 300ms ease;
+}
+
+@keyframes tick {
+  from {
+    transform: translateY(-6px);
+    opacity: 0.3;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.countdown__label {
+  font-size: 0.375rem;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.countdown__separator {
+  padding-top: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* --- Benefícios da loja --------------------------------------------------- */
+.perks {
+  background: rgb(245 245 245 / 0.96);
+}
+
+.perks__list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: 45px var(--container-gutter);
+}
+
+.perk {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #545454;
+}
+
+.perk img {
+  flex-shrink: 0;
+  width: 33px;
+  height: 33px;
+}
+
+.perk__text {
+  font-size: 0.6875rem;
+  line-height: 1.3;
+}
+
+.perk__text strong {
+  font-weight: 700;
+}
+
+.perk__text small {
+  display: block;
+  font-size: 0.5625rem;
+}
+
+/* --- Tablet e celular ----------------------------------------------------- */
+@media (max-width: 1023px) {
+  .carousel-arrow--prev {
+    left: 16px;
+  }
+
+  .carousel-arrow--next {
+    right: 16px;
+  }
+
+  .whatsapp-button {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .offer-bar__inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .offer-bar__title {
+    font-size: 1.5rem;
+  }
+
+  .perks__list {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 32px;
+    padding: 24px 16px;
+  }
+}
+
+@media (max-width: 599px) {
+  .hero__slide img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .perks__list {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
+  }
+}

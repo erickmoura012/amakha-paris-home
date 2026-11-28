@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/hero.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -21,12 +22,15 @@
     <div class="announcement">
       <p class="announcement__text">
         SEMANA DO <strong>CONSUMIDOR</strong>
-        <svg class="announcement__star" aria-hidden="true" width="14" height="14"><use href="assets/icons/sprite.svg#icon-star"></use></svg>
+        <svg aria-hidden="true" width="14" height="14"><use href="assets/icons/sprite.svg#icon-star"></use></svg>
       </p>
-      <a class="announcement__badge" href="#frete-gratis">Frete grátis em compras acima de 199,90 R$</a>
+      <a class="announcement__badge" href="#frete-gratis">
+        <svg aria-hidden="true" width="14" height="14"><use href="assets/icons/sprite.svg#icon-gift"></use></svg>
+        Frete grátis em compras acima de 199,90 R$
+      </a>
     </div>
 
-    <div class="header container">
+    <div class="header">
       <div class="header__row">
         <button class="header__menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-toggle>
           <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-menu"></use></svg>
@@ -34,20 +38,20 @@
         </button>
 
         <a class="header__logo" href="/" aria-label="Amakha Paris - página inicial">
-          <img src="assets/images/logo-amakha.svg" alt="" width="107" height="53">
+          <img src="assets/images/logo-amakha.svg" alt="" width="108" height="54">
         </a>
 
         <form class="search" role="search" action="#" method="get">
           <label class="sr-only" for="campo-busca">Buscar produtos</label>
           <input class="search__input" id="campo-busca" type="search" name="q" placeholder="Qual produto você procura?" autocomplete="off">
           <button class="search__button" type="submit">
-            <svg aria-hidden="true" width="20" height="20"><use href="assets/icons/sprite.svg#icon-search"></use></svg>
+            <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-search"></use></svg>
             <span class="sr-only">Buscar</span>
           </button>
         </form>
 
         <a class="account" href="#minha-conta">
-          <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-profile-circle"></use></svg>
+          <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-profile-circle"></use></svg>
           <span class="account__text">
             <strong class="account__title">Minha conta</strong>
             <span class="account__subtitle">Entre ou cadastra-se</span>
@@ -56,11 +60,11 @@
 
         <div class="header__actions">
           <a class="icon-button" href="#favoritos">
-            <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-heart"></use></svg>
+            <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-heart"></use></svg>
             <span class="sr-only">Favoritos</span>
           </a>
           <button class="icon-button cart-toggle" type="button" aria-controls="minicart" aria-expanded="false" data-cart-toggle>
-            <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-bag"></use></svg>
+            <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-bag"></use></svg>
             <span class="cart-toggle__count" data-cart-count aria-hidden="true">0</span>
             <span class="sr-only">Abrir carrinho, <span data-cart-count>0</span> itens</span>
           </button>
@@ -78,7 +82,7 @@
           <li class="main-nav__item" data-nav-item>
             <button class="nav-pill" type="button" aria-expanded="false" aria-controls="submenu-perfumaria">
               Perfumaria
-              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+              <svg class="nav-pill__chevron" aria-hidden="true" width="11" height="6"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
             </button>
             <div class="megamenu" id="submenu-perfumaria">
               <div class="megamenu__columns">
@@ -128,7 +132,7 @@
           <li class="main-nav__item" data-nav-item>
             <button class="nav-pill" type="button" aria-expanded="false" aria-controls="submenu-cabelos">
               Cabelos
-              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+              <svg class="nav-pill__chevron" aria-hidden="true" width="11" height="6"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
             </button>
             <div class="megamenu" id="submenu-cabelos">
               <div class="megamenu__columns">
@@ -162,7 +166,7 @@
           <li class="main-nav__item" data-nav-item>
             <button class="nav-pill" type="button" aria-expanded="false" aria-controls="submenu-corpo">
               Corpo e banho
-              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+              <svg class="nav-pill__chevron" aria-hidden="true" width="11" height="6"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
             </button>
             <div class="megamenu" id="submenu-corpo">
               <div class="megamenu__columns">
@@ -195,7 +199,7 @@
           <li class="main-nav__item" data-nav-item>
             <button class="nav-pill" type="button" aria-expanded="false" aria-controls="submenu-rosto">
               Rosto
-              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+              <svg class="nav-pill__chevron" aria-hidden="true" width="11" height="6"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
             </button>
             <div class="megamenu" id="submenu-rosto">
               <div class="megamenu__columns">
@@ -219,7 +223,7 @@
           <li class="main-nav__item" data-nav-item>
             <button class="nav-pill" type="button" aria-expanded="false" aria-controls="submenu-nutricional">
               Nutricional
-              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+              <svg class="nav-pill__chevron" aria-hidden="true" width="11" height="6"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
             </button>
             <div class="megamenu" id="submenu-nutricional">
               <div class="megamenu__columns">
@@ -239,34 +243,18 @@
             </div>
           </li>
 
-          <!-- Revenda -->
-          <li class="main-nav__item" data-nav-item>
+          <!-- Revenda: dropdown compacto, como no Figma -->
+          <li class="main-nav__item main-nav__item--dropdown" data-nav-item>
             <button class="nav-pill nav-pill--outline" type="button" aria-expanded="false" aria-controls="submenu-revenda">
               <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-people"></use></svg>
               Revenda
-              <svg class="nav-pill__chevron" aria-hidden="true" width="16" height="16"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
+              <svg class="nav-pill__chevron" aria-hidden="true" width="11" height="6"><use href="assets/icons/sprite.svg#icon-chevron-down"></use></svg>
             </button>
-            <div class="megamenu" id="submenu-revenda">
-              <div class="megamenu__columns">
-                <div class="megamenu__group">
-                  <p class="megamenu__title">Consultor</p>
-                  <ul class="megamenu__list">
-                    <li><a class="megamenu__link" href="#quero-ser-consultor">Quero ser um Consultor</a></li>
-                    <li><a class="megamenu__link" href="#ja-sou-consultor">Já sou um Consultor</a></li>
-                    <li><a class="megamenu__link" href="#encontre-consultor">Encontre um Consultor</a></li>
-                  </ul>
-                </div>
-                <div class="megamenu__group">
-                  <p class="megamenu__title">Afiliado</p>
-                  <ul class="megamenu__list">
-                    <li><a class="megamenu__link" href="#quero-ser-afiliado">Quero ser um Afiliado</a></li>
-                    <li><a class="megamenu__link" href="#ja-sou-afiliado">Já sou um Afiliado</a></li>
-                  </ul>
-                </div>
-              </div>
-              <a class="megamenu__banner" href="#revenda">
-                <img src="assets/images/menu/mais-vendidos.png" alt="Conheça os perfumes mais desejados" width="300" height="283" loading="lazy">
-              </a>
+            <div class="dropdown" id="submenu-revenda">
+              <a class="dropdown__link dropdown__link--primary" href="#quero-ser-consultor">Quero ser Consultor</a>
+              <a class="dropdown__link" href="#ja-sou-consultor">Já sou Consultor</a>
+              <a class="dropdown__link" href="#encontre-consultor">Encontre um Consultor</a>
+              <a class="dropdown__link" href="#criar-loja">Criar Minha Loja Online</a>
             </div>
           </li>
 
@@ -283,12 +271,102 @@
   </header>
 
   <main id="conteudo">
-    <!-- seções da home entram aqui -->
+    <h1 class="sr-only">Amakha Paris: perfumes e cosméticos</h1>
+
+    <!-- Banner principal -->
+    <section class="hero" aria-roledescription="carrossel" aria-label="Destaques" data-carousel data-autoplay="6000">
+      <div class="hero__slides" data-carousel-track>
+        <div class="hero__slide is-active" data-carousel-slide role="group" aria-roledescription="slide" aria-label="1 de 3">
+          <a href="#compre-e-ganhe">
+            <img src="assets/images/hero/compre-e-ganhe.jpg" alt="Compre um perfume de 100 ml e ganhe um perfume de bolso. Saiba mais." width="1280" height="372" fetchpriority="high">
+          </a>
+        </div>
+        <div class="hero__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="2 de 3">
+          <a href="#compre-e-ganhe">
+            <img src="assets/images/hero/compre-e-ganhe.jpg" alt="Compre um perfume de 100 ml e ganhe um perfume de bolso. Saiba mais." width="1280" height="372" loading="lazy">
+          </a>
+        </div>
+        <div class="hero__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="3 de 3">
+          <a href="#compre-e-ganhe">
+            <img src="assets/images/hero/compre-e-ganhe.jpg" alt="Compre um perfume de 100 ml e ganhe um perfume de bolso. Saiba mais." width="1280" height="372" loading="lazy">
+          </a>
+        </div>
+      </div>
+      <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+        <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+        <span class="sr-only">Banner anterior</span>
+      </button>
+      <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+        <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+        <span class="sr-only">Próximo banner</span>
+      </button>
+      <div class="carousel-dots" data-carousel-dots></div>
+    </section>
+
+    <!-- Ofertas limitadas + contador -->
+    <section class="offer-bar" aria-labelledby="ofertas-titulo">
+      <div class="offer-bar__inner">
+        <div>
+          <h2 class="offer-bar__title" id="ofertas-titulo">Ofertas limitadas</h2>
+          <p class="offer-bar__subtitle">Produtos com preços imperdíveis</p>
+        </div>
+        <div class="countdown" data-countdown data-duration="2d 12h 25m 45s" role="timer" aria-label="Tempo restante da oferta">
+          <div class="countdown__unit">
+            <span class="countdown__value" data-countdown-days>02</span>
+            <span class="countdown__label">dias</span>
+          </div>
+          <span class="countdown__separator" aria-hidden="true">:</span>
+          <div class="countdown__unit">
+            <span class="countdown__value" data-countdown-hours>12</span>
+            <span class="countdown__label">horas</span>
+          </div>
+          <span class="countdown__separator" aria-hidden="true">:</span>
+          <div class="countdown__unit">
+            <span class="countdown__value" data-countdown-minutes>25</span>
+            <span class="countdown__label">Minutos</span>
+          </div>
+          <span class="countdown__separator" aria-hidden="true">:</span>
+          <div class="countdown__unit">
+            <span class="countdown__value" data-countdown-seconds>45</span>
+            <span class="countdown__label">Segundos</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefícios da loja -->
+    <section class="perks" aria-label="Vantagens da loja">
+      <ul class="perks__list">
+        <li class="perk">
+          <img src="assets/images/beneficios/pix.svg" alt="" width="33" height="33">
+          <p class="perk__text"><strong>3%OFF</strong> no PIX</p>
+        </li>
+        <li class="perk">
+          <img src="assets/images/beneficios/frete.svg" alt="" width="33" height="33">
+          <p class="perk__text"><strong>FRETE GRÁTIS</strong><small>acima R$149,90</small></p>
+        </li>
+        <li class="perk">
+          <img src="assets/images/beneficios/parcelamento.svg" alt="" width="33" height="33">
+          <p class="perk__text">Parcele em até<br><strong>6X SEM JUROS</strong></p>
+        </li>
+        <li class="perk">
+          <img src="assets/images/beneficios/lojas.svg" alt="" width="33" height="33">
+          <p class="perk__text">Nossas <strong>LOJAS</strong></p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- demais seções entram aqui -->
   </main>
 
   <footer class="site-footer">
     <!-- rodapé entra aqui -->
   </footer>
+
+  <a class="whatsapp-button" href="https://wa.me/551123888203" target="_blank" rel="noopener">
+    <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-whatsapp"></use></svg>
+    <span class="sr-only">Fale conosco pelo WhatsApp (abre em nova aba)</span>
+  </a>
 
   <script type="module" src="js/main.js"></script>
 </body>
