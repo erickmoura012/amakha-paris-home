@@ -18,7 +18,9 @@ export function initCarousel(root) {
   let timer = null;
 
   // --- Bolinhas: uma por "página" ---
-  const pageCount = () => (mode === "scroll" ? Math.ceil(track.scrollWidth / track.clientWidth) : slides.length);
+  // No modo scroll, uma "página" é a largura visível da faixa (tolerância de 2px para arredondamentos)
+  const pageCount = () =>
+    mode === "scroll" ? Math.ceil((track.scrollWidth - track.clientWidth - 2) / track.clientWidth) + 1 : slides.length;
   const dots = [];
 
   function buildDots() {

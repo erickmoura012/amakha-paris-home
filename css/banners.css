@@ -1,0 +1,69 @@
+/* ==========================================================================
+   Blocos de banners da home: lançamentos (1 + 2), cronograma capilar (4)
+   e consultor (2). Todos são links com um leve zoom no hover.
+   ========================================================================== */
+
+.banner-link {
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.banner-link img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.banner-link:hover img,
+.banner-link:focus-visible img {
+  transform: scale(1.02);
+}
+
+/* Lançamentos: 556×681 à esquerda, duas de 597×333 à direita, 15px de espaço */
+.launches {
+  display: grid;
+  grid-template-columns: 556fr 597fr;
+  grid-template-rows: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.launches__main {
+  grid-row: 1 / 3;
+}
+
+/* Cronograma capilar: quatro banners de 280×416 */
+.routine {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+/* Consultor: dois banners de ~575×333 */
+.consultant {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 1023px) {
+  .launches {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .routine {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .launches,
+  .consultant {
+    grid-template-columns: 1fr;
+  }
+
+  .launches__main {
+    grid-row: auto;
+  }
+}

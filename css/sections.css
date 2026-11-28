@@ -1,0 +1,245 @@
+/* ==========================================================================
+   Blocos finais da home: blog, "Nossas causas" e redes sociais.
+   ========================================================================== */
+
+/* --- Blog: 3 cards de 376×450 (imagem 170 + caixa de texto 280) ---------- */
+.blog {
+  padding-block: 32px;
+}
+
+.blog__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 4px;
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-card__image {
+  display: block;
+  overflow: hidden;
+}
+
+.post-card__image img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.post-card:hover .post-card__image img {
+  transform: scale(1.03);
+}
+
+.post-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 280px;
+  padding: 40px 16px;
+  background: var(--color-white);
+  box-shadow: 0 4px 8px rgb(0 0 0 / 0.15);
+}
+
+.post-card__title {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.post-card__title a:hover {
+  text-decoration: underline;
+}
+
+.post-card__excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.875rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+}
+
+.post-card__more {
+  margin-top: auto;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  transition: color var(--transition-fast);
+}
+
+.post-card__more:hover {
+  color: #d99c00;
+}
+
+/* --- Nossas causas: faixa cinza com 3 cards de borda fina ----------------- */
+.causes {
+  margin-top: 35px;
+  padding: 32px var(--container-gutter);
+  background: rgb(238 238 238 / 0.96);
+}
+
+.causes__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1168px;
+  margin: 20px auto 0;
+}
+
+.cause-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 321px;
+  padding: 32px 20px;
+  border: 0.5px solid #bcbaba;
+  border-radius: 8px;
+  text-align: center;
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.cause-card:hover {
+  border-color: var(--color-yellow);
+  background: var(--color-white);
+}
+
+.cause-card img {
+  width: 130px;
+  height: 143px;
+  object-fit: contain;
+}
+
+.cause-card__title {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.cause-card__text {
+  max-width: 208px;
+  font-size: 0.75rem;
+  font-weight: 300;
+}
+
+/* --- Redes sociais: card de chamada + setas + fotos de 249×249 ------------ */
+.social {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.social__card {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 248px;
+  height: 249px;
+  padding: 24px 33px;
+  border-radius: 4px;
+  background: var(--color-white);
+  box-shadow: 9px 0 8px -8px rgb(0 0 0 / 0.25);
+  font-size: 1.25rem;
+  font-weight: 300;
+}
+
+.social__card a {
+  font-weight: 500;
+}
+
+.social__card a:hover {
+  text-decoration: underline;
+}
+
+.social__carousel {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* Aqui as setas ficam no fluxo, ao lado das fotos, e não sobre elas */
+.social__carousel .carousel-arrow {
+  position: static;
+  flex-shrink: 0;
+  transform: none;
+}
+
+.social__carousel .carousel-arrow:hover {
+  transform: scale(1.06);
+}
+
+.social__track {
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.social__track::-webkit-scrollbar {
+  display: none;
+}
+
+.social__item {
+  flex: 0 0 249px;
+  scroll-snap-align: start;
+}
+
+.social__item a {
+  display: block;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.social__item img {
+  width: 249px;
+  height: 249px;
+  object-fit: cover;
+  transition: transform var(--transition-base);
+}
+
+.social__item a:hover img {
+  transform: scale(1.04);
+}
+
+/* --- Tablet e celular ----------------------------------------------------- */
+@media (max-width: 1023px) {
+  .blog__grid,
+  .causes__grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .causes__grid {
+    margin-top: 20px;
+  }
+
+  .post-card__body {
+    min-height: 0;
+    padding: 24px 16px;
+  }
+
+  .social {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .social__card {
+    width: auto;
+    height: auto;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .social__carousel .carousel-arrow {
+    display: none;
+  }
+}

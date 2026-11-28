@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Card de produto (226×400 no Figma): imagem 210×210 com selo de desconto,
+   favorito e botão COMPRAR, depois flags, frete, nome e preços.
+   ========================================================================== */
+
+.product-card {
+  position: relative;   /* contém os textos .sr-only absolutos dentro do card (e da faixa rolável) */
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 226px;
+  min-height: 400px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--color-white);
+  box-shadow: 0 0 4px rgb(0 0 0 / 0.15);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.product-card:hover,
+.product-card:focus-within {
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.18);
+  transform: translateY(-2px);
+}
+
+/* --- Área da imagem ------------------------------------------------------- */
+.product-card__media {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  overflow: hidden;
+}
+
+.product-card__image {
+  display: block;
+  padding: 20px;
+}
+
+.product-card__image img {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  transition: transform var(--transition-base);
+}
+
+.product-card:hover .product-card__image img {
+  transform: scale(1.04);
+}
+
+.product-card__discount {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 35px;
+  height: 18px;
+  padding-inline: 6px;
+  border-radius: 4px;
+  background: var(--color-yellow);
+  color: var(--color-white);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.12em;
+}
+
+.product-card__wishlist {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 0 2.67px rgb(0 0 0 / 0.15);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.product-card__wishlist:hover {
+  transform: scale(1.1);
+}
+
+.product-card__wishlist[aria-pressed="true"] {
+  color: #e0245e;
+}
+
+.product-card__wishlist[aria-pressed="true"] svg {
+  fill: currentColor;
+}
+
+/* Botão COMPRAR: aparece ao passar o mouse ou focar o card (sempre visível no toque) */
+.product-card__buy {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  transform: translateY(100%);
+  transition: transform var(--transition-base), background var(--transition-fast);
+}
+
+.product-card:hover .product-card__buy,
+.product-card:focus-within .product-card__buy,
+.product-card__buy:focus-visible {
+  transform: translateY(0);
+}
+
+.product-card__buy:hover {
+  background: #222;
+}
+
+.product-card__buy.is-added {
+  background: var(--color-yellow);
+  color: var(--color-black);
+}
+
+@media (hover: none) {
+  .product-card__buy {
+    transform: translateY(0);
+  }
+}
+
+/* --- Informações ---------------------------------------------------------- */
+.product-card__benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-card__flags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.product-card__flags:empty {
+  display: none;
+}
+
+.flag {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding-inline: 8px;
+  border-radius: 4px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-size: 0.8125rem;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.flag--gold {
+  background: #b88400;
+}
+
+.product-card__shipping {
+  color: var(--color-yellow);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.product-card__name {
+  display: -webkit-box;
+  min-height: 36px;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 500;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.product-card__name a:hover {
+  text-decoration: underline;
+}
+
+.product-card__pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.product-card__prices {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.product-card__old-price {
+  font-size: 0.8125rem;
+  font-weight: 300;
+}
+
+.product-card__price {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.product-card__installments {
+  font-size: 0.875rem;
+  font-weight: 300;
+}

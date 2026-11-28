@@ -105,6 +105,14 @@ button {
   text-align: center;
 }
 
+.section-title--flush {
+  margin-bottom: 0;
+}
+
+address {
+  font-style: normal;
+}
+
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   *,

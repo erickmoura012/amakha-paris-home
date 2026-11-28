@@ -14,6 +14,11 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/header.css">
   <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/product-card.css">
+  <link rel="stylesheet" href="css/shelf.css">
+  <link rel="stylesheet" href="css/banners.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/footer.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
@@ -356,17 +361,344 @@
       </ul>
     </section>
 
-    <!-- demais seções entram aqui -->
+
+    <!-- Vitrine: Os Preferidos da Amakha Paris -->
+    <section class="section shelf" aria-labelledby="vitrine-preferidos-titulo" data-shelf="preferidos">
+      <h2 class="section-title" id="vitrine-preferidos-titulo">Os Preferidos da Amakha Paris</h2>
+      <div class="shelf__carousel" data-carousel data-mode="scroll">
+        <ul class="shelf__track" data-carousel-track data-products-list></ul>
+        <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+          <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+          <span class="sr-only">Produtos anteriores</span>
+        </button>
+        <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+          <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+          <span class="sr-only">Próximos produtos</span>
+        </button>
+        <div class="carousel-dots" data-carousel-dots></div>
+      </div>
+    </section>
+
+    <!-- Lançamentos -->
+    <section class="section" aria-labelledby="lancamentos-titulo">
+      <h2 class="section-title" id="lancamentos-titulo">Potencialize sua saúde com os nossos lançamentos</h2>
+      <div class="launches">
+        <a class="banner-link launches__main" href="#mel-capilar">
+          <img src="assets/images/lancamentos/mel-capilar.jpg" alt="Linha Mel Capilar: brilho radiante e nutrição poderosa. Kit completo com 25% off. Aproveite." width="556" height="681" loading="lazy">
+        </a>
+        <a class="banner-link" href="#magic-repair">
+          <img src="assets/images/lancamentos/magic-repair.jpg" alt="Linha Magic Repair: hidratação de auto impacto. Aproveite." width="597" height="333" loading="lazy">
+        </a>
+        <a class="banner-link" href="#magic-curly">
+          <img src="assets/images/lancamentos/magic-curly.jpg" alt="Linha Magic Curly: ideal para fios cacheados, ondulados e crespos. Aproveite." width="597" height="333" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <!-- Vitrine: Perfumes que despertam emoções: Experimente a magia da Amakha Paris -->
+    <section class="section shelf" aria-labelledby="vitrine-perfumes-titulo" data-shelf="perfumes">
+      <h2 class="section-title" id="vitrine-perfumes-titulo">Perfumes que despertam emoções: Experimente a magia da Amakha Paris</h2>
+      <div class="shelf__carousel" data-carousel data-mode="scroll">
+        <ul class="shelf__track" data-carousel-track data-products-list></ul>
+        <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+          <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+          <span class="sr-only">Produtos anteriores</span>
+        </button>
+        <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+          <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+          <span class="sr-only">Próximos produtos</span>
+        </button>
+        <div class="carousel-dots" data-carousel-dots></div>
+      </div>
+    </section>
+
+    <!-- Cronograma capilar -->
+    <section class="section" aria-labelledby="cronograma-titulo">
+      <h2 class="section-title" id="cronograma-titulo">Desvende o segredo dos cabelos perfeitos com nosso cronograma capilar</h2>
+      <div class="routine">
+        <a class="banner-link" href="#home-spa">
+          <img src="assets/images/cronograma/home-spa.jpg" alt="Crie o seu próprio home spa" width="280" height="416" loading="lazy">
+        </a>
+        <a class="banner-link" href="#sabonetes-e-cremes">
+          <img src="assets/images/cronograma/sabonetes-e-cremes.jpg" alt="Sabonetes, cremes e esfoliantes para sua rotina de cuidados. Compre." width="280" height="416" loading="lazy">
+        </a>
+        <a class="banner-link" href="#cremes-hidratantes">
+          <img src="assets/images/cronograma/cremes-hidratantes.jpg" alt="Cremes hidratantes com fragrâncias Amakha Paris. Compre." width="280" height="416" loading="lazy">
+        </a>
+        <a class="banner-link" href="#suplementos">
+          <img src="assets/images/cronograma/suplementos.jpg" alt="Suplementos e vitaminas para o seu dia a dia. Compre." width="280" height="416" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <!-- Vitrine: Sua rotina de beleza e bem estar para brilhar todos os dias -->
+    <section class="section shelf" aria-labelledby="vitrine-rotina-titulo" data-shelf="rotina">
+      <h2 class="section-title" id="vitrine-rotina-titulo">Sua rotina de beleza e bem estar para brilhar todos os dias</h2>
+      <div class="shelf__carousel" data-carousel data-mode="scroll">
+        <ul class="shelf__track" data-carousel-track data-products-list></ul>
+        <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+          <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+          <span class="sr-only">Produtos anteriores</span>
+        </button>
+        <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+          <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+          <span class="sr-only">Próximos produtos</span>
+        </button>
+        <div class="carousel-dots" data-carousel-dots></div>
+      </div>
+    </section>
+
+    <!-- Consultor -->
+    <section class="section" aria-label="Seja um consultor">
+      <div class="consultant">
+        <a class="banner-link" href="#quero-ser-consultor">
+          <img src="assets/images/consultor/independencia-financeira.jpg" alt="Na Amakha Paris você conquista a sua independência financeira com baixo investimento" width="575" height="333" loading="lazy">
+        </a>
+        <a class="banner-link" href="#presente">
+          <img src="assets/images/consultor/presente.jpg" alt="Presenteie com Amakha Paris" width="572" height="331" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="section blog" aria-labelledby="blog-titulo">
+      <h2 class="section-title" id="blog-titulo">Nosso Blog</h2>
+      <div class="blog__grid">
+        <article class="post-card">
+          <a class="post-card__image" href="#blog-dermocosmeticos" tabindex="-1" aria-hidden="true">
+            <img src="assets/images/blog/dermocosmeticos.jpg" alt="" width="376" height="170" loading="lazy">
+          </a>
+          <div class="post-card__body">
+            <h3 class="post-card__title"><a href="#blog-dermocosmeticos">Agora é a vez dos dermocosméticos capilares</a></h3>
+            <p class="post-card__excerpt">Rotina sistemática de cuidados com os cabelos é uma nova tendência de beleza. Há alguns anos, criar e seguir uma rotina de cuidados com a pele do rosto virou hábito. Agora chegou a vez dos fios.</p>
+            <a class="post-card__more" href="#blog-dermocosmeticos">Leia mais<span class="sr-only"> sobre dermocosméticos capilares</span></a>
+          </div>
+        </article>
+        <article class="post-card">
+          <a class="post-card__image" href="#blog-bloom" tabindex="-1" aria-hidden="true">
+            <img src="assets/images/blog/bloom.jpg" alt="" width="376" height="170" loading="lazy">
+          </a>
+          <div class="post-card__body">
+            <h3 class="post-card__title"><a href="#blog-bloom">Crie o seu perfume com Bloom Amakha Collection</a></h3>
+            <p class="post-card__excerpt">Conheça o estojo de perfumes Bloom, lançamento mais recente da Amakha Paris, que, dentre tantas outras possibilidades, permite fazer diferentes combinações de fragrâncias e criar sua assinatura pessoal.</p>
+            <a class="post-card__more" href="#blog-bloom">Leia mais<span class="sr-only"> sobre a Bloom Amakha Collection</span></a>
+          </div>
+        </article>
+        <article class="post-card">
+          <a class="post-card__image" href="#blog-personalidade" tabindex="-1" aria-hidden="true">
+            <img src="assets/images/blog/personalidade.jpg" alt="" width="376" height="170" loading="lazy">
+          </a>
+          <div class="post-card__body">
+            <h3 class="post-card__title"><a href="#blog-personalidade">Confiante ou poderosa? Teste sua personalidade e descubra o seu tipo de perfume!</a></h3>
+            <p class="post-card__excerpt">Desenvolvemos um teste rápido para você descobrir qual sua personalidade feminina: Poderosa, Confiante ou a combinação das duas, e qual fragrância combina com ela.</p>
+            <a class="post-card__more" href="#blog-personalidade">Leia mais<span class="sr-only"> sobre o teste de personalidade</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Nossas causas -->
+    <section class="causes" aria-labelledby="causas-titulo">
+      <h2 class="section-title section-title--flush" id="causas-titulo">Nossas Causas</h2>
+      <div class="causes__grid">
+        <article class="cause-card">
+          <img src="assets/images/causas/pontos-de-apoio.png" alt="" width="130" height="143" loading="lazy">
+          <h3 class="cause-card__title">Pontos de Apoio</h3>
+          <p class="cause-card__text">Em todo o Brasil, você encontra Pontos de Apoio para adquirir os produtos. E você também pode ser o empreendedor de um deles.</p>
+        </article>
+        <article class="cause-card">
+          <img src="assets/images/causas/empreendedorismo.png" alt="" width="130" height="143" loading="lazy">
+          <h3 class="cause-card__title">Empreendedorismo</h3>
+          <p class="cause-card__text">O Projeto Divas possibilita que as mulheres tenham total independência financeira com uma vida empreendedora.</p>
+        </article>
+        <article class="cause-card">
+          <img src="assets/images/causas/amakha-social.png" alt="" width="130" height="143" loading="lazy">
+          <h3 class="cause-card__title">Amakha Social</h3>
+          <p class="cause-card__text">Ajudar o próximo é e sempre será um dos pilares da Amakha Paris. O projeto social é vital para a nossa empresa.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Redes sociais -->
+    <section class="section" aria-labelledby="social-titulo">
+      <div class="social">
+        <p class="social__card" id="social-titulo">
+          <span>Fique por dentro das nossas redes sociais <a href="https://www.instagram.com/amakhaoficial" target="_blank" rel="noopener">@amakhaoficial</a></span>
+        </p>
+        <div class="social__carousel" data-carousel data-mode="scroll" aria-label="Fotos do Instagram">
+          <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
+            <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-left"></use></svg>
+            <span class="sr-only">Fotos anteriores</span>
+          </button>
+          <ul class="social__track" data-carousel-track>
+            <li class="social__item" data-carousel-slide><a href="#instagram-1"><img src="assets/images/instagram/foto-1.jpg" alt="Dia das crianças com Amakha Paris" width="249" height="249" loading="lazy"></a></li>
+            <li class="social__item" data-carousel-slide><a href="#instagram-2"><img src="assets/images/instagram/foto-2.jpg" alt="Cuide de você com a linha Athena" width="249" height="249" loading="lazy"></a></li>
+            <li class="social__item" data-carousel-slide><a href="#instagram-3"><img src="assets/images/instagram/foto-3.jpg" alt="Hidratação para toda a família" width="249" height="249" loading="lazy"></a></li>
+            <li class="social__item" data-carousel-slide><a href="#instagram-4"><img src="assets/images/instagram/foto-1.jpg" alt="Dia das crianças com Amakha Paris" width="249" height="249" loading="lazy"></a></li>
+            <li class="social__item" data-carousel-slide><a href="#instagram-5"><img src="assets/images/instagram/foto-2.jpg" alt="Cuide de você com a linha Athena" width="249" height="249" loading="lazy"></a></li>
+            <li class="social__item" data-carousel-slide><a href="#instagram-6"><img src="assets/images/instagram/foto-3.jpg" alt="Hidratação para toda a família" width="249" height="249" loading="lazy"></a></li>
+          </ul>
+          <button class="carousel-arrow carousel-arrow--next" type="button" data-carousel-next>
+            <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-right"></use></svg>
+            <span class="sr-only">Próximas fotos</span>
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <!-- rodapé entra aqui -->
+    <div class="site-footer__inner">
+      <section class="newsletter" aria-labelledby="newsletter-titulo">
+        <div class="newsletter__content">
+          <h2 class="newsletter__title" id="newsletter-titulo">Aceita receber nossas ofertas e conteúdos exclusivos?</h2>
+          <p class="newsletter__subtitle">Saiba também das promoções em primeira mão</p>
+          <form class="newsletter__form" novalidate data-newsletter>
+            <label class="sr-only" for="newsletter-nome">Nome</label>
+            <input class="newsletter__input newsletter__input--name" id="newsletter-nome" name="nome" type="text" placeholder="Nome" autocomplete="given-name" required>
+            <label class="sr-only" for="newsletter-email">E-mail</label>
+            <input class="newsletter__input newsletter__input--email" id="newsletter-email" name="email" type="email" placeholder="Digite seu e-mail" autocomplete="email" required>
+            <button class="newsletter__button" type="submit">Cadastrar</button>
+            <p class="newsletter__feedback" role="status" aria-live="polite" data-newsletter-feedback></p>
+          </form>
+        </div>
+      </section>
+
+      <hr class="footer-divider">
+
+      <div class="footer-columns">
+        <div class="footer-brand">
+          <img src="assets/images/logo-amakha-rodape.svg" alt="Amakha Paris" width="115" height="74" loading="lazy">
+          <ul class="footer-brand__social" aria-label="Redes sociais">
+            <li><a href="https://www.facebook.com/amakhaoficial" target="_blank" rel="noopener"><svg aria-hidden="true" width="10" height="20"><use href="assets/icons/sprite.svg#icon-facebook"></use></svg><span class="sr-only">Facebook (abre em nova aba)</span></a></li>
+            <li><a href="https://www.youtube.com/@amakhaoficial" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="13"><use href="assets/icons/sprite.svg#icon-youtube"></use></svg><span class="sr-only">YouTube (abre em nova aba)</span></a></li>
+            <li><a href="https://www.instagram.com/amakhaoficial" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18"><use href="assets/icons/sprite.svg#icon-instagram"></use></svg><span class="sr-only">Instagram (abre em nova aba)</span></a></li>
+          </ul>
+          <div class="footer-brand__about">
+            <p>O nome Amakha tem origem no idioma Zulu, uma das 11 línguas oficiais da África do Sul, e significa "aroma". Fundada em 2016, a Amakha Paris produz perfumes e cosméticos com matéria-prima de origem francesa.</p>
+            <a href="#quem-somos">Ver mais</a>
+          </div>
+        </div>
+
+        <div class="footer-group">
+          <nav class="footer-nav" aria-labelledby="footer-institucional">
+            <h3 class="footer-nav__title" id="footer-institucional">Institucional</h3>
+            <ul class="footer-nav__list">
+              <li><a href="#quem-somos">Quem Somos</a></li>
+              <li><a href="#mapa-do-site">Mapa do Site</a></li>
+            </ul>
+          </nav>
+          <nav class="footer-nav" aria-labelledby="footer-representante">
+            <h3 class="footer-nav__title" id="footer-representante">Representante</h3>
+            <ul class="footer-nav__list">
+              <li><a href="#ja-sou-consultor">Já sou Consultor</a></li>
+              <li><a href="#quero-ser-consultor">Quero Ser Consultor</a></li>
+              <li><a href="#encontre-consultor">Encontre um Consultor</a></li>
+            </ul>
+          </nav>
+          <img src="assets/images/selo-qualidade.png" alt="Selo de qualidade" width="72" height="72" loading="lazy">
+        </div>
+
+        <nav class="footer-nav" aria-labelledby="footer-ajuda">
+          <h3 class="footer-nav__title" id="footer-ajuda">Ajuda</h3>
+          <ul class="footer-nav__list">
+            <li><a href="#como-comprar">Como comprar</a></li>
+            <li><a href="#privacidade">Política de Privacidade</a></li>
+            <li><a href="#entrega">Política de Entrega</a></li>
+            <li><a href="#trocas">Trocas Devoluções/Reembolsos</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-nav">
+          <h3 class="footer-nav__title">Atendimento</h3>
+          <ul class="footer-nav__list footer-nav__list--contact">
+            <li>
+              <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-call"></use></svg>
+              <span><a href="tel:+551123888203">(11) 2388-8203</a><br><small>(custo de ligação local)</small></span>
+            </li>
+            <li>
+              <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-sms"></use></svg>
+              <a href="mailto:suporte@amakhaparis.com.br">suporte@amakhaparis.com.br</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-nav">
+          <h3 class="footer-nav__title">Onde estamos</h3>
+          <ul class="footer-nav__list footer-nav__list--contact">
+            <li>
+              <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-location"></use></svg>
+              <address><strong>Sede:</strong> R. do Sacramento, 522<br>São Bernardo do Campo – SP 09640-000</address>
+            </li>
+            <li>
+              <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-location-tick"></use></svg>
+              <address><strong>Filial Manaus:</strong><br>Pc Chile, Nº 80 – Adrianópolis</address>
+            </li>
+            <li>
+              <svg aria-hidden="true" width="24" height="24"><use href="assets/icons/sprite.svg#icon-location-tick"></use></svg>
+              <address><strong>Filial Belém:</strong><br>Av Nazaré, Nº 731 – Nazaré</address>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <hr class="footer-divider footer-divider--bottom">
+
+      <div class="footer-bottom">
+        <div class="payments">
+          <p class="payments__title">Formas de pagamento:</p>
+          <ul class="payments__list">
+            <li><img src="assets/images/pagamento/amex.svg" alt="American Express" width="34" height="24" loading="lazy"></li>
+            <li><img src="assets/images/pagamento/diners.svg" alt="Diners Club" width="34" height="24" loading="lazy"></li>
+            <li><img src="assets/images/pagamento/visa.svg" alt="Visa" width="34" height="24" loading="lazy"></li>
+            <li><img src="assets/images/pagamento/mastercard.svg" alt="Mastercard" width="34" height="24" loading="lazy"></li>
+            <li><img src="assets/images/pagamento/elo.svg" alt="Elo" width="34" height="24" loading="lazy"></li>
+            <li><img src="assets/images/pagamento/pix.svg" alt="Pix" width="34" height="24" loading="lazy"></li>
+            <li><img src="assets/images/pagamento/boleto.svg" alt="Boleto bancário" width="34" height="24" loading="lazy"></li>
+          </ul>
+        </div>
+        <img src="assets/images/logos-wicomm-vtex.svg" alt="Desenvolvido por Wicomm. Plataforma VTEX." width="150" height="35" loading="lazy">
+      </div>
+    </div>
   </footer>
 
   <a class="whatsapp-button" href="https://wa.me/551123888203" target="_blank" rel="noopener">
     <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-whatsapp"></use></svg>
     <span class="sr-only">Fale conosco pelo WhatsApp (abre em nova aba)</span>
   </a>
+
+  <!-- Modelo do card de produto: clonado pelo JS para cada item das vitrines -->
+  <template id="product-card-template">
+    <li class="shelf__item" data-carousel-slide>
+      <article class="product-card">
+        <div class="product-card__media">
+          <a class="product-card__image" href="#">
+            <img src="" alt="" width="170" height="170" loading="lazy">
+          </a>
+          <span class="product-card__discount"></span>
+          <button class="product-card__wishlist" type="button" aria-pressed="false" data-wishlist>
+            <svg aria-hidden="true" width="18" height="18"><use href="assets/icons/sprite.svg#icon-heart"></use></svg>
+            <span class="sr-only">Favoritar <span data-product-name></span></span>
+          </button>
+          <button class="product-card__buy" type="button" data-add-to-cart>
+            Comprar<span class="sr-only">: <span data-product-name></span></span>
+          </button>
+        </div>
+        <div class="product-card__benefits">
+          <div class="product-card__flags"></div>
+          <p class="product-card__shipping">Frete grátis</p>
+        </div>
+        <h3 class="product-card__name"><a href="#"></a></h3>
+        <div class="product-card__pricing">
+          <p class="product-card__prices">
+            <s class="product-card__old-price"><span class="sr-only">De </span></s>
+            <strong class="product-card__price"><span class="sr-only">por </span></strong>
+          </p>
+          <p class="product-card__installments"></p>
+        </div>
+      </article>
+    </li>
+  </template>
 
   <script type="module" src="js/main.js"></script>
 </body>

@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Vitrine de produtos: faixa rolável com 5 cards por página no desktop,
+   setas sobre as bordas e bolinhas de paginação.
+   ========================================================================== */
+
+.shelf__carousel {
+  position: relative;
+}
+
+.shelf__track {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;      /* Firefox */
+  -webkit-overflow-scrolling: touch;
+  /* Espaço para a sombra do card não ser cortada pelo overflow */
+  padding: 4px 1px;
+  margin: -4px -1px;
+}
+
+.shelf__track::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari, Edge */
+}
+
+.shelf__item {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+/* Setas: 35×35, 141px abaixo do topo dos cards (altura da imagem), nas bordas do container */
+.shelf__carousel .carousel-arrow {
+  top: 141px;
+  transform: none;
+}
+
+.shelf__carousel .carousel-arrow:hover {
+  transform: scale(1.06);
+}
+
+.shelf__carousel .carousel-arrow--prev {
+  left: 0;
+}
+
+.shelf__carousel .carousel-arrow--next {
+  right: 0;
+}
+
+/* Bolinhas da vitrine ficam abaixo dos cards, com 10px entre elas */
+.shelf__carousel .carousel-dots {
+  position: static;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  transform: none;
+}
+
+.shelf__carousel .carousel-dots__dot {
+  background: #d9d9d9;
+}
+
+.shelf__carousel .carousel-dots__dot[aria-current="true"] {
+  background: var(--color-black);
+}
+
+@media (max-width: 1023px) {
+  .shelf__track {
+    gap: 12px;
+    padding-inline: 4px;
+    margin-inline: -4px;
+  }
+
+  .shelf__carousel .carousel-arrow {
+    display: none;   /* no toque a própria rolagem já navega */
+  }
+}
