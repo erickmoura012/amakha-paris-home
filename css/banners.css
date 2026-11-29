@@ -42,17 +42,17 @@
   aspect-ratio: 556 / 681;
 }
 
-/* Cronograma capilar: quatro banners de 280×416 */
+/* Cronograma capilar: quatro banners de 280×416 (a grade do Figma tem 1165px, 3 a menos que o container) */
 .routine {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, 280px);
   gap: 15px;
 }
 
-/* Consultor: dois banners de ~575×333 */
+/* Consultor: banners de 575×333 e 572×331, como no Figma */
 .consultant {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 575px 572px;
   gap: 20px;
 }
 
@@ -62,6 +62,10 @@
   }
 
   .routine {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .consultant {
     grid-template-columns: repeat(2, 1fr);
   }
 }

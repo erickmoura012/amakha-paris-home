@@ -73,6 +73,7 @@ docs/estudo.md      -> anotações explicando cada decisão
 - **Carrinho:** estado em módulo próprio, salvo no `localStorage`. Cada mudança dispara o evento `cart:change`; o contador do cabeçalho e o mini cart escutam esse evento sem conhecer um ao outro. O mini cart não existe no Figma; desenhei com as cores e raios do restante da página, com quantidade, remoção, subtotal e barra de progresso para o frete grátis (R$ 199,90, o valor da barra de anúncio).
 - **Contador:** o prazo é calculado na primeira visita (2 dias, 12h, 25min, 45s, os números do layout) e guardado no `localStorage`, para não reiniciar a cada recarga.
 - **Responsivo em três faixas:** desktop (≥ 1024px) igual ao Figma; tablet e celular com menu em gaveta lateral, busca em linha própria, vitrines roláveis com o dedo, grids de banners em 2 e 1 colunas. O banner principal no celular fica alinhado à direita para a mensagem da oferta continuar visível.
+- **Newsletter:** além de nome e e-mail, pergunta "Sou um consultor?" (como no site real), com validação dos três campos e mensagem de retorno diferente para consultor.
 - **Acessibilidade:** link "pular para o conteúdo", `:focus-visible`, texto alternativo em todas as imagens, botões de ícone com texto para leitor de tela, `aria-expanded`/`aria-controls` nos menus, `role="dialog"` com foco preso no mini cart, `prefers-reduced-motion` desliga animações e autoplay.
 - **Ícones em sprite SVG** com `currentColor`: um arquivo, cacheado, e a cor segue o texto.
 - **Fonte Poppins pelo Google Fonts** com `preconnect`, apenas nos pesos usados.

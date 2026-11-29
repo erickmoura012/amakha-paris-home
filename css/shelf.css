@@ -3,6 +3,15 @@
    setas sobre as bordas e bolinhas de paginação.
    ========================================================================== */
 
+/* No Figma as duas primeiras vitrines ficam a 33px da seção anterior; a terceira, a 32px */
+.shelf {
+  margin-top: 33px;
+}
+
+.shelf--tight {
+  margin-top: 32px;
+}
+
 .shelf__carousel {
   position: relative;
 }

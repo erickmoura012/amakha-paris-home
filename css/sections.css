@@ -147,7 +147,7 @@
 
 /* No Figma a caixa de texto do primeiro card tem 80px (uma linha a mais), o que sobe o conteúdo 8px */
 .cause-card:first-child .cause-card__text {
-  min-height: 80px;
+  min-height: 78px;   /* 80 no Figma, menos o contorno de 1px do card (box-sizing: border-box) */
 }
 
 /* --- Redes sociais: card de chamada + setas + fotos de 249×249 ------------ */

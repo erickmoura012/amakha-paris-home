@@ -179,3 +179,9 @@ Com o print do Figma sobreposto no modo Difference, a página tinha o topo alinh
 - **`max-width: 100%` do reset vale para toda `img`**: a imagem do blog que precisa passar da caixa (recorte do Figma) só funcionou com `max-width: none` nela.
 - **Botão COMPRAR no modo responsivo do DevTools**: o emulador de dispositivo responde `(hover: none)`, então a regra "sempre visível no toque" mostrava o botão em todos os cards durante a conferência. Troquei por revelar no `:focus-within`: no celular, o primeiro toque na imagem foca o link e mostra o botão.
 - **O print exportado tem borda**: o frame do Figma tem sombra, então a imagem exportada veio com 4px de margem (1288×5967 em vez de 1280×5959). Na extensão, a origem correta é X = -4 e Y = -4; em 0/0 tudo parece 4px deslocado.
+
+## 19. Últimos ajustes finos
+
+- **Larguras que não são 1168**: no Figma a grade do cronograma tem 1165px (4 × 280 + 3 × 15) e a do consultor 1167px (575 + 20 + 572). Com `1fr` o navegador distribuía 1168 e as imagens ficavam 0,75px mais largas, logo 1px mais altas, e o erro ia se somando. Colunas em pixel resolvem.
+- **Rádio "Sou um consultor?"**: `fieldset` + `legend` é o jeito semântico de agrupar opções de uma mesma pergunta; o leitor de tela anuncia a pergunta ao chegar na primeira opção. No JS, `form.elements.consultor` devolve uma `RadioNodeList`, e `.value` traz a opção marcada ou vazio.
+- **Zoom do produto**: `transform: scale(1.1)` só na imagem, dentro de uma área com `overflow: hidden`, com curva `cubic-bezier(0.4, 0, 0.2, 1)` (acelera e desacelera suave). `transform` não dispara relayout, então a animação fica leve mesmo com 60 cards.
