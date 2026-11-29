@@ -42,6 +42,7 @@
 /* Primeira imagem do blog: no Figma ela está esticada e recortada (mostra 82% da largura, a partir de 6,4%) */
 .post-card__image--stretched img {
   width: 121.4%;
+  max-width: none;   /* o reset global limita img a 100%; aqui a imagem precisa passar da caixa */
   height: 170px;
   margin-left: -7.7%;
   object-fit: fill;
@@ -144,6 +145,11 @@
   font-weight: 300;
 }
 
+/* No Figma a caixa de texto do primeiro card tem 80px (uma linha a mais), o que sobe o conteúdo 8px */
+.cause-card:first-child .cause-card__text {
+  min-height: 80px;
+}
+
 /* --- Redes sociais: card de chamada + setas + fotos de 249×249 ------------ */
 .social {
   display: flex;
@@ -163,6 +169,12 @@
   box-shadow: 9px 0 8px -8px rgb(0 0 0 / 0.25);
   font-size: 1.25rem;
   font-weight: 300;
+  line-height: 26px;
+}
+
+/* Caixa de texto de 171px, como no Figma, para as quebras de linha baterem */
+.social__card span {
+  max-width: 171px;
 }
 
 .social__card a {

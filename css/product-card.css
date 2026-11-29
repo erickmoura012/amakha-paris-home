@@ -127,11 +127,8 @@
   color: var(--color-black);
 }
 
-@media (hover: none) {
-  .product-card__buy {
-    transform: translateY(0);
-  }
-}
+/* Em telas de toque não há hover: o primeiro toque na imagem foca o link do card
+   (focus-within) e revela o botão; o segundo toque compra. */
 
 /* --- Informações ---------------------------------------------------------- */
 .product-card__benefits {
