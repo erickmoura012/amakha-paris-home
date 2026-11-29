@@ -110,9 +110,10 @@
     min-height: 0;
   }
 
-  .launches__side img {
-    height: 100%;
-    aspect-ratio: auto;
+  /* 2 × 164 + 15 de espaço = 343, a altura do banner retrato em 280px de largura.
+     Duas classes para vencer ".launches .banner-link img", que fixa a outra proporção. */
+  .launches .launches__side img {
+    aspect-ratio: 280 / 164;
     object-fit: cover;
   }
 
