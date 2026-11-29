@@ -250,9 +250,13 @@
   height: 33px;
 }
 
+/* Medidas tiradas das letras vetorizadas do Figma: caixa alta de 8,5px (fonte 12px),
+   linhas a 13px e o bloco de texto 2px acima do centro do ícone */
 .perk__text {
-  font-size: 0.6875rem;
-  line-height: 1.3;
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  line-height: 13px;
+  white-space: nowrap;   /* as larguras fixas dos itens são as do Figma; o texto não pode quebrar */
 }
 
 .perk__text strong {
@@ -261,7 +265,8 @@
 
 .perk__text small {
   display: block;
-  font-size: 0.5625rem;
+  font-size: 0.6875rem;
+  line-height: 13px;
 }
 
 /* --- Tablet e celular ----------------------------------------------------- */

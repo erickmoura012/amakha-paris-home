@@ -247,7 +247,7 @@
 /* A primeira linha do endereço não quebra e fica na largura da caixa do Figma (182px) */
 .footer-nav__list--contact address {
   white-space: nowrap;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.45px;   /* "Sede: R. do Sacramento, 522" com os 182px da caixa do Figma */
 }
 
 .footer-nav__list--contact address small {
