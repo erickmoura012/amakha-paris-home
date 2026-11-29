@@ -183,5 +183,5 @@ Com o print do Figma sobreposto no modo Difference, a página tinha o topo alinh
 ## 19. Últimos ajustes finos
 
 - **Larguras que não são 1168**: no Figma a grade do cronograma tem 1165px (4 × 280 + 3 × 15) e a do consultor 1167px (575 + 20 + 572). Com `1fr` o navegador distribuía 1168 e as imagens ficavam 0,75px mais largas, logo 1px mais altas, e o erro ia se somando. Colunas em pixel resolvem.
-- **Rádio "Sou um consultor?"**: `fieldset` + `legend` é o jeito semântico de agrupar opções de uma mesma pergunta; o leitor de tela anuncia a pergunta ao chegar na primeira opção. No JS, `form.elements.consultor` devolve uma `RadioNodeList`, e `.value` traz a opção marcada ou vazio.
+- **Primeira página das vitrines igual ao Figma**: o layout repete "Athena, R$ 320 por R$ 255" nos cinco cards. Com nomes e preços diferentes as caixas de texto estavam no lugar certo, mas a comparação pixel a pixel mostrava tudo "dobrado". Decisão: primeira página fiel ao desenho, páginas seguintes com catálogo variado. O selo aceita um texto fixo (`badge`) ou calcula o percentual.
 - **Zoom do produto**: `transform: scale(1.1)` só na imagem, dentro de uma área com `overflow: hidden`, com curva `cubic-bezier(0.4, 0, 0.2, 1)` (acelera e desacelera suave). `transform` não dispara relayout, então a animação fica leve mesmo com 60 cards.

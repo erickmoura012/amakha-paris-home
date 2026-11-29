@@ -4,12 +4,18 @@
 
 const IMAGE_PATH = "assets/images/produtos";
 
-const catalog = [
-  { id: "athena-100", name: "Perfume Feminino Athena 100ml Amakha Paris", price: 255, oldPrice: 320, image: `${IMAGE_PATH}/athena.png`, flags: ["Cupom com 15%OFF", "Dia do consumidor"] },
-  { id: "fortune-100", name: "Perfume Feminino Fortune 100ml Amakha Paris", price: 239.9, oldPrice: 289.9, image: `${IMAGE_PATH}/fortune.png` },
-  { id: "rb-romantico-100", name: "Perfume Masculino RB Romântico 100ml Amakha Paris", price: 249.9, oldPrice: 299, image: `${IMAGE_PATH}/rb-romantico.png` },
-  { id: "db-romantico-100", name: "Perfume Feminino DB Romântico 100ml Amakha Paris", price: 229.9, oldPrice: 279.9, image: `${IMAGE_PATH}/db-romantico.png` },
-  { id: "chic-woman-100", name: "Perfume Feminino Chic Woman 100ml Amakha Paris", price: 264.9, oldPrice: 310, image: `${IMAGE_PATH}/chic-woman.png` },
+// Os cinco primeiros reproduzem a primeira página do layout (mesmo nome e preço em todos,
+// como está no Figma); o selo "10%" é o do desenho e vem por "badge". Os demais formam
+// as páginas seguintes do carrossel, com produtos e preços variados.
+const featured = [
+  { id: "athena-100", name: "Perfume Feminino Athena 100ml Amakha Paris", price: 255, oldPrice: 320, badge: "10%", image: `${IMAGE_PATH}/athena.png`, flags: ["Cupom com 15%OFF", "Dia do consumidor"] },
+  { id: "fortune-100", name: "Perfume Feminino Athena 100ml Amakha Paris", price: 255, oldPrice: 320, badge: "10%", image: `${IMAGE_PATH}/fortune.png` },
+  { id: "rb-romantico-100", name: "Perfume Feminino Athena 100ml Amakha Paris", price: 255, oldPrice: 320, badge: "10%", image: `${IMAGE_PATH}/rb-romantico.png` },
+  { id: "db-romantico-100", name: "Perfume Feminino Athena 100ml Amakha Paris", price: 255, oldPrice: 320, badge: "10%", image: `${IMAGE_PATH}/db-romantico.png` },
+  { id: "chic-woman-100", name: "Perfume Feminino Athena 100ml Amakha Paris", price: 255, oldPrice: 320, badge: "10%", image: `${IMAGE_PATH}/chic-woman.png` },
+];
+
+const more = [
   { id: "athena-15", name: "Perfume de Bolso Athena 15ml Amakha Paris", price: 59.9, oldPrice: 74.9, image: `${IMAGE_PATH}/athena.png` },
   { id: "fortune-15", name: "Perfume de Bolso Fortune 15ml Amakha Paris", price: 54.9, oldPrice: 69.9, image: `${IMAGE_PATH}/fortune.png` },
   { id: "rb-romantico-15", name: "Perfume de Bolso RB Romântico 15ml Amakha Paris", price: 62.9, oldPrice: 79.9, image: `${IMAGE_PATH}/rb-romantico.png` },
@@ -27,9 +33,11 @@ const catalog = [
   { id: "chic-woman-splash", name: "Body Splash Chic Woman 200ml Amakha Paris", price: 89.9, oldPrice: 109.9, image: `${IMAGE_PATH}/chic-woman.png` },
 ];
 
-// Percentual de desconto calculado a partir dos preços, para o selo nunca "mentir"
-export function discountOf({ price, oldPrice }) {
-  return Math.round((1 - price / oldPrice) * 100);
+const catalog = [...featured, ...more];
+
+// Texto do selo: o que vier em "badge" ou, se não houver, o desconto calculado a partir dos preços
+export function badgeOf({ badge, price, oldPrice }) {
+  return badge ?? `${Math.round((1 - price / oldPrice) * 100)}%`;
 }
 
 // Cada vitrine mostra o catálogo a partir de um ponto diferente
@@ -37,11 +45,12 @@ function rotate(list, offset) {
   return [...list.slice(offset), ...list.slice(0, offset)];
 }
 
-// 20 produtos por vitrine = 4 páginas de 5 no desktop, como as 4 bolinhas do layout
+// 20 produtos por vitrine = 4 páginas de 5 no desktop, como as 4 bolinhas do layout.
+// A primeira página é sempre a do layout; as outras três mudam de ordem em cada vitrine.
 export const shelves = {
-  preferidos: catalog,
-  perfumes: rotate(catalog, 5),
-  rotina: rotate(catalog, 10),
+  preferidos: [...featured, ...more],
+  perfumes: [...featured, ...rotate(more, 5)],
+  rotina: [...featured, ...rotate(more, 10)],
 };
 
 export function findProduct(id) {

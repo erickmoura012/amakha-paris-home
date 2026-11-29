@@ -107,6 +107,7 @@ button {
   margin-bottom: 16px;
   font-size: 1.25rem;
   font-weight: 600;
+  line-height: 26px;   /* 20px × 1,31 daria 26,19 e a fração se acumulava seção a seção */
   text-align: center;
 }
 

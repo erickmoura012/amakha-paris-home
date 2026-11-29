@@ -7,7 +7,6 @@ export function initNewsletter() {
   const feedback = form.querySelector("[data-newsletter-feedback]");
   const name = form.elements.nome;
   const email = form.elements.email;
-  const consultant = form.elements.consultor;   // RadioNodeList: .value é a opção marcada ("" se nenhuma)
 
   function showMessage(text, type) {
     feedback.textContent = text;
@@ -29,14 +28,7 @@ export function initNewsletter() {
       return;
     }
 
-    if (!consultant.value) {
-      showMessage("Conta pra gente: você é consultor(a)?", "error");
-      form.querySelector("[name=consultor]").focus();
-      return;
-    }
-
-    const greeting = consultant.value === "sim" ? "Bom ter você no time" : "Bem-vindo(a)";
-    showMessage(`${greeting}, ${name.value.trim()}! Você vai receber nossas novidades em ${email.value.trim()}.`, "success");
+    showMessage(`Pronto, ${name.value.trim()}! Você vai receber nossas novidades em ${email.value.trim()}.`, "success");
     form.reset();
   });
 }

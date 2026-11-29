@@ -84,40 +84,6 @@
   width: 293px;
 }
 
-/* Pergunta "Sou um consultor?" entre o e-mail e o botão */
-.newsletter__choice {
-  display: flex;
-  align-items: center;
-  gap: 4px 12px;
-  min-width: 0;
-  margin: 0 8px;
-  padding: 0;
-  border: 0;
-}
-
-.newsletter__choice legend {
-  float: left;   /* legend no fluxo do flex, ao lado das opções */
-  margin-right: 4px;
-  color: var(--color-yellow);
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-
-.newsletter__choice label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.875rem;
-  cursor: pointer;
-}
-
-.newsletter__choice input {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  accent-color: var(--color-yellow);
-}
-
 .newsletter__button {
   width: 178px;
   height: 40px;
@@ -151,13 +117,13 @@
 /* --- Colunas -------------------------------------------------------------- */
 .footer-divider {
   height: 0;
-  margin: 35px 0 36px;
+  margin: 35px 0 35px;   /* 36 no Figma, menos o 1px da própria borda */
   border: 0;
   border-top: 1px solid #bcbaba;
 }
 
 .footer-divider--bottom {
-  margin: 36px 0 33px;
+  margin: 36px 0 35px;
 }
 
 /* minmax(0, 1fr): sem o 0, uma coluna com conteúdo largo (o e-mail) crescia e desalinhava as outras */
@@ -267,6 +233,11 @@
   font-size: 0.75rem;
 }
 
+/* Em bloco, a 2ª linha do telefone usa a própria altura de linha (12px × 1,3), como no Figma */
+.footer-nav__list--contact small {
+  display: block;
+}
+
 .footer-nav__list--contact address strong {
   font-size: 0.875rem;
 }
@@ -326,13 +297,8 @@
     width: 100%;
   }
 
-  .newsletter__choice {
-    width: 100%;
-    margin: 4px 0;
-  }
-
   .footer-divider--bottom {
-  margin: 36px 0 33px;
+  margin: 36px 0 35px;
 }
 
 .footer-columns {
@@ -357,7 +323,7 @@
 
 @media (max-width: 599px) {
   .footer-divider--bottom {
-  margin: 36px 0 33px;
+  margin: 36px 0 35px;
 }
 
 .footer-columns {
