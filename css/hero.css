@@ -139,6 +139,7 @@
   font-weight: 700;
   font-style: italic;
   line-height: 26px;
+  letter-spacing: -0.25px;   /* o navegador desenha o itálico 4px mais largo que o Figma (319px) */
   text-transform: uppercase;
 }
 
@@ -149,11 +150,11 @@
 }
 
 /* Contador: 4 blocos de 44px com dois pontos entre eles */
+/* Dígitos proporcionais (o "1" é mais estreito), como no Figma; cada bloco centraliza o seu valor */
 .countdown {
   display: flex;
   align-items: flex-start;
   gap: 14px;
-  font-variant-numeric: tabular-nums;
 }
 
 .countdown__unit {
@@ -163,8 +164,14 @@
   width: 44px;
 }
 
+/* O bloco dos segundos tem 48px no Figma (os dígitos de "virada" ocupam mais) */
+.countdown__unit:last-child {
+  width: 48px;
+}
+
 .countdown__value {
   display: flex;
+  justify-content: center;
   height: 44px;
   font-size: 1.875rem;
   font-weight: 500;
@@ -201,10 +208,12 @@
 }
 
 .countdown__separator {
+  width: 6px;
   padding-top: 8px;
   font-size: 1.25rem;
   font-weight: 600;
   line-height: 1.5;
+  text-align: center;
 }
 
 /* --- Benefícios da loja --------------------------------------------------- */
