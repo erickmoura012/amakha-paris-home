@@ -138,7 +138,7 @@ Acessibilidade do painel: `role="dialog"`, `aria-modal="true"`, foco vai para o 
 
 ## 13. Git
 
-Commits pequenos, no imperativo e em português, um por "pedaço" entregue:
+Commits pequenos, no imperativo e em inglês (padrão da maioria dos times e do próprio Git), um por "pedaço" entregue:
 `feat:` nova funcionalidade, `style:` só CSS/visual, `fix:` correção, `docs:` README/estudo, `chore:` configuração.
 `.gitattributes` com `* text=auto eol=lf` para o repositório guardar sempre LF, mesmo editando no Windows.
 
