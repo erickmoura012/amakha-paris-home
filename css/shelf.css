@@ -14,9 +14,11 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: none;      /* Firefox */
   -webkit-overflow-scrolling: touch;
-  /* Espaço para a sombra do card não ser cortada pelo overflow */
+  /* 4px verticais para a sombra do card não ser cortada; 1px lateral porque no Figma
+     os 5 cards (1166px) ficam centralizados na faixa de 1168px */
   padding: 4px 1px;
-  margin: -4px -1px;
+  margin: -4px 0;
+  scroll-padding-inline: 1px;
 }
 
 .shelf__track::-webkit-scrollbar {
@@ -28,9 +30,9 @@
   scroll-snap-align: start;
 }
 
-/* Setas: 35×35, 141px abaixo do topo dos cards (altura da imagem), nas bordas do container */
+/* Setas: 35×35, a 141px do topo dos cards (que começam 4px abaixo da faixa), nas bordas do container */
 .shelf__carousel .carousel-arrow {
-  top: 141px;
+  top: 147px;   /* o Figma varia entre 141 e 145px abaixo dos cards; 147 da faixa fica a 1-2px de todas */
   transform: none;
 }
 

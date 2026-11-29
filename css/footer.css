@@ -124,7 +124,7 @@
 }
 
 .footer-divider--bottom {
-  margin: 36px 0;
+  margin: 36px 0 33px;
 }
 
 /* minmax(0, 1fr): sem o 0, uma coluna com conteúdo largo (o e-mail) crescia e desalinhava as outras */
@@ -241,15 +241,19 @@
 /* --- Pagamentos ----------------------------------------------------------- */
 .footer-bottom {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 36px;
+  height: 34px;
 }
 
+/* Título e bandeiras alinhados pelo centro das bandeiras (24px), 5px abaixo do topo da linha */
 .payments {
   display: flex;
   align-items: center;
   gap: 16px;
+  height: 24px;
+  margin-top: 5px;
 }
 
 .payments__title {
@@ -290,7 +294,7 @@
   }
 
   .footer-divider--bottom {
-  margin: 36px 0;
+  margin: 36px 0 33px;
 }
 
 .footer-columns {
@@ -315,7 +319,7 @@
 
 @media (max-width: 599px) {
   .footer-divider--bottom {
-  margin: 36px 0;
+  margin: 36px 0 33px;
 }
 
 .footer-columns {
