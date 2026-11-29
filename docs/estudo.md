@@ -178,7 +178,7 @@ Com o print do Figma sobreposto no modo Difference, a página tinha o topo alinh
 - **Fonte certa importa na largura**: endereços, telefone, newsletter e "formas de pagamento" usam Inter no Figma. Em Poppins, o texto é mais largo e quebra em uma linha a mais.
 - **`max-width: 100%` do reset vale para toda `img`**: a imagem do blog que precisa passar da caixa (recorte do Figma) só funcionou com `max-width: none` nela.
 - **Botão COMPRAR no modo responsivo do DevTools**: o emulador de dispositivo responde `(hover: none)`, então a regra "sempre visível no toque" mostrava o botão em todos os cards durante a conferência. Troquei por revelar no `:focus-within`: no celular, o primeiro toque na imagem foca o link e mostra o botão.
-- **O print exportado tem borda**: o frame do Figma tem sombra, então a imagem exportada veio com 4px de margem (1288×5967 em vez de 1280×5959). Na extensão, a origem correta é X = -4 e Y = -4; em 0/0 tudo parece 4px deslocado.
+- **O print exportado tem borda**: o frame do Figma tem sombra, então a imagem exportada veio maior (1288×5967 em vez de 1280×5959). Medindo os pixels, a margem é de 4px só à esquerda (em cima é 0; o resto fica embaixo e à direita). Na extensão, a origem correta é X = -4 e Y = 0; com Y = -4 tudo parece 4px mais alto no Figma do que na página.
 
 ## 19. Últimos ajustes finos
 
