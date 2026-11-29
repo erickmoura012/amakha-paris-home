@@ -190,6 +190,23 @@
   text-transform: uppercase;
 }
 
+/* No desktop o botão do título é só texto (o acordeão existe apenas no celular) */
+.footer-nav__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: default;
+}
+
+.footer-nav__icon {
+  display: none;
+}
+
 .footer-nav__list {
   display: flex;
   flex-direction: column;
@@ -309,18 +326,106 @@
     width: 100%;
   }
 
-  .footer-divider--bottom {
-  margin: 36px 0 35px;
-}
-
-.footer-columns {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 32px 20px;
+  /* Rodapé em uma coluna: marca, selo e depois os grupos em acordeão, como no site oficial */
+  .footer-columns {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
   }
 
+  .footer-group {
+    display: contents;   /* solta os filhos (duas navs e o selo) para ordená-los na coluna */
+  }
+
+  /* Ordem: marca (-2), selo (-1) e depois os grupos do acordeão */
   .footer-brand {
-    grid-column: 1 / -1;
+    order: -2;
     align-items: flex-start;
+    margin-bottom: 24px;
+  }
+
+  .footer-seal {
+    order: -1;
+    margin-bottom: 24px;
+  }
+
+  .footer-nav {
+    border-top: 1px solid var(--color-black);
+  }
+
+  /* A linha de fechamento do último grupo é o próprio divisor do rodapé */
+  .footer-divider--bottom {
+    margin-top: 0;
+  }
+
+  .footer-nav__title {
+    margin: 0;
+  }
+
+  .footer-nav__toggle {
+    min-height: 56px;
+    padding: 16px 0;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* Ícone de mais/menos desenhado em CSS: duas barras, a vertical some quando aberto */
+  .footer-nav__icon {
+    position: relative;
+    display: block;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+
+  .footer-nav__icon::before,
+  .footer-nav__icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 14px;
+    height: 3px;
+    background: currentColor;
+    transform: translateY(-50%);
+    transition: transform var(--transition-base), opacity var(--transition-base);
+  }
+
+  .footer-nav__icon::after {
+    transform: translateY(-50%) rotate(90deg);
+  }
+
+  .footer-nav__toggle[aria-expanded="true"] .footer-nav__icon::after {
+    transform: translateY(-50%) rotate(0deg);
+    opacity: 0;
+  }
+
+  /* Conteúdo recolhido por padrão; abre animando a altura máxima */
+  .footer-nav__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-base), padding var(--transition-base);
+  }
+
+  .footer-nav__title:has(.footer-nav__toggle[aria-expanded="true"]) + .footer-nav__list {
+    max-height: 400px;
+  }
+
+  .footer-nav__list > li {
+    overflow: hidden;
+    padding-left: 16px;
+  }
+
+  .footer-nav__list > li + li {
+    margin-top: 8px;
+  }
+
+  .footer-nav__toggle[aria-expanded="true"] + .footer-nav__list,
+  .footer-nav__title:has(.footer-nav__toggle[aria-expanded="true"]) + .footer-nav__list {
+    padding: 4px 0 20px;
   }
 
   .footer-bottom {
@@ -334,11 +439,7 @@
 }
 
 @media (max-width: 599px) {
-  .footer-divider--bottom {
-  margin: 36px 0 35px;
-}
-
-.footer-columns {
-    grid-template-columns: 1fr;
+  .site-footer {
+    padding-inline: 16px;
   }
 }

@@ -85,3 +85,9 @@
     display: none;   /* no toque a própria rolagem já navega */
   }
 }
+
+@media (max-width: 599px) {
+  .shelf__carousel .carousel-dots {
+    display: none;   /* com 1 card por página seriam 20 bolinhas */
+  }
+}

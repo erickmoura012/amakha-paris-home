@@ -7,6 +7,7 @@ import { initMinicart } from "./components/minicart.js";
 import { initWishlist } from "./components/wishlist.js";
 import { initSearch } from "./components/search.js";
 import { initNewsletter } from "./components/newsletter.js";
+import { initFooterAccordion } from "./components/footer-accordion.js";
 
 initNavigation();
 renderShelves();   // antes dos carrosséis e dos favoritos: eles precisam dos cards no DOM
@@ -19,3 +20,4 @@ initMinicart({ onBeforeOpen: () => wishlist.isOpen() && wishlist.close() });
 
 initSearch();
 initNewsletter();
+initFooterAccordion();

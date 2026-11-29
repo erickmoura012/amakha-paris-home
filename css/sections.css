@@ -241,15 +241,43 @@
 
 /* --- Tablet e celular ----------------------------------------------------- */
 @media (max-width: 1023px) {
-  .blog__grid,
-  .causes__grid {
+  .blog__grid {
     grid-template-columns: 1fr;
     max-width: 480px;
     margin-inline: auto;
   }
 
+  /* Causas: faixa com rolagem lateral (3 cards menores, sem borda), como no site oficial */
+  .causes {
+    padding-inline: 0;
+  }
+
   .causes__grid {
+    display: flex;
+    gap: 16px;
+    max-width: none;
     margin-top: 20px;
+    padding: 0 16px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+  }
+
+  .cause-card {
+    flex: 0 0 168px;
+    min-height: 0;
+    padding: 16px 8px;
+    border: 0;
+    scroll-snap-align: start;
+  }
+
+  .cause-card img {
+    width: 104px;
+    height: 114px;
+  }
+
+  .cause-card__text {
+    max-width: 164px;
   }
 
   .post-card__body {
