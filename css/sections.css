@@ -241,10 +241,23 @@
 
 /* --- Tablet e celular ----------------------------------------------------- */
 @media (max-width: 1023px) {
+  /* Blog: faixa com rolagem lateral, como as causas */
+  .blog {
+    padding-inline: 0;
+  }
+
   .blog__grid {
-    grid-template-columns: 1fr;
-    max-width: 480px;
-    margin-inline: auto;
+    display: flex;
+    gap: 16px;
+    padding: 0 16px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+  }
+
+  .post-card {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
   }
 
   /* Causas: faixa com rolagem lateral (3 cards menores, sem borda), como no site oficial */

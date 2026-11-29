@@ -21,7 +21,6 @@
   gap: 9px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;      /* Firefox */
   -webkit-overflow-scrolling: touch;
   /* 4px verticais para a sombra do card não ser cortada; 1px lateral porque no Figma
      os 5 cards (1166px) ficam centralizados na faixa de 1168px */
@@ -30,8 +29,15 @@
   scroll-padding-inline: 1px;
 }
 
-.shelf__track::-webkit-scrollbar {
-  display: none;              /* Chrome, Safari, Edge */
+/* No desktop as setas e bolinhas navegam; a barra fica escondida */
+@media (min-width: 1024px) {
+  .shelf__track {
+    scrollbar-width: none;    /* Firefox */
+  }
+
+  .shelf__track::-webkit-scrollbar {
+    display: none;            /* Chrome, Safari, Edge */
+  }
 }
 
 .shelf__item {
@@ -77,7 +83,7 @@
 @media (max-width: 1023px) {
   .shelf__track {
     gap: 12px;
-    padding-inline: 4px;
+    padding: 4px 4px 12px;
     margin-inline: -4px;
   }
 

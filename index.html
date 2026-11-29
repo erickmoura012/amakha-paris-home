@@ -383,7 +383,7 @@
     <section class="section shelf" aria-labelledby="vitrine-preferidos-titulo" data-shelf="preferidos">
       <h2 class="section-title" id="vitrine-preferidos-titulo">Os Preferidos da Amakha Paris</h2>
       <div class="shelf__carousel" data-carousel data-mode="scroll">
-        <ul class="shelf__track" data-carousel-track data-products-list></ul>
+        <ul class="shelf__track scroll-strip" data-carousel-track data-products-list></ul>
         <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
           <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-left"></use></svg>
           <span class="sr-only">Produtos anteriores</span>
@@ -416,7 +416,7 @@
     <section class="section shelf" aria-labelledby="vitrine-perfumes-titulo" data-shelf="perfumes">
       <h2 class="section-title" id="vitrine-perfumes-titulo">Perfumes que despertam emoções: Experimente a magia da Amakha Paris</h2>
       <div class="shelf__carousel" data-carousel data-mode="scroll">
-        <ul class="shelf__track" data-carousel-track data-products-list></ul>
+        <ul class="shelf__track scroll-strip" data-carousel-track data-products-list></ul>
         <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
           <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-left"></use></svg>
           <span class="sr-only">Produtos anteriores</span>
@@ -452,7 +452,7 @@
     <section class="section shelf shelf--tight" aria-labelledby="vitrine-rotina-titulo" data-shelf="rotina">
       <h2 class="section-title" id="vitrine-rotina-titulo">Sua rotina de beleza e bem estar para brilhar todos os dias</h2>
       <div class="shelf__carousel" data-carousel data-mode="scroll">
-        <ul class="shelf__track" data-carousel-track data-products-list></ul>
+        <ul class="shelf__track scroll-strip" data-carousel-track data-products-list></ul>
         <button class="carousel-arrow carousel-arrow--prev" type="button" data-carousel-prev>
           <svg aria-hidden="true" width="35" height="35"><use href="assets/icons/sprite.svg#icon-arrow-left"></use></svg>
           <span class="sr-only">Produtos anteriores</span>
@@ -480,7 +480,7 @@
     <!-- Blog -->
     <section class="section blog" aria-labelledby="blog-titulo">
       <h2 class="section-title" id="blog-titulo">Nosso Blog</h2>
-      <div class="blog__grid">
+      <div class="blog__grid scroll-strip">
         <article class="post-card">
           <a class="post-card__image post-card__image--stretched" href="#blog-dermocosmeticos" tabindex="-1" aria-hidden="true">
             <img src="assets/images/blog/dermocosmeticos.jpg" alt="" width="376" height="170" loading="lazy">
@@ -517,7 +517,7 @@
     <!-- Nossas causas -->
     <section class="causes" aria-labelledby="causas-titulo">
       <h2 class="section-title section-title--flush" id="causas-titulo">Nossas Causas</h2>
-      <div class="causes__grid">
+      <div class="causes__grid scroll-strip">
         <article class="cause-card">
           <img src="assets/images/causas/pontos-de-apoio.png" alt="" width="130" height="143" loading="lazy">
           <h3 class="cause-card__title">Pontos de Apoio</h3>
@@ -613,7 +613,10 @@
               <li><a href="#encontre-consultor">Encontre um Consultor</a></li>
             </ul>
           </nav>
-          <img class="footer-seal" src="assets/images/selo-qualidade.png" alt="Selo de qualidade" width="72" height="72" loading="lazy">
+          <picture class="footer-seal">
+            <source media="(max-width: 1023px)" srcset="assets/images/selo-qualidade-mobile.png" width="328" height="41">
+            <img src="assets/images/selo-qualidade.png" alt="Selo Premium Quality Internacional" width="72" height="72" loading="lazy">
+          </picture>
         </div>
 
         <nav class="footer-nav" aria-labelledby="footer-ajuda">

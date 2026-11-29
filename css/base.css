@@ -119,6 +119,33 @@ address {
   font-style: normal;
 }
 
+/* Faixas com rolagem lateral no celular (causas, blog, vitrines): barra fina e visível,
+   como no site oficial, para o usuário perceber que há mais conteúdo ao lado */
+@media (max-width: 1023px) {
+  .scroll-strip::-webkit-scrollbar {
+    display: block;
+    height: 4px;
+  }
+
+  .scroll-strip::-webkit-scrollbar-track {
+    border-radius: var(--radius-pill);
+    background: #dcdcdc;
+  }
+
+  .scroll-strip::-webkit-scrollbar-thumb {
+    border-radius: var(--radius-pill);
+    background: var(--color-black);
+  }
+
+  /* Firefox não tem ::-webkit-scrollbar; usa as propriedades padrão */
+  @supports not selector(::-webkit-scrollbar) {
+    .scroll-strip {
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-black) #dcdcdc;
+    }
+  }
+}
+
 /* Respeita quem prefere menos movimento */
 @media (prefers-reduced-motion: reduce) {
   *,
