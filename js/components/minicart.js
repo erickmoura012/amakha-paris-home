@@ -75,7 +75,7 @@ export function initMinicart({ onBeforeOpen } = {}) {
     addItem(button.closest("[data-product-id]").dataset.productId);
 
     // feedback rápido no próprio botão antes de abrir o painel
-    const label = button.firstChild;
+    const label = button.querySelector("[data-buy-label]");
     const original = label.textContent;
     button.classList.add("is-added");
     label.textContent = "Adicionado ✓";

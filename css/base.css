@@ -9,7 +9,17 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  /* Os painéis laterais fechados ficam fora da tela à direita (translateX(100%)); o clip impede
+     que eles criem rolagem horizontal. "clip" não vira um contêiner de rolagem, então o
+     cabeçalho sticky continua funcionando (com overflow: hidden ele quebraria). */
+  overflow-x: clip;
   scroll-behavior: smooth;
+}
+
+@supports not (overflow: clip) {
+  body {
+    overflow-x: hidden;
+  }
 }
 
 body {

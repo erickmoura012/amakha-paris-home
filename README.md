@@ -52,6 +52,7 @@ js/
     search.js       -> busca ao vivo no catálogo
     newsletter.js   -> validação do formulário
     footer-accordion.js -> acordeão do rodapé no celular
+    marquee.js      -> letreiro da barra de anúncio no celular
 assets/
   icons/sprite.svg  -> todos os ícones (vuesax linear, exportados do Figma)
   images/           -> imagens otimizadas em 2x
@@ -74,6 +75,8 @@ docs/estudo.md      -> anotações explicando cada decisão
 - **Card de produto:** o Figma mostra o primeiro card com botão COMPRAR e flags ("Cupom com 15%OFF", "Dia do consumidor"); interpretei o botão como estado de hover (ele sobe de baixo da imagem) e as flags como dado do produto (nem todo produto tem cupom). Em telas de toque o botão fica sempre visível.
 - **Carrinho:** estado em módulo próprio, salvo no `localStorage`. Cada mudança dispara o evento `cart:change`; o contador do cabeçalho e o mini cart escutam esse evento sem conhecer um ao outro. O mini cart não existe no Figma; desenhei com as cores e raios do restante da página, com quantidade, remoção, subtotal e barra de progresso para o frete grátis (R$ 199,90, o valor da barra de anúncio).
 - **Contador:** o prazo é calculado na primeira visita (2 dias, 12h, 25min, 45s, os números do layout) e guardado no `localStorage`, para não reiniciar a cada recarga.
+- **Cabeçalho no celular como no site oficial:** fixo ao rolar, logo centralizado, ícones de conta, favoritos e carrinho à direita, busca em linha própria e a barra de anúncio em letreiro contínuo. O botão de comprar vira um círculo amarelo com a sacola no canto do card.
+- **Entre 1024 e 1279px** o layout de desktop continua, com margens menores e grades fluidas, para nada estourar em notebooks menores.
 - **Celular como no site oficial:** "Nossas causas", o blog e as vitrines viram faixas com rolagem lateral e barra fina visível; o rodapé vira acordeão (títulos clicáveis com +/−) e o selo de qualidade troca para a versão larga. É o padrão do site real da Amakha em 375px.
 - **Responsivo em três faixas:** desktop (≥ 1024px) igual ao Figma; tablet e celular com menu em gaveta lateral, busca em linha própria, vitrines roláveis com o dedo, grids de banners em 2 e 1 colunas. O banner principal no celular fica alinhado à direita para a mensagem da oferta continuar visível.
 - **Acessibilidade:** link "pular para o conteúdo", `:focus-visible`, texto alternativo em todas as imagens, botões de ícone com texto para leitor de tela, `aria-expanded`/`aria-controls` nos menus, `role="dialog"` com foco preso no mini cart, `prefers-reduced-motion` desliga animações e autoplay.

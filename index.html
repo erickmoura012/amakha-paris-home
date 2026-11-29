@@ -25,15 +25,17 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
-    <div class="announcement">
-      <p class="announcement__text">
-        SEMANA DO <strong>CONSUMIDOR</strong>
-        <svg aria-hidden="true" width="14" height="14"><use href="assets/icons/sprite.svg#icon-star"></use></svg>
-      </p>
-      <a class="announcement__badge" href="#frete-gratis">
-        <svg aria-hidden="true" width="14" height="14"><use href="assets/icons/sprite.svg#icon-gift"></use></svg>
-        Frete grátis em compras acima de 199,90 R$
-      </a>
+    <div class="announcement" data-marquee>
+      <div class="announcement__inner">
+        <p class="announcement__text">
+          SEMANA DO <strong>CONSUMIDOR</strong>
+          <svg aria-hidden="true" width="14" height="14"><use href="assets/icons/sprite.svg#icon-star"></use></svg>
+        </p>
+        <a class="announcement__badge" href="#frete-gratis">
+          <svg aria-hidden="true" width="14" height="14"><use href="assets/icons/sprite.svg#icon-gift"></use></svg>
+          Frete grátis em compras acima de 199,90 R$
+        </a>
+      </div>
     </div>
 
     <div class="header">
@@ -59,15 +61,14 @@
           <div class="search-results" id="busca-resultados" role="listbox" aria-label="Resultados da busca" hidden data-search-results></div>
         </form>
 
-        <a class="account" href="#minha-conta">
-          <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-profile-circle"></use></svg>
-          <span class="account__text">
-            <strong class="account__title">Minha conta</strong>
-            <span class="account__subtitle">Entre ou cadastra-se</span>
-          </span>
-        </a>
-
         <div class="header__actions">
+          <a class="account" href="#minha-conta">
+            <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-profile-circle"></use></svg>
+            <span class="account__text">
+              <strong class="account__title">Minha conta</strong>
+              <span class="account__subtitle">Entre ou cadastra-se</span>
+            </span>
+          </a>
           <button class="icon-button" type="button" aria-controls="favoritos" aria-expanded="false" data-wishlist-toggle>
             <svg aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-heart"></use></svg>
             <span class="icon-button__count" data-wishlist-count aria-hidden="true" hidden>0</span>
@@ -399,7 +400,7 @@
     <!-- Lançamentos -->
     <section class="section" aria-labelledby="lancamentos-titulo">
       <h2 class="section-title" id="lancamentos-titulo">Potencialize sua saúde com os nossos lançamentos</h2>
-      <div class="launches">
+      <div class="launches scroll-strip">
         <a class="banner-link launches__main" href="#mel-capilar">
           <img src="assets/images/lancamentos/mel-capilar.jpg" alt="Linha Mel Capilar: brilho radiante e nutrição poderosa. Kit completo com 25% off. Aproveite." width="556" height="681" loading="lazy">
         </a>
@@ -745,7 +746,7 @@
         <p class="cart-item__name"></p>
         <p class="cart-item__price"></p>
         <button class="button button--primary button--small" type="button" data-add-to-cart>
-          Comprar<span class="sr-only">: <span data-product-name></span></span>
+          <span data-buy-label>Comprar</span><span class="sr-only">: <span data-product-name></span></span>
         </button>
       </div>
       <button class="cart-item__remove" type="button" data-wishlist-remove>
@@ -794,7 +795,8 @@
             <span class="sr-only">Favoritar <span data-product-name></span></span>
           </button>
           <button class="product-card__buy" type="button" data-add-to-cart>
-            Comprar<span class="sr-only">: <span data-product-name></span></span>
+            <svg class="product-card__buy-icon" aria-hidden="true" width="22" height="22"><use href="assets/icons/sprite.svg#icon-bag"></use></svg>
+            <span class="product-card__buy-text" data-buy-label>Comprar</span><span class="sr-only">: <span data-product-name></span></span>
           </button>
         </div>
         <div class="product-card__benefits">

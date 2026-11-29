@@ -57,6 +57,17 @@
   gap: 20px;
 }
 
+/* Em telas de 1024 a 1279px as grades de largura fixa viram fluidas */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .routine {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .consultant {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 1023px) {
   .launches {
     grid-template-columns: 1fr 1fr;
@@ -72,12 +83,28 @@
 }
 
 @media (max-width: 599px) {
-  .launches,
-  .consultant {
-    grid-template-columns: 1fr;
+  /* Lançamentos: faixa com rolagem lateral e barra fina, como as causas e o blog */
+  .launches {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-inline: calc(-1 * var(--container-gutter));
+    padding: 0 16px 12px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 16px;
+  }
+
+  .launches > .banner-link {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
   }
 
   .launches__main {
     grid-row: auto;
+  }
+
+  .consultant {
+    grid-template-columns: 1fr;
   }
 }

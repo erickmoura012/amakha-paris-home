@@ -36,3 +36,10 @@
     --container-gutter: 56px;
   }
 }
+
+/* Entre 1024 e 1279px o layout de desktop ainda vale, mas com margem menor para caber */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  :root {
+    --container-gutter: 24px;
+  }
+}

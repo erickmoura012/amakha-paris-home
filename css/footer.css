@@ -306,6 +306,18 @@
   height: 24px;
 }
 
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .footer-columns {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  /* Colunas mais estreitas: a primeira linha do endereço pode quebrar */
+  .footer-nav__list--contact address {
+    white-space: normal;
+    letter-spacing: 0;
+  }
+}
+
 /* --- Tablet e celular ----------------------------------------------------- */
 @media (max-width: 1023px) {
   .newsletter {
