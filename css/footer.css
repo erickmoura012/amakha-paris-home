@@ -211,6 +211,7 @@
 
 .footer-nav__list--contact li {
   display: flex;
+  align-items: flex-start;   /* ícones alinhados ao topo do texto, como no Figma */
   gap: 10px;
   font-family: var(--font-alt);
   line-height: 1.3;
@@ -225,7 +226,14 @@
 
 .footer-nav__list--contact svg {
   flex-shrink: 0;
+  width: 24px;
+  height: 24px;
   color: #292632;
+}
+
+/* Único ícone centralizado no Figma: o do telefone, 5px abaixo do topo das duas linhas */
+.footer-nav__list--contact svg.is-centered {
+  margin-top: 5px;
 }
 
 /* Primeira linha de cada contato em 14px; as linhas complementares em 12px, em bloco,

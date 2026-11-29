@@ -38,7 +38,8 @@
   grid-row: 1 / 3;
 }
 
-.launches__main img {
+/* Mesma especificidade da regra acima (.launches .banner-link img), senão a de 597×333 vence */
+.launches .launches__main img {
   aspect-ratio: 556 / 681;
 }
 
