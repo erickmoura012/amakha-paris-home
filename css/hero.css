@@ -304,10 +304,10 @@
 }
 
 @media (max-width: 599px) {
-  /* No celular cada slide usa uma arte própria (1280×1484): a metade esquerda da arte de
-     desktop em cima e a direita embaixo, como o site oficial faz com banners verticais */
+  /* No celular cada slide usa a arte quase quadrada (630×599) do site oficial; o banner do
+     desafio, que só existe em desktop, ganhou uma versão no mesmo formato */
   .hero__slide img {
-    aspect-ratio: 1280 / 1484;
+    aspect-ratio: 630 / 599;
   }
 
   .carousel-arrow {
