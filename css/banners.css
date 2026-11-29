@@ -21,10 +21,15 @@
   transform: scale(1.02);
 }
 
-/* Lançamentos: 556×681 à esquerda, duas de 597×333 à direita, 15px de espaço */
+/* Lançamentos: 556×681 à esquerda e, à direita, duas de 597×333 empilhadas (15px de espaço) */
 .launches {
   display: grid;
   grid-template-columns: 556fr 597fr;
+  gap: 15px;
+}
+
+.launches__side {
+  display: grid;
   gap: 15px;
 }
 
@@ -32,10 +37,6 @@
 .launches .banner-link img {
   height: auto;
   aspect-ratio: 597 / 333;
-}
-
-.launches__main {
-  grid-row: 1 / 3;
 }
 
 /* Mesma especificidade da regra acima (.launches .banner-link img), senão a de 597×333 vence */
@@ -83,10 +84,11 @@
 }
 
 @media (max-width: 599px) {
-  /* Lançamentos: faixa com rolagem lateral e barra fina, como as causas e o blog */
+  /* Lançamentos: faixa com rolagem lateral e barra fina, como as causas e o blog.
+     O Mel Capilar dá a altura (280×343); os dois menores ficam empilhados preenchendo-a. */
   .launches {
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     gap: 16px;
     margin-inline: calc(-1 * var(--container-gutter));
     padding: 0 16px 12px;
@@ -95,13 +97,23 @@
     scroll-padding-inline: 16px;
   }
 
-  .launches > .banner-link {
+  .launches > * {
     flex: 0 0 280px;
     scroll-snap-align: start;
   }
 
-  .launches__main {
-    grid-row: auto;
+  .launches__side {
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .launches__side .banner-link {
+    min-height: 0;
+  }
+
+  .launches__side img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
   }
 
   .consultant {

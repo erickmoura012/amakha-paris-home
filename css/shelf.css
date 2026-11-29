@@ -29,15 +29,13 @@
   scroll-padding-inline: 1px;
 }
 
-/* No desktop as setas e bolinhas navegam; a barra fica escondida */
-@media (min-width: 1024px) {
-  .shelf__track {
-    scrollbar-width: none;    /* Firefox */
-  }
+/* As setas e bolinhas navegam; a barra fica escondida em todos os tamanhos */
+.shelf__track {
+  scrollbar-width: none;      /* Firefox */
+}
 
-  .shelf__track::-webkit-scrollbar {
-    display: none;            /* Chrome, Safari, Edge */
-  }
+.shelf__track::-webkit-scrollbar {
+  display: none;              /* Chrome, Safari, Edge */
 }
 
 .shelf__item {
@@ -83,17 +81,22 @@
 @media (max-width: 1023px) {
   .shelf__track {
     gap: 12px;
-    padding: 4px 4px 12px;
+    padding-inline: 4px;
     margin-inline: -4px;
-  }
-
-  .shelf__carousel .carousel-arrow {
-    display: none;   /* no toque a própria rolagem já navega */
   }
 }
 
+/* Celular: um card por página, então as bolinhas ficam menores para caberem todas */
 @media (max-width: 599px) {
   .shelf__carousel .carousel-dots {
-    display: none;   /* com 1 card por página seriam 20 bolinhas */
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+    padding-inline: 16px;
+  }
+
+  .shelf__carousel .carousel-dots__dot {
+    width: 8px;
+    height: 8px;
   }
 }
