@@ -296,22 +296,34 @@
       <div class="hero__slides" data-carousel-track>
         <div class="hero__slide is-active" data-carousel-slide role="group" aria-roledescription="slide" aria-label="1 de 4">
           <a href="#compre-e-ganhe">
-            <img src="assets/images/hero/compre-e-ganhe.jpg" alt="Compre um perfume de 100 ml e ganhe um perfume de bolso. Saiba mais." width="1280" height="372" fetchpriority="high">
+            <picture>
+              <source media="(max-width: 599px)" srcset="assets/images/hero/compre-e-ganhe-mobile.webp" width="1280" height="1484">
+              <img src="assets/images/hero/compre-e-ganhe.jpg" alt="Compre um perfume de 100 ml e ganhe um perfume de bolso. Saiba mais." width="1280" height="372" fetchpriority="high">
+            </picture>
           </a>
         </div>
         <div class="hero__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="2 de 4">
           <a href="#black-friday-mel-capilar">
-            <img src="assets/images/hero/black-friday-mel-capilar.webp" alt="Esquenta Black Friday: kit Nutrição Intensa Mel Capilar de R$ 362,80 por R$ 217,68 com frete grátis. Aproveitar agora." width="1280" height="372" loading="lazy">
+            <picture>
+              <source media="(max-width: 599px)" srcset="assets/images/hero/black-friday-mel-capilar-mobile.webp" width="1280" height="1484">
+              <img src="assets/images/hero/black-friday-mel-capilar.webp" alt="Esquenta Black Friday: kit Nutrição Intensa Mel Capilar de R$ 362,80 por R$ 217,68 com frete grátis. Aproveitar agora." width="1280" height="372" loading="lazy">
+            </picture>
           </a>
         </div>
         <div class="hero__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="3 de 4">
           <a href="#black-friday-kits-layering">
-            <img src="assets/images/hero/black-friday-kits-layering.webp" alt="Esquenta Black Friday: crie sua assinatura com os kits layering, de R$ 87,80 por R$ 57,07. Aproveitar agora." width="1280" height="372" loading="lazy">
+            <picture>
+              <source media="(max-width: 599px)" srcset="assets/images/hero/black-friday-kits-layering-mobile.webp" width="1280" height="1484">
+              <img src="assets/images/hero/black-friday-kits-layering.webp" alt="Esquenta Black Friday: crie sua assinatura com os kits layering, de R$ 87,80 por R$ 57,07. Aproveitar agora." width="1280" height="372" loading="lazy">
+            </picture>
           </a>
         </div>
         <div class="hero__slide" data-carousel-slide role="group" aria-roledescription="slide" aria-label="4 de 4">
           <a href="#afiliados">
-            <img src="assets/images/hero/afiliados.webp" alt="Programa de afiliados: seja um afiliado Amakha Paris e ganhe até 18% de comissão. Quero ser afiliado." width="1280" height="372" loading="lazy">
+            <picture>
+              <source media="(max-width: 599px)" srcset="assets/images/hero/afiliados-mobile.webp" width="1280" height="1484">
+              <img src="assets/images/hero/afiliados.webp" alt="Programa de afiliados: seja um afiliado Amakha Paris e ganhe até 18% de comissão. Quero ser afiliado." width="1280" height="372" loading="lazy">
+            </picture>
           </a>
         </div>
       </div>
@@ -691,7 +703,7 @@
   </a>
 
   <!-- Mini cart (carrinho lateral) -->
-  <aside class="drawer" id="minicart" role="dialog" aria-modal="true" aria-labelledby="minicart-titulo" aria-hidden="true">
+  <aside class="drawer" id="minicart" role="dialog" aria-modal="true" aria-labelledby="minicart-titulo" aria-hidden="true" hidden>
     <header class="drawer__header">
       <h2 class="drawer__title" id="minicart-titulo">Meu carrinho (<span data-cart-count>0</span>)</h2>
       <button class="drawer__close" type="button" data-cart-close>
@@ -722,7 +734,7 @@
   <div class="drawer__backdrop" data-cart-backdrop hidden></div>
 
   <!-- Favoritos (painel lateral) -->
-  <aside class="drawer" id="favoritos" role="dialog" aria-modal="true" aria-labelledby="favoritos-titulo" aria-hidden="true">
+  <aside class="drawer" id="favoritos" role="dialog" aria-modal="true" aria-labelledby="favoritos-titulo" aria-hidden="true" hidden>
     <header class="drawer__header">
       <h2 class="drawer__title" id="favoritos-titulo">Meus favoritos (<span data-wishlist-count>0</span>)</h2>
       <button class="drawer__close" type="button" data-wishlist-close>

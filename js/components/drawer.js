@@ -12,6 +12,8 @@ export function createDrawer({ id, toggles, backdrop, closeSelector }) {
 
   function open() {
     lastFocused = document.activeElement;
+    panel.hidden = false;
+    void panel.offsetWidth;   // o navegador precisa "ver" o painel fora da tela antes de animar a entrada
     panel.classList.add(OPEN_CLASS);
     panel.setAttribute("aria-hidden", "false");
     backdrop.hidden = false;
@@ -27,6 +29,12 @@ export function createDrawer({ id, toggles, backdrop, closeSelector }) {
     toggles.forEach((toggle) => toggle.setAttribute("aria-expanded", "false"));
     document.body.style.overflow = "";
     lastFocused?.focus();
+
+    // Depois de deslizar para fora, o painel sai do layout: fechado e fora da tela ele
+    // criava uma área rolável à direita no celular (a página "andava" para o lado).
+    const hide = () => { if (!isOpen()) panel.hidden = true; };
+    panel.addEventListener("transitionend", hide, { once: true });
+    setTimeout(hide, 400);
   }
 
   toggles.forEach((toggle) => toggle.addEventListener("click", () => (isOpen() ? close() : open())));

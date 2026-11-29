@@ -304,10 +304,19 @@
 }
 
 @media (max-width: 599px) {
-  /* No celular o banner fica mais alto e alinhado à direita, para a mensagem da oferta continuar visível */
+  /* No celular cada slide usa uma arte própria (1280×1484): a metade esquerda da arte de
+     desktop em cima e a direita embaixo, como o site oficial faz com banners verticais */
   .hero__slide img {
-    aspect-ratio: 16 / 9;
-    object-position: right center;
+    aspect-ratio: 1280 / 1484;
+  }
+
+  .carousel-arrow {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .carousel-arrow:hover {
+    transform: translateY(-50%) scale(1.06);
   }
 
   .perks__list {

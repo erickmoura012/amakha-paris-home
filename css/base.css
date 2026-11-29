@@ -13,6 +13,9 @@ html {
      que eles criem rolagem horizontal. "clip" não vira um contêiner de rolagem, então o
      cabeçalho sticky continua funcionando (com overflow: hidden ele quebraria). */
   overflow-x: clip;
+  /* No toque, a página só rola na vertical (e faz zoom); as faixas internas continuam
+     rolando na horizontal porque são contêineres de rolagem próprios */
+  touch-action: pan-y pinch-zoom;
   scroll-behavior: smooth;
 }
 
