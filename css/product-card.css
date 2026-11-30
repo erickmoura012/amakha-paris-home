@@ -141,13 +141,18 @@
   .product-card__buy:hover,
   .product-card__buy.is-added {
     left: auto;
-    right: 4px;
-    bottom: 4px;
-    width: 50px;
-    height: 50px;
+    right: 6px;
+    bottom: 6px;
+    width: 34px;    /* o botão oficial tem 30px; a área de toque fica em 34 */
+    height: 34px;
     border-radius: 50%;
     background: transparent;
     transform: none;
+  }
+
+  .product-card__buy-icon {
+    width: 34px;
+    height: 34px;
   }
 
   .product-card__buy:active {
