@@ -4,7 +4,8 @@ import { addItem, getCount, getItems, getSubtotal, removeItem, setQuantity } fro
 import { createDrawer } from "./drawer.js";
 import { formatPrice } from "../utils/format.js";
 
-const FREE_SHIPPING_FROM = 199.9;
+// A barra de progresso cresce com o subtotal até este valor
+const FREE_SHIPPING_FROM = 599;
 
 export function initMinicart({ onBeforeOpen } = {}) {
   const drawer = createDrawer({
