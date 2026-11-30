@@ -135,18 +135,18 @@
 
 /* Celular: botão redondo amarelo com a sacola, sempre visível (padrão do site oficial) */
 @media (max-width: 1023px) {
+  /* O desenho inteiro (círculo, sacola e "+") é o SVG oficial; o botão só o posiciona.
+     Os estados de hover/adicionado não mudam nada, porque o hover "gruda" no toque. */
   .product-card__buy,
   .product-card__buy:hover,
   .product-card__buy.is-added {
     left: auto;
-    right: 6px;
-    bottom: 6px;
-    width: 44px;
-    height: 44px;
+    right: 4px;
+    bottom: 4px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
-    background: var(--color-yellow);   /* o hover do desktop "gruda" no toque; aqui a cor não muda */
-    color: var(--color-black);
-    box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+    background: transparent;
     transform: none;
   }
 
