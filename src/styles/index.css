@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens (valores lidos no Figma) expostos como tema do Tailwind.
+   Cada cor vira utilitário (bg-yellow, text-gray-700…) e variável CSS (--color-yellow).
+   ========================================================================== */
+@theme {
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-alt: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Altura de linha padrão do Figma (131%) em todos os tamanhos de texto.
+     Sem isso, text-sm traria 20px, text-base 24px etc., e os blocos cresceriam alguns pixels. */
+  --text-xs--line-height: 1.31;
+  --text-sm--line-height: 1.31;
+  --text-base--line-height: 1.31;
+  --text-lg--line-height: 1.31;
+  --text-xl--line-height: 1.31;
+  --text-2xl--line-height: 1.31;
+
+  /* Paleta: nomes do Figma ("Gray Palette", "Foundation/Yellow") */
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-yellow: #ffb802;
+  --color-yellow-hover: #e9a800;
+  --color-yellow-text: #d99c00;
+  --color-yellow-tint: #fff8e3;
+  --color-yellow-highlight: #fff1c2;
+  --color-gold: #b88400;
+  --color-peach: #f3a07a;
+  --color-peach-light: #fec3a7;
+  --color-gray-100: #fafafa;
+  --color-gray-150: #efefef;
+  --color-gray-200: #f5f5f5;
+  --color-gray-250: #f0f0f0;
+  --color-gray-300: #eeeeee;
+  --color-gray-350: #e9e9e9;
+  --color-gray-400: #dcdcdc;
+  --color-gray-450: #d9d9d9;
+  --color-gray-500: #bcbaba;
+  --color-gray-550: #999999;
+  --color-gray-600: #8c8c8c;
+  --color-gray-650: #737373;
+  --color-gray-680: #6b6b6b;
+  --color-gray-700: #595959;
+  --color-gray-750: #545454;
+  --color-gray-800: #333333;
+  --color-gray-900: #222222;
+  --color-gray-950: #050505;
+  --color-ink: #292632;
+  --color-error: #c0392b;
+  --color-error-light: #ffb3b3;
+  --color-whatsapp: #0dc143;
+
+  /* Pontos de quebra: celular < 600, tablet < 1024, desktop a partir de 1024 */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 600px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* Durações: prefers-reduced-motion zera tudo em um lugar só */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-zoom: 350ms;
+  --duration-roll: 450ms;
+  --duration-slide: 600ms;
+  --duration-marquee: 14s;
+
+  --shadow-header: 0 1px 2px rgb(0 0 0 / 0.25);
+  --shadow-card: 0 0 4px rgb(0 0 0 / 0.15);
+  --shadow-card-hover: 0 4px 12px rgb(0 0 0 / 0.18);
+  --shadow-menu: 0 12px 24px rgb(0 0 0 / 0.12);
+  --shadow-dropdown: 0 2px 4px rgb(0 0 0 / 0.25);
+  --shadow-drawer: -8px 0 24px rgb(0 0 0 / 0.15);
+  --shadow-post: 0 4px 8px rgb(0 0 0 / 0.15);
+  --shadow-social: 9px 0 8px -8px rgb(0 0 0 / 0.25);
+  --shadow-badge: 0 0 2.67px rgb(0 0 0 / 0.15);
+
+  --animate-marquee: marquee var(--duration-marquee) linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(-100%); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-zoom: 0.01ms;
+    --duration-roll: 0.01ms;
+    --duration-slide: 0.01ms;
+    --duration-marquee: 0.01ms;
+    --animate-marquee: none;
+  }
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    /* Painéis fechados ficam fora da tela à direita; o clip evita rolagem horizontal
+       sem virar um contêiner de rolagem (o cabeçalho sticky continua funcionando) */
+    overflow-x: clip;
+    touch-action: pan-y pinch-zoom;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.31; /* 131% é a altura de linha padrão do Figma */
+    color: var(--color-black);
+    background-color: var(--color-white);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg, picture { display: block; max-width: 100%; height: auto; }
+  button { cursor: pointer; }
+  address { font-style: normal; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-yellow);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   Utilitários próprios (o que o Tailwind não cobre bem com classes soltas)
+   ========================================================================== */
+
+/* Faixa com rolagem lateral e barra fina, como no site oficial (celular) */
+@utility scroll-strip {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  &::-webkit-scrollbar { height: 4px; }
+  &::-webkit-scrollbar-track { border-radius: 999px; background: var(--color-gray-400); }
+  &::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--color-black); }
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-black) var(--color-gray-400);
+  }
+}
+
+/* Faixa rolável sem barra (vitrines navegam por setas e bolinhas) */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+/* Corta o texto em N linhas */
+@utility clamp-2 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+@utility clamp-5 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }

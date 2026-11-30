@@ -1,9 +1,14 @@
 # Material bruto exportado do Figma (apenas apoio local)
 .figma/
 
-# Sistema / editor
+# Dependências e saída de build
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Sistema / editor / deploy
 .DS_Store
 Thumbs.db
 .vscode/
-node_modules/
 .vercel
