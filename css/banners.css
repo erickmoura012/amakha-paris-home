@@ -117,6 +117,8 @@
     object-fit: cover;
   }
 
+  /* Cronograma capilar e consultor: uma imagem abaixo da outra no celular */
+  .routine,
   .consultant {
     grid-template-columns: 1fr;
   }
