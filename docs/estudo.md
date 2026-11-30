@@ -2,24 +2,28 @@
 
 Anotações para entender (e conseguir explicar) cada decisão do projeto. A ordem segue a ordem em que as coisas foram construídas.
 
-## 1. Por que HTML + CSS puro + JavaScript puro?
+O projeto teve duas fases:
+
+- **Parte 1 (seções 1 a 22):** a página em HTML, CSS e JavaScript puros. Esse código está preservado na tag `v1-vanilla` do repositório; os nomes de arquivo citados nessas seções (`css/header.css`, `js/components/cart.js`…) são dessa versão. As lições de CSS, acessibilidade e medição continuam valendo, porque o layout final é o mesmo.
+- **Parte 2 (seções 23 em diante):** a migração para React + TypeScript + Tailwind CSS, com testes. A seção 24 tem a tabela "onde cada coisa está hoje".
+
+## 1. Por que a primeira versão foi HTML + CSS puro + JavaScript puro?
 
 - O teste aceita qualquer combinação e diz que "uma página bem feita em JavaScript puro vale tanto quanto uma em React".
-- É uma página só, sem estado complexo compartilhado entre muitas telas. React traria build, dependências e bundle para resolver um problema que não existe aqui.
-- Sem build significa: zero configuração, deploy direto em qualquer host estático e o avaliador abre o código e vê exatamente o que roda no navegador.
+- É uma página só, sem estado complexo compartilhado entre muitas telas. Sem build significa zero configuração e o avaliador vê exatamente o que roda no navegador.
 - CSS puro com **variáveis** (`:root { --color-yellow: ... }`) dá o principal benefício do Sass (reaproveitar valores) sem precisar compilar.
 
-## 2. Organização dos arquivos
+## 2. Organização dos arquivos (v1)
 
 - `css/tokens.css`: só variáveis. Se a cor do botão mudar, muda em um lugar.
 - `css/base.css`: reset enxuto e regras globais (fonte, foco visível, `.container`, `.section`, `.sr-only`).
 - Um arquivo CSS por área da página. Vários `<link>` carregam em paralelo com HTTP/2; usar `@import` dentro do CSS seria pior porque baixa em cadeia.
 - `js/main.js` só importa e inicializa módulos. Cada comportamento vive em seu arquivo.
 
-## 3. Nomes de classe (BEM)
+## 3. Nomes de classe (BEM, v1)
 
 `bloco__elemento--modificador`. Exemplo: `.product-card__price--old`.
-Evita conflito de estilos e deixa claro, só pelo nome, a que componente o elemento pertence.
+Evita conflito de estilos e deixa claro, só pelo nome, a que componente o elemento pertence. Na v2 o Tailwind dispensa nomes de classe: o estilo fica no próprio componente, e o "nome" passa a ser o nome do componente (`ProductCard`).
 
 ## 4. Como tirei as medidas do Figma
 
@@ -215,3 +219,149 @@ Com o print do Figma sobreposto no modo Difference, a página tinha o topo alinh
 - **Painel abrindo "cortado" no celular**: a página tinha 690px de largura interna e o painel fixo (`right: 0`, `100vw`) se posicionava em relação a ela. A origem era o texto `.sr-only` ("Leia mais sobre…") dos cards do blog: `.sr-only` é `position: absolute`, e sem um ancestral posicionado ele se ancora na página inteira, escapando da faixa rolável. `position: relative` no card contém o texto. Mesma lição do card de produto, agora no blog e nas causas. O painel também passou a usar `100%` em vez de `100vw`, porque `100vw` inclui a barra de rolagem.
 - **Hover que "gruda" no toque**: em telas de toque o `:hover` fica ativo depois do toque até o próximo toque em outro lugar. O botão da sacola herdava o hover preto do desktop; no celular a cor foi fixada em amarelo para todos os estados.
 - **Botão de comprar em dois lugares**: no desktop a barra "COMPRAR" sobe de dentro da imagem; no celular o círculo da sacola fica no pé do card, na linha do parcelamento. O mesmo `<button>` serve aos dois: ele é filho do card (não da imagem) e posicionado com `top` no desktop e `bottom` no celular. Como saiu da área de `overflow: hidden` da imagem, o recorte enquanto está escondido passou a ser feito com `clip-path: inset(0 0 100% 0)`, animado junto com o `transform`.
+
+---
+
+# Parte 2 – Migração para React + TypeScript + Tailwind
+
+## 23. Por que migrar, e por que agora
+
+A v1 funcionava e batia com o Figma, mas tinha sinais de que não escalaria bem:
+
+- `index.html` com 834 linhas e cinco arquivos acima de 300 linhas. Para achar o card de produto era preciso procurar em três lugares: o `<template>` no HTML, o `product-card.css` e o `shelf.js`.
+- 55 cores escritas fora de `tokens.css` (sombras em `rgb(...)`, cinzas pontuais, hover). Cada uma era um lugar a mais para errar quando a marca mudar.
+- Quatro `!important`, todos para vencer disputas de especificidade (`[hidden]` contra `display: flex`, `prefers-reduced-motion` contra cada transição).
+- Nenhum teste automatizado: o carrinho e o contador só eram conferidos à mão.
+
+React resolve o primeiro ponto (um card = um arquivo, com HTML, estilo e comportamento juntos), Tailwind com tokens resolve o segundo e o terceiro, e Vitest o quarto. A regra da migração foi **não mudar um pixel**: a nova versão foi comparada com a antiga no mesmo viewport, elemento por elemento, em 1280, 768 e 375px (ver seção 34).
+
+## 24. Onde cada coisa está hoje
+
+| v1 | v2 |
+|---|---|
+| `index.html` (834 linhas) | `index.html` (15 linhas, só o `#root`) + `src/App.tsx` com a ordem das seções |
+| `css/tokens.css` | bloco `@theme` em `src/styles/index.css` |
+| `css/base.css` | `@layer base` e `@utility` no mesmo arquivo |
+| `css/header.css` + `js/components/navigation.js` | `components/layout/Header.tsx`, `MainNav.tsx`, `AnnouncementBar.tsx` |
+| `js/components/search.js` | `components/layout/SearchBar.tsx` |
+| `css/hero.css` + `carousel.js` + `countdown.js` | `components/home/Hero.tsx`, `OfferBar.tsx`, `Perks.tsx` + `hooks/useCarousel.ts`, `useCountdown.ts` |
+| `<template>` do card + `product-card.css` + `shelf.js` | `components/home/ProductCard.tsx` e `ProductShelf.tsx` |
+| `css/banners.css` | `components/home/Banners.tsx` (três componentes no mesmo arquivo, mesma família) |
+| `css/sections.css` | `Blog.tsx`, `Causes.tsx`, `Social.tsx` |
+| `css/footer.css` + `newsletter.js` + `footer-accordion.js` | `components/layout/Footer.tsx`, `Newsletter.tsx` |
+| `css/drawer.css` + `drawer.js` | `components/ui/Drawer.tsx` |
+| `cart.js` + `minicart.js` | `store/cart.ts` (reducer) + `store/CartProvider.tsx` + `components/cart/MiniCart.tsx` |
+| `wishlist.js` | `store/WishlistProvider.tsx` + `components/cart/WishlistDrawer.tsx` |
+| `js/data/products.js` | `src/data/products.ts` (+ `navigation.ts` e `content.ts`, que antes eram HTML) |
+| `js/utils/format.js` | `src/lib/format.ts` |
+| `marquee.js` | não existe mais: a duplicação do conteúdo é feita no JSX da `AnnouncementBar` |
+
+## 25. Vite, TypeScript e a estrutura do projeto
+
+- **Vite** é o servidor de desenvolvimento e o empacotador. Em dev, ele serve cada arquivo como módulo ES e troca só o que mudou (HMR). No build, gera `dist/` com os arquivos com hash no nome (`index-Bj4x8KnI.js`), o que permite cache infinito no CDN: mudou o conteúdo, muda o nome.
+- `npm run build` roda `tsc -b` antes do `vite build`. O Vite não checa tipos (só remove as anotações); quem checa é o `tsc`. Separar os dois deixa o dev server rápido e o build seguro.
+- **TypeScript em modo `strict`**: `null` e `undefined` precisam ser tratados, parâmetros não podem ser `any` implícito. Exemplo prático: `findProduct(id)` devolve `Product | undefined`, então quem chama é obrigado a tratar o caso "não achei".
+- **Alias `@/`**: `import { cn } from "@/lib/cn"` em vez de `../../lib/cn`. Precisa ser declarado em dois lugares: `tsconfig.app.json` (`paths`, para o editor e o `tsc`) e `vite.config.ts` (`resolve.alias`, para o bundler).
+- Três `tsconfig`: `tsconfig.json` só referencia os outros dois; `tsconfig.app.json` é o código do navegador (`lib: DOM`, `jsx: react-jsx`); `tsconfig.node.json` é o `vite.config.ts`, que roda no Node.
+- `public/` é copiado como está para a raiz do site (`/assets/images/...`, `/favicon.svg`). O que passa pelo bundler (CSS, fontes, TS) fica em `src/`.
+- Dependências: React e as fontes em `dependencies`; Vite, Tailwind, TypeScript, Vitest e Testing Library em `devDependencies`, porque não vão para o navegador.
+
+## 26. Pensando em componentes
+
+- Um componente é uma função que recebe **props** e devolve JSX. `ProductCard({ product })` renderiza um card; `ProductShelf` chama `products.map((p) => <ProductCard key={p.id} product={p} />)`. Na v1 o mesmo card era um `<template>` clonado por JS.
+- **`key`** em listas: o React usa para saber qual item é qual quando a lista muda. Sem key, ele reaproveita elementos pela posição e estados internos (como o coração favoritado) pulariam de um card para outro.
+- **Composição em vez de configuração**: `Section` recebe `title` e `children`; `Drawer` recebe `title`, `children` e `footer`. O mesmo `Drawer` vira carrinho ou favoritos só pelo que é passado dentro.
+- **Dados fora dos componentes**: `src/data/*.ts` são arrays tipados. Trocar por uma API seria trocar o `import` por um `fetch`, sem mexer nos componentes.
+- **Estado local com `useState`** quando só o componente se importa (feedback da newsletter, categoria aberta no menu). **Estado compartilhado com Context** quando vários componentes precisam ler/escrever (carrinho, favoritos).
+- Arquivos pequenos de propósito: o maior (`MainNav.tsx`) tem cerca de 200 linhas. `Banners.tsx` junta três componentes porque são da mesma família e nenhum passa de 40 linhas.
+
+## 27. Estado: reducer, Context e persistência
+
+- `cartReducer(lines, action)` é uma **função pura**: recebe o estado atual e uma ação (`{ type: "add", id }`, `{ type: "setQuantity", id, quantity }`…) e devolve o novo estado, sem tocar em DOM nem em `localStorage`. Por isso é testável em quatro linhas e sem React.
+- `useReducer(cartReducer, [], () => readJson(STORAGE_KEY, []))`: o terceiro argumento é o inicializador preguiçoso; lê o `localStorage` uma vez só, na montagem. Um `useEffect` escreve de volta a cada mudança.
+- O **Context** (`CartContext.Provider value={...}`) entrega `items`, `count`, `subtotal`, `dispatch`, `open`, `close` a quem chamar `useCart()`. O valor é memorizado com `useMemo` para não recriar o objeto (e re-renderizar todo mundo) a cada render do provider.
+- `useCart()` lança erro se usado fora do provider. Falha cedo, com mensagem clara, em vez de um `undefined.items` em produção.
+- Carrinho e favoritos são **dois contextos** independentes. O botão COMPRAR usa os dois: `wishlist.close()` e depois `cart.open()`. Na v1 isso era um callback `onBeforeOpen` passado pelo `main.js`; aqui o componente simplesmente chama os dois hooks.
+- `storage.ts` embrulha `localStorage` em `try/catch`: no modo anônimo do Safari e com cota cheia, `setItem` lança exceção. A página segue funcionando só em memória.
+
+## 28. Hooks: comportamento reaproveitável
+
+- **`useCarousel({ mode, itemCount, autoplayMs })`** devolve `trackRef`, `current`, `pageCount`, `goTo/next/prev` e `rootProps` (handlers de teclado, toque e pausa). O `Hero` usa o modo `slide` (faixa com `translateX`); as vitrines usam o modo `scroll` (faixa rolável com `scroll-snap`). A conta de páginas por **itens inteiros** da v1 (seção 9) virou duas funções puras exportadas, `itemsPerPage` e `pageCountOf`, com testes.
+  - Bug que a comparação pegou: no modo `slide` a função de medir devolvia "itens por página = total", então `pageCountOf(4, 4)` dava 1 página e as bolinhas do banner sumiam. No modo slide é sempre 1 item por página.
+- **`useCountdown(duration)`**: o prazo é calculado uma vez (`useState(() => getDeadline(...))`) e guardado no `localStorage`; um `setInterval` atualiza o estado a cada segundo e o `useEffect` devolve `clearInterval` como limpeza, para o timer morrer com o componente.
+- **`useMediaQuery(query)`** usa `useSyncExternalStore`: o React assina o `matchMedia("change")` e lê `.matches` quando precisa. É o hook certo para "fontes externas" (o navegador), em vez de `useState` + `useEffect`, porque evita um render com valor errado no primeiro quadro. O terceiro argumento (`() => false`) é o valor no servidor/testes, onde não há `window`.
+- **Regra dos hooks**: só no topo do componente, nunca dentro de `if` ou `map`. O React identifica cada hook pela ordem de chamada.
+- **Limpeza de efeitos**: todo `addEventListener`, `setInterval` e `requestAnimationFrame` dentro de `useEffect` devolve uma função que desfaz. Sem isso, cada re-render empilharia um listener a mais.
+
+## 29. Tailwind CSS 4: tokens primeiro
+
+- Tailwind 4 configura-se no próprio CSS, sem `tailwind.config.js`. O bloco `@theme { ... }` declara variáveis que viram **utilitários e variáveis CSS ao mesmo tempo**: `--color-yellow: #ffb802` gera `bg-yellow`, `text-yellow`, `border-yellow` e `var(--color-yellow)`.
+- `--color-*: initial` **apaga a paleta padrão** (blue-500, slate-200…). Só existem as cores do Figma. Se alguém escrever `bg-blue-500`, a classe não é gerada. É assim que "zero cores fora dos tokens" é garantido pela ferramenta, não por disciplina.
+- Mesma ideia para breakpoints (`--breakpoint-sm: 600px`, `lg: 1024px`, `xl: 1280px`), durações (`--duration-fast/base/zoom/roll/slide/marquee`) e sombras (`--shadow-card`, `--shadow-drawer`…).
+- **Variantes responsivas**: `max-sm:` é "abaixo de 600" (celular), `max-lg:` "abaixo de 1024" (celular e tablet), `lg:max-xl:` "entre 1024 e 1279" (notebooks pequenos, grades fluidas). Mobile-first não fazia sentido aqui porque o layout de referência é o desktop do Figma; as exceções são do celular.
+- **Valores arbitrários** entre colchetes (`w-[226px]`, `top-[158px]`, `grid-cols-[repeat(5,218px)]`) para medidas que vêm do Figma e não cabem na escala (a escala de 4px não tem 226). Isso é preferível a inventar um token para um número usado uma vez.
+- **Variáveis em classes**: `duration-(--duration-fast)` lê a variável do tema. Com isso, `prefers-reduced-motion` zera as seis variáveis em um só `@media` e toda transição da página para, sem `!important` e sem repetir a regra em cada componente.
+- **Altura de linha**: o Tailwind dá a cada `text-*` uma altura de linha própria (`text-sm` = 20px). O Figma usa 131% em quase tudo (14px → 18,34px). Redefini `--text-sm--line-height: 1.31` etc. no `@theme`; onde o layout é apertado, `leading-[18px]` fixa em pixel inteiro (seção 18, mesma lição).
+- **`@utility`** para o que não cabe em classe solta: `scroll-strip` (faixa rolável com barra fina, inclusive o `::-webkit-scrollbar`), `scrollbar-none`, `clamp-2/5`.
+- **Estados**: `hover:`, `focus-visible:`, `group-hover:` (o card é `group`; a imagem reage ao hover do card inteiro) e atributos `aria-*`/`data-*` substituem as classes `.is-open`/`.is-active` da v1.
+- Por que não CSS Modules ou styled-components? Módulos continuariam exigindo nomes e arquivos separados; CSS-in-JS gera estilo em runtime. Tailwind gera CSS estático no build (52 KB, 10 KB comprimido) e deixa o estilo ao lado do HTML que ele afeta.
+
+## 30. O que ficou mais simples no React
+
+- **`[hidden]` e o `!important`**: na v1 o painel fechado existia no DOM e precisava de `[hidden] { display: none !important }`. Agora `Drawer` recebe `hidden={!isOpen}` e o backdrop só é renderizado quando aberto (`{isOpen && <div .../>}`). Não há disputa de especificidade porque não há duas regras.
+- **Animação de entrada do painel**: `motion-safe:starting:translate-x-full` usa `@starting-style`, que define o estilo "de onde a transição começa" quando um elemento passa de `display: none` para visível. Na v1 isso exigia forçar um reflow no JS entre tirar o `hidden` e adicionar a classe.
+- **Letreiro**: o JSX renderiza o conteúdo duas vezes (`aria-hidden` na cópia) em vez de clonar nós por JS.
+- **Coração preenchido**: a variável `--icon-fill` continua sendo a ponte para dentro do `<use>` (seção 16); só mudou quem a define: `style={{ "--icon-fill": favorite ? "currentColor" : "none" }}`.
+- **Contador**: cada algarismo é um componente `Digit` com dois estados (`previous` e `rolling`). A troca usa dois `requestAnimationFrame` encadeados: o primeiro deixa o novo número nascer parado embaixo; o segundo liga a classe que desloca a pilha. É a mesma lição do `offsetWidth` da v1 (seção 10), escrita do jeito React.
+- **Delegação de eventos** sumiu: cada botão tem seu `onClick`. O React já delega internamente (um listener na raiz), então não há custo em ter um handler por card.
+- **`useMediaQuery` no lugar do `matchMedia` solto**: o rodapé em acordeão passa `expanded = isDesktop || open`, então no desktop a lista é sempre visível e no celular depende do clique, com o mesmo JSX.
+
+## 31. Acessibilidade revisada
+
+Pontos do Lighthouse e do leitor de tela que a migração aproveitou para corrigir:
+
+- Link "pular para o conteúdo" e os links do menu apontavam para `#` ou para ids inexistentes; agora apontam para seções reais (`#vitrine-perfumes`, `#lancamentos`, `#rodape`…).
+- O campo de busca tinha `aria-expanded`, que não é permitido em `input` simples; com `role="combobox"` passa a ser, e descreve exatamente o que ele é (campo que controla uma lista).
+- O link da conta era só um ícone: ganhou `aria-label`.
+- Bolinhas do carrossel: o visual continua 12px (8px no celular), mas o botão tem **24px de área de toque** (`size-6` com o ponto centralizado). A faixa das bolinhas mede 12px (`h-3`, `max-sm:h-2`), então os botões "vazam" para cima e para baixo sem mover o layout. Alvos de toque menores que 24px são apontados pelo Lighthouse.
+- Contagem no plural: "1 item" e "2 itens".
+- Favicon em SVG (antes dava 404 no console).
+- O que **não** mudou de propósito: o amarelo `#FFB802` sobre branco tem contraste baixo para texto, e o Lighthouse aponta cada ocorrência. É a cor da marca no Figma; escurecê-la mudaria a identidade. Fica registrado como decisão consciente, com o token `yellow-text` (#D99C00) disponível caso a decisão mude.
+
+## 32. Imagens e fontes
+
+- **Todas as fotos em WebP** (produtos ~5 KB cada; banners de 40 a 120 KB). Antes só os banners novos eram WebP. A conversão foi feita com `<canvas>` + `toBlob("image/webp")`, como na seção 17, e um pequeno servidor local salvou os arquivos na pasta certa.
+- A foto do post de dermocosméticos era exibida recortada por CSS (`max-width: none` + deslocamento). Agora o arquivo já vem recortado na região que o Figma mostra (752×340), e a tag `<img>` tem a proporção certa. Resolve o aviso de "proporção incorreta" e economiza bytes.
+- **Fontes auto-hospedadas** com `@fontsource/poppins` e `@fontsource/inter`: só os pesos usados e **só o subconjunto latino** (`latin-400.css`, não `400.css`, que traria devanágari e outros alfabetos). O Vite copia os `.woff2` para `dist/assets` com hash. Sem a ida ao Google Fonts, não há requisição que bloqueie a renderização nem dependência de terceiro.
+- `fetchPriority="high"` no primeiro banner (é o LCP) e `loading="lazy"` em tudo abaixo da primeira dobra continuam.
+
+## 33. Testes (Vitest + Testing Library)
+
+- **Vitest** usa a mesma configuração do Vite (alias, plugins), roda em jsdom e tem a API do Jest (`describe`, `it`, `expect`). Os testes ficam ao lado do código (`cart.test.ts` perto de `cart.ts`).
+- O que é testado e por quê:
+  - `cartReducer`: adicionar, somar quantidade, zerar remove a linha, limpar. É a regra de negócio mais sensível.
+  - `format.ts`: `formatPrice(355)` → "R$ 355", `formatInstallments` → "12x R$ 29,58 sem juros", `normalize("Romântico")` → "romantico", `parseDuration("10d 12h 25m 45s")`.
+  - `itemsPerPage`/`pageCountOf` e `splitTime`: as contas dos hooks, sem precisar renderizar nada.
+  - `products.ts`: ids únicos, preço menor que o antigo, desconto entre 0 e 100.
+  - `ProductCard`: renderiza nome, preço, parcelas e selo de desconto; clicar em COMPRAR coloca o item no carrinho (o teste embrulha o componente nos providers reais).
+  - `Newsletter`: envio vazio mostra o erro, envio válido mostra a confirmação (com `userEvent`, que simula digitação de verdade).
+- **Testing Library** incentiva buscar elementos como o usuário faz (`getByRole("button", { name: /comprar/i })`), não por classe ou id. Se o teste passa, o botão é acessível.
+- `src/test/setup.ts` liga os matchers do `jest-dom` (`toBeInTheDocument`, `toHaveTextContent`). A opção `css: false` no Vitest evita processar Tailwind nos testes (não testamos estilo, testamos comportamento).
+
+## 34. Como garanti que nada mudou de lugar
+
+- Servi a versão antiga (`git archive HEAD`) e a nova no mesmo origin, cada uma em um `<iframe>` de 1297px (1280 de viewport + barra de rolagem), e um script leu `getBoundingClientRect()` de **todos** os elementos visíveis (seções, títulos, imagens, parágrafos, links, botões), casando-os por tag e texto e comparando posição e tamanho.
+- Em 1280px a única diferença acima de 1px foi intencional: os ícones da faixa de benefícios ficaram 2px mais perto das coordenadas do Figma (345, 494, 645, 802) do que na v1.
+- Em 375 e 768px apareceram três desvios reais, todos corrigidos: a faixa das bolinhas com 12px em vez de 8px no celular (+4px por vitrine), as setas das vitrines escondidas no celular (a v1 as mostrava) e a altura das bandeiras de pagamento (23 em vez de 24px).
+- Uma diferença ficou e é melhoria: no celular o rodapé da v1 tinha o bloco de pagamentos com altura fixa de 34px que transbordava, e o padding inferior de 64px era "engolido". Agora o bloco tem altura automática e o padding aparece.
+- Depois do layout, um segundo script exercitou os comportamentos: hover e clique no mega menu, busca com clique no resultado (anel amarelo no card), COMPRAR abrindo o carrinho com contagem no cabeçalho, Esc fechando, coração alternando `aria-pressed`, newsletter com erro e sucesso, gaveta do menu no celular, acordeão do rodapé (abrir um fecha o outro), largura do carrinho (82%), header sticky e `scrollWidth` igual à largura da tela de 320 a 1920px.
+
+## 35. Perguntas prováveis na entrevista
+
+- **"Por que React se a v1 funcionava?"** Para que cada parte da página tenha um dono (um arquivo com HTML, estilo e comportamento), para tipar os dados e para testar. A v1 fica na tag `v1-vanilla` como prova de que sei fazer sem framework.
+- **"O que é um hook?"** Função que começa com `use` e permite a um componente usar estado, efeitos e contexto. Hooks próprios (`useCarousel`) juntam vários hooks do React em um comportamento reaproveitável.
+- **"Quando usar Context e quando usar props?"** Props para o que é local e desce um ou dois níveis; Context quando muitos componentes distantes precisam do mesmo estado (carrinho). Context não é um gerenciador de estado global para tudo: cada mudança re-renderiza todo consumidor.
+- **"Por que `useReducer` e não `useState` no carrinho?"** Porque há várias transições (adicionar, mudar quantidade, remover, limpar) sobre o mesmo array. Um reducer deixa cada transição nomeada e testável.
+- **"Tailwind não deixa o HTML sujo?"** As classes ficam no componente, junto do elemento que afetam, e não se repetem porque o componente é reaproveitado. O que mais ajuda a ler é o tema: `bg-yellow` diz mais que `#ffb802`.
+- **"Como garante consistência de cores?"** `--color-*: initial` apaga a paleta padrão; só as cores do Figma existem como classe.
+- **"O que faria diferente com mais tempo?"** Roteamento para categoria/produto, API real, Playwright no fluxo de compra, `srcset` por densidade.

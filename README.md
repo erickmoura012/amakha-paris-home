@@ -1,97 +1,105 @@
 # Amakha Paris – Home (Teste Prático Wicomm)
 
-Reprodução da home da Amakha Paris a partir do layout do Figma, usando apenas HTML, CSS e JavaScript.
+Reprodução da home da Amakha Paris a partir do layout do Figma, com React, TypeScript e Tailwind CSS.
 
 - **Página publicada:** https://amakha-paris-home.vercel.app
 - **Repositório:** https://github.com/erickmoura012/amakha-paris-home
 
+A primeira versão foi feita em HTML, CSS e JavaScript puros e está preservada na tag `v1-vanilla`. Esta versão é a mesma página, pixel a pixel, migrada para componentes.
+
 ## Como rodar
 
-Não há etapa de build. Basta servir a pasta com qualquer servidor estático:
+Requer Node 20 ou mais novo.
 
 ```bash
-# opção 1: extensão Live Server do VS Code (clique em "Go Live")
-# opção 2: Node
-npx serve .
-# opção 3: Python
-python -m http.server 8080
+npm install
+npm run dev        # http://localhost:5173
 ```
 
-Depois abra `http://localhost:8080` (ou a porta indicada). Abrir o `index.html` direto pelo arquivo não funciona porque os scripts usam módulos ES (`type="module"`), que exigem HTTP.
+Outros comandos:
+
+```bash
+npm run build      # checagem de tipos + build de produção em dist/
+npm run preview    # serve o build de produção
+npm test           # testes unitários e de componente (Vitest)
+npm run typecheck  # só a checagem de tipos
+npm run lint       # oxlint
+```
 
 ## Tecnologias
 
-- **HTML5 semântico**: `header`, `nav`, `main`, `section`, `article`, `footer`, `address`, `template`.
-- **CSS puro** com variáveis (design tokens), nomes de classe no padrão BEM e um arquivo por área da página.
-- **JavaScript puro (ES Modules)**, sem bibliotecas. Um módulo por comportamento.
+| Camada | Escolha | Por quê |
+|---|---|---|
+| UI | React 19 | Componentização: um `ProductCard` serve às três vitrines e ao painel de favoritos. |
+| Linguagem | TypeScript (strict) | Catálogo, props e estado do carrinho tipados; erros aparecem no editor, não no navegador. |
+| Estilo | Tailwind CSS 4 | Tokens do Figma em `@theme`; nenhuma cor escrita fora de `src/styles/index.css`. |
+| Build | Vite 8 | Dev server instantâneo, build com hash nos arquivos e fontes auto-hospedadas. |
+| Testes | Vitest + Testing Library | Reducer do carrinho, formatação, hooks e componentes com interação. |
+| Fontes | `@fontsource` (Poppins e Inter) | Sem ida ao Google Fonts: zero requisição bloqueante de renderização. |
+| Imagens | WebP | Todas as fotos convertidas; a página inteira pesa cerca de 1,9 MB em imagens, com lazy loading fora da primeira dobra. |
 
 ## Estrutura
 
 ```
-index.html
-css/
-  tokens.css        -> variáveis de cor, fonte, espaçamento
-  base.css          -> reset, utilitários (.container, .section, .sr-only)
-  header.css        -> barra de anúncio, cabeçalho, mega menu, gaveta mobile
-  hero.css          -> banner principal, contador, benefícios, botão do WhatsApp
-  product-card.css  -> card de produto
-  shelf.css         -> vitrines (carrossel de cards)
-  banners.css       -> blocos de banners (lançamentos, cronograma, consultor)
-  sections.css      -> blog, causas, redes sociais
-  footer.css        -> newsletter e rodapé
-  drawer.css        -> painéis laterais (carrinho e favoritos)
-js/
-  main.js           -> ponto de entrada: só importa e inicializa os módulos
-  data/products.js  -> catálogo (em um projeto real viria de uma API)
-  utils/format.js   -> formatação de preço e parcelas
+index.html                     -> entrada do Vite (só o #root e o <script type="module">)
+public/
+  favicon.svg
+  assets/icons/sprite.svg      -> todos os ícones (vuesax linear, exportados do Figma)
+  assets/images/               -> imagens em WebP (2x) e logos em SVG
+src/
+  main.tsx                     -> monta <App/>; importa fontes e CSS
+  App.tsx                      -> providers + ordem das seções da home
+  styles/index.css             -> @theme (cores, fontes, breakpoints, durações, sombras) e utilitários
+  data/
+    products.ts                -> catálogo e vitrines (em um projeto real viria de uma API)
+    navigation.ts              -> categorias do menu e dropdown de Revenda
+    content.ts                 -> banners, benefícios, posts, causas, rodapé
+  lib/
+    format.ts                  -> preço, parcelas, normalização de texto, duração
+    cn.ts                      -> junta classes condicionais
+    storage.ts                 -> leitura/escrita segura no localStorage
+  store/
+    cart.ts                    -> reducer puro do carrinho (testável sem React)
+    CartProvider.tsx           -> contexto do carrinho + persistência
+    WishlistProvider.tsx       -> contexto dos favoritos + persistência
+  hooks/
+    useCarousel.ts             -> carrossel em dois modos (slide e scroll), autoplay, swipe
+    useCountdown.ts            -> contador regressivo com prazo persistido
+    useMediaQuery.ts           -> media queries no React (useSyncExternalStore)
   components/
-    navigation.js   -> mega menu, dropdown de Revenda e gaveta mobile
-    carousel.js     -> carrossel genérico (banner deslizando; vitrines em rolagem)
-    countdown.js    -> contador regressivo da oferta
-    shelf.js        -> monta os cards a partir do <template> e do catálogo
-    cart.js         -> estado do carrinho (localStorage + evento cart:change)
-    minicart.js     -> painel lateral do carrinho e botão COMPRAR
-    wishlist.js     -> favoritos (coração dos cards + painel)
-    search.js       -> busca ao vivo no catálogo
-    newsletter.js   -> validação do formulário
-    footer-accordion.js -> acordeão do rodapé no celular
-    marquee.js      -> letreiro da barra de anúncio no celular
-assets/
-  icons/sprite.svg  -> todos os ícones (vuesax linear, exportados do Figma)
-  images/           -> imagens otimizadas em 2x
-tools/              -> scripts de apoio (não vão para a página)
-docs/estudo.md      -> anotações explicando cada decisão
+    ui/                        -> Button, Drawer, Icon, Section, CarouselControls
+    layout/                    -> AnnouncementBar, Header, MainNav, SearchBar, Newsletter, Footer
+    home/                      -> Hero, OfferBar, Perks, ProductCard, ProductShelf, Banners, Blog, Causes, Social
+    cart/                      -> MiniCart, LineItem, WishlistDrawer
+  test/setup.ts                -> jest-dom + matchMedia para o jsdom
+tools/figma-export.mjs         -> baixa JSON, imagens e ícones do Figma (apoio local, fora do bundle)
+docs/estudo.md                 -> caderno explicando cada decisão
 ```
+
+Arquivos de teste ficam ao lado do que testam (`cart.test.ts`, `ProductCard.test.tsx`).
 
 ## Decisões
 
-- **Sem framework e sem build.** O teste pede uma página só, sem estado complexo. React traria dependências e bundle para resolver um problema que não existe aqui. Sem build, o avaliador abre o código e vê exatamente o que roda no navegador.
-- **Medidas e imagens direto da API do Figma.** Em vez de "chutar" valores olhando o layout, o script `tools/figma-export.mjs` baixa o JSON do arquivo (posições, cores, tipografia de cada camada) e exporta as imagens e os ícones em SVG. Todas as medidas do CSS vêm daí.
-- **Imagens otimizadas em 2x.** As fontes do Figma vinham em até 2566px de largura (24 MB no total). O script `tools/optimize-images.ps1` redimensiona para o dobro do tamanho de exibição (telas retina) e comprime. Resultado: cerca de 1,2 MB para a página inteira.
-- **Largura fixa de 1280px centralizada no desktop.** O Figma é um frame de 1280px; acima disso o conteúdo fica centralizado e só os fundos das faixas (barra de anúncio, ofertas, benefícios, causas, rodapé) se estendem.
-- **Mega menu seguindo o site real.** O Figma não mostra o menu aberto, então copiei o padrão do site da Amakha: painel de largura total com colunas de links e banner à direita. O único submenu que o Figma mostra é o de Revenda (card com quatro botões), e esse foi reproduzido exatamente.
-- **Gatilhos de menu são `<button aria-expanded>`**, não links: abrem e fecham um painel. Hover, clique, teclado (Enter, Esc, Tab) e toque funcionam.
-- **Vitrines montadas por JavaScript** a partir de um `<template>` e de um catálogo em `data/products.js`, como uma loja real faria com uma API. Um único card serve para as três vitrines e para o mini cart.
-- **Busca:** filtra o catálogo enquanto digita (sem diferenciar acentos), com navegação por setas e `aria-activedescendant`; Enter ou clique rola até o card do produto e o destaca.
-- **Favoritos:** o coração do card guarda o produto, o ícone do cabeçalho mostra a contagem e abre um painel lateral de onde dá para comprar direto. Carrinho e favoritos compartilham o mesmo módulo de painel (`drawer.js`).
-- **Conteúdo das vitrines:** cada produto tem nome e preço próprios (valores inteiros, como R$ 355 ou R$ 540); parcela em 12x e selo de desconto são calculados a partir do preço, nunca digitados. As caixas de texto ficam nas posições do Figma; só o conteúdo muda.
-- **Card de produto:** o Figma mostra o primeiro card com botão COMPRAR e flags ("Cupom com 15%OFF", "Dia do consumidor"); interpretei o botão como estado de hover (ele sobe de baixo da imagem) e as flags como dado do produto (nem todo produto tem cupom). Em telas de toque o botão fica sempre visível.
-- **Carrinho:** estado em módulo próprio, salvo no `localStorage`. Cada mudança dispara o evento `cart:change`; o contador do cabeçalho e o mini cart escutam esse evento sem conhecer um ao outro. O mini cart não existe no Figma; desenhei com as cores e raios do restante da página, com quantidade, remoção, subtotal e barra de progresso para o frete grátis que cresce com o subtotal até R$ 599.
-- **Contador:** o prazo é calculado na primeira visita (10 dias, 12h, 25min, 45s) e guardado no `localStorage`, para não reiniciar a cada recarga.
-- **Banner principal no celular:** o site oficial usa uma arte quase quadrada (630×599) para cada banner; os três banners que vieram do site usam essas artes originais. O banner do desafio só existe em desktop (1280×372), então montei uma versão no mesmo formato (mensagem em cima, foto embaixo). Servidas por `<picture>` só abaixo de 600px.
-- **Cabeçalho no celular como no site oficial:** fixo ao rolar, logo centralizado, ícones de conta, favoritos e carrinho à direita, busca em linha própria e a barra de anúncio em letreiro contínuo. O botão de comprar vira um círculo amarelo com a sacola no canto do card.
-- **Entre 1024 e 1279px** o layout de desktop continua, com margens menores e grades fluidas, para nada estourar em notebooks menores.
-- **Celular como no site oficial:** "Nossas causas", o blog e o cronograma capilar viram faixas com rolagem lateral e barra fina visível; os lançamentos empilham; as vitrines mantêm setas e bolinhas; o rodapé vira acordeão (títulos clicáveis com +/−) e o selo de qualidade troca para a versão larga. É o padrão do site real da Amakha em 375px.
-- **Responsivo em três faixas:** desktop (≥ 1024px) igual ao Figma; tablet (600 a 1023px) com menu em gaveta lateral, busca em linha própria e grades de banners em 2 colunas; celular (< 600px) seguindo o site oficial, como descrito acima. Varredura de 320 a 1920px sem rolagem horizontal.
-- **Acessibilidade:** link "pular para o conteúdo", `:focus-visible`, texto alternativo em todas as imagens, botões de ícone com texto para leitor de tela, `aria-expanded`/`aria-controls` nos menus, `role="dialog"` com foco preso no mini cart, `prefers-reduced-motion` desliga animações e autoplay.
-- **Ícones em sprite SVG** com `currentColor`: um arquivo, cacheado, e a cor segue o texto.
-- **Fonte Poppins pelo Google Fonts** com `preconnect`, apenas nos pesos usados.
+- **Medidas direto da API do Figma.** O script `tools/figma-export.mjs` baixa o JSON do arquivo (posição, cor e tipografia de cada camada) e exporta as imagens. Todas as medidas das classes vêm daí, e a página foi conferida contra as coordenadas do Figma em 1280px: seções, cards, títulos e rodapé batem com 1px de tolerância.
+- **Tokens no Tailwind, não em classes soltas.** O bloco `@theme` zera a paleta padrão e declara só as cores do Figma (`yellow`, `peach`, `gray-100` a `gray-950`, `ink`…), os breakpoints (600, 1024, 1280), as durações de animação e as sombras. Uma cor fora dos tokens simplesmente não existe como classe.
+- **Sem `!important`.** O caso que exigia isso na primeira versão (`[hidden]` perdendo para `display: flex`) sumiu: componente fechado não é renderizado. E `prefers-reduced-motion` zera as variáveis de duração em um lugar só, em vez de sobrescrever cada transição.
+- **Componentes pequenos.** O maior arquivo tem cerca de 200 linhas (`MainNav.tsx`, que cuida de mega menu, dropdown e gaveta mobile). Dados saem dos componentes e ficam em `src/data`.
+- **Estado com reducer puro.** `cartReducer(lines, action)` é uma função sem React e sem DOM, testada isoladamente. O `CartProvider` só a conecta ao contexto e ao `localStorage`. Carrinho e favoritos são contextos separados; o botão COMPRAR usa os dois (fecha favoritos, abre carrinho).
+- **Hooks para comportamento repetido.** `useCarousel` serve ao banner (modo slide, com `translateX`) e às vitrines (modo scroll, com `scroll-snap`); `useMediaQuery` decide no React o que o CSS decide com media query, usando a mesma regra, então os dois nunca discordam.
+- **Acessibilidade.** Link "pular para o conteúdo" apontando para ids reais, `:focus-visible`, texto alternativo em todas as imagens, botões de ícone com rótulo, `aria-expanded`/`aria-controls` nos menus, busca como `combobox` + `listbox`, painéis com `role="dialog"`, foco preso e devolvido ao fechar, bolinhas de carrossel com área de toque de 24px.
+- **Layout fiel ao Figma no desktop e ao site oficial no celular.** Desktop (a partir de 1024px) igual ao Figma, com grades fluidas entre 1024 e 1279px. Celular (abaixo de 600px) segue o site da Amakha: cabeçalho fixo com letreiro, banner quase quadrado via `<picture>`, causas, blog e cronograma em faixas com rolagem lateral, rodapé em acordeão, botão redondo de compra. Varredura de 320 a 1920px sem rolagem horizontal.
+- **Comportamentos de loja.** Busca ao vivo sem diferenciar acentos, favoritos com contagem e painel, carrinho com quantidade, subtotal e barra de frete grátis até R$ 599, contador de oferta com prazo persistido, newsletter com validação. Tudo o que viveria em uma API está isolado em `src/data`.
+
+## Qualidade
+
+- `npm test`: 29 testes (reducer do carrinho, formatação, hooks, catálogo, `ProductCard` e `Newsletter` com interação do usuário).
+- `npm run typecheck` e `npm run lint` passam sem avisos.
+- Lighthouse mobile da versão publicada: performance, boas práticas e SEO acima de 90. O único grupo de avisos restante é o contraste do amarelo `#FFB802` sobre branco, que é a cor da marca no Figma e foi mantida de propósito.
 
 ## O que faria com mais tempo
 
-- Converter todas as imagens para WebP/AVIF (hoje só os banners novos são WebP) e hospedar a fonte localmente para melhorar ainda mais o Lighthouse.
-- Testes automatizados dos módulos de carrinho, formatação e contador (Vitest) e um teste de ponta a ponta do fluxo de compra (Playwright).
-- Páginas de categoria e produto para os links do menu, com a busca levando ao resultado em vez de rolar até o card.
-- Artes mobile feitas por design para todos os banners (hoje o banner do desafio tem uma composição montada a partir da arte de desktop).
-- Skeleton de carregamento nas vitrines e imagens dos produtos em `srcset` por densidade.
-- Carrinho e favoritos ligados a um backend real (hoje vivem no `localStorage`).
+- Páginas de categoria e produto para os links do menu, com roteamento, e a busca levando ao resultado em vez de rolar até o card.
+- Carrinho e favoritos em um backend real (hoje vivem no `localStorage`).
+- Teste de ponta a ponta do fluxo de compra (Playwright) e testes visuais de regressão a partir das coordenadas do Figma.
+- Imagens dos produtos em `srcset` por densidade e skeleton de carregamento nas vitrines.
+- Artes mobile feitas por design para todos os banners.
