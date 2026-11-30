@@ -224,7 +224,7 @@
   color: var(--color-yellow);
   font-size: 0.875rem;
   font-weight: 500;
-  line-height: 18px;
+  line-height: 18.37px;
   text-transform: uppercase;
 }
 
@@ -234,7 +234,7 @@
   overflow: hidden;
   font-size: 0.875rem;
   font-weight: 500;
-  line-height: 18px;
+  line-height: 18.37px;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -264,11 +264,11 @@
 .product-card__price {
   font-size: 0.875rem;
   font-weight: 700;
-  line-height: 18px;
+  line-height: 18.37px;
 }
 
 .product-card__installments {
   font-size: 0.875rem;
   font-weight: 300;
-  line-height: 18px;
+  line-height: 18.37px;
 }
