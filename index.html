@@ -7,6 +7,9 @@
     <meta name="description" content="Perfumaria, cabelos, corpo e banho, rosto e nutricional. Compre um perfume de 100 ml e ganhe um perfume de bolso." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#ffb802" />
+    <!-- O primeiro banner é o maior elemento visível (LCP); avisar o navegador antes do JS rodar -->
+    <link rel="preload" as="image" href="/assets/images/hero/compre-e-ganhe.webp" media="(min-width: 600px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/images/hero/compre-e-ganhe-mobile.webp" media="(max-width: 599px)" fetchpriority="high" />
   </head>
   <body>
     <div id="root"></div>

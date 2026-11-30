@@ -1,6 +1,5 @@
 import { shelves, type ShelfKey } from "@/data/products";
 import { useCarousel } from "@/hooks/useCarousel";
-import { cn } from "@/lib/cn";
 import { CarouselArrow, CarouselDots } from "@/components/ui/CarouselControls";
 import { Section } from "@/components/ui/Section";
 import { ProductCard } from "./ProductCard";
@@ -36,7 +35,7 @@ export function ProductShelf({ id, shelf, title, className }: ShelfProps) {
         {/* Setas a 147px da faixa (o Figma varia entre 141 e 145px abaixo dos cards) */}
         <CarouselArrow direction="prev" onClick={prev} label="Produtos anteriores" className="absolute top-[147px] left-0" />
         <CarouselArrow direction="next" onClick={next} label="Próximos produtos" className="absolute top-[147px] right-0" />
-        <CarouselDots count={pageCount} current={current} onSelect={goTo} className={cn("mt-4 justify-center -space-x-0.5 max-sm:mt-3 max-sm:flex-wrap max-sm:px-4")} />
+        <CarouselDots count={pageCount} current={current} onSelect={goTo} className="mt-4 justify-center -space-x-0.5 max-sm:mt-3 max-sm:flex-wrap max-sm:px-4 max-sm:-space-x-2.5" />
       </div>
     </Section>
   );

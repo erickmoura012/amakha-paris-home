@@ -94,7 +94,7 @@ Arquivos de teste ficam ao lado do que testam (`cart.test.ts`, `ProductCard.test
 
 - `npm test`: 29 testes (reducer do carrinho, formatação, hooks, catálogo, `ProductCard` e `Newsletter` com interação do usuário).
 - `npm run typecheck` e `npm run lint` passam sem avisos.
-- Lighthouse mobile da versão publicada: performance, boas práticas e SEO acima de 90. O único grupo de avisos restante é o contraste do amarelo `#FFB802` sobre branco, que é a cor da marca no Figma e foi mantida de propósito.
+- Lighthouse mobile da versão publicada: performance 97, acessibilidade 93, boas práticas 100 e SEO 100. Os avisos restantes são decisões de fidelidade ao layout: o contraste do amarelo `#FFB802` sobre branco (cor da marca no Figma) e o espaçamento de 20px entre as bolinhas dos carrosséis (o WCAG pede 24px entre alvos; os botões têm 24px, mas ficam na distância do Figma).
 
 ## O que faria com mais tempo
 

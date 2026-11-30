@@ -239,7 +239,7 @@ React resolve o primeiro ponto (um card = um arquivo, com HTML, estilo e comport
 
 | v1 | v2 |
 |---|---|
-| `index.html` (834 linhas) | `index.html` (15 linhas, só o `#root`) + `src/App.tsx` com a ordem das seções |
+| `index.html` (834 linhas) | `index.html` (18 linhas: `#root`, metadados e o preload do primeiro banner) + `src/App.tsx` com a ordem das seções |
 | `css/tokens.css` | bloco `@theme` em `src/styles/index.css` |
 | `css/base.css` | `@layer base` e `@utility` no mesmo arquivo |
 | `css/header.css` + `js/components/navigation.js` | `components/layout/Header.tsx`, `MainNav.tsx`, `AnnouncementBar.tsx` |
