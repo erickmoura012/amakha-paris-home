@@ -2,6 +2,9 @@
 
 Reprodução da home da Amakha Paris a partir do layout do Figma, usando apenas HTML, CSS e JavaScript.
 
+- **Página publicada:** https://amakha-paris-home.vercel.app
+- **Repositório:** https://github.com/erickmoura012/amakha-paris-home
+
 ## Como rodar
 
 Não há etapa de build. Basta servir a pasta com qualquer servidor estático:
@@ -43,7 +46,7 @@ js/
   utils/format.js   -> formatação de preço e parcelas
   components/
     navigation.js   -> mega menu, dropdown de Revenda e gaveta mobile
-    carousel.js     -> carrossel genérico (banner em fade; vitrines em rolagem)
+    carousel.js     -> carrossel genérico (banner deslizando; vitrines em rolagem)
     countdown.js    -> contador regressivo da oferta
     shelf.js        -> monta os cards a partir do <template> e do catálogo
     cart.js         -> estado do carrinho (localStorage + evento cart:change)
@@ -79,7 +82,7 @@ docs/estudo.md      -> anotações explicando cada decisão
 - **Cabeçalho no celular como no site oficial:** fixo ao rolar, logo centralizado, ícones de conta, favoritos e carrinho à direita, busca em linha própria e a barra de anúncio em letreiro contínuo. O botão de comprar vira um círculo amarelo com a sacola no canto do card.
 - **Entre 1024 e 1279px** o layout de desktop continua, com margens menores e grades fluidas, para nada estourar em notebooks menores.
 - **Celular como no site oficial:** "Nossas causas", o blog e o cronograma capilar viram faixas com rolagem lateral e barra fina visível; os lançamentos empilham; as vitrines mantêm setas e bolinhas; o rodapé vira acordeão (títulos clicáveis com +/−) e o selo de qualidade troca para a versão larga. É o padrão do site real da Amakha em 375px.
-- **Responsivo em três faixas:** desktop (≥ 1024px) igual ao Figma; tablet e celular com menu em gaveta lateral, busca em linha própria, vitrines roláveis com o dedo, grids de banners em 2 e 1 colunas. O banner principal no celular fica alinhado à direita para a mensagem da oferta continuar visível.
+- **Responsivo em três faixas:** desktop (≥ 1024px) igual ao Figma; tablet (600 a 1023px) com menu em gaveta lateral, busca em linha própria e grades de banners em 2 colunas; celular (< 600px) seguindo o site oficial, como descrito acima. Varredura de 320 a 1920px sem rolagem horizontal.
 - **Acessibilidade:** link "pular para o conteúdo", `:focus-visible`, texto alternativo em todas as imagens, botões de ícone com texto para leitor de tela, `aria-expanded`/`aria-controls` nos menus, `role="dialog"` com foco preso no mini cart, `prefers-reduced-motion` desliga animações e autoplay.
 - **Ícones em sprite SVG** com `currentColor`: um arquivo, cacheado, e a cor segue o texto.
 - **Fonte Poppins pelo Google Fonts** com `preconnect`, apenas nos pesos usados.
@@ -88,6 +91,7 @@ docs/estudo.md      -> anotações explicando cada decisão
 
 - Converter todas as imagens para WebP/AVIF (hoje só os banners novos são WebP) e hospedar a fonte localmente para melhorar ainda mais o Lighthouse.
 - Testes automatizados dos módulos de carrinho, formatação e contador (Vitest) e um teste de ponta a ponta do fluxo de compra (Playwright).
-- Páginas de categoria e produto para os links do menu, e uma busca funcional sobre o catálogo.
-- Banner próprio para celular, em vez de reaproveitar o do desktop.
+- Páginas de categoria e produto para os links do menu, com a busca levando ao resultado em vez de rolar até o card.
+- Artes mobile feitas por design para todos os banners (hoje o banner do desafio tem uma composição montada a partir da arte de desktop).
 - Skeleton de carregamento nas vitrines e imagens dos produtos em `srcset` por densidade.
+- Carrinho e favoritos ligados a um backend real (hoje vivem no `localStorage`).
