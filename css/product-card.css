@@ -135,17 +135,23 @@
 
 /* Celular: botão redondo amarelo com a sacola, sempre visível (padrão do site oficial) */
 @media (max-width: 1023px) {
-  .product-card__buy {
+  .product-card__buy,
+  .product-card__buy:hover,
+  .product-card__buy.is-added {
     left: auto;
     right: 6px;
     bottom: 6px;
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(--color-yellow);
+    background: var(--color-yellow);   /* o hover do desktop "gruda" no toque; aqui a cor não muda */
     color: var(--color-black);
     box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
     transform: none;
+  }
+
+  .product-card__buy:active {
+    transform: scale(0.94);
   }
 
   .product-card__buy-icon {
@@ -154,11 +160,6 @@
 
   .product-card__buy-text {
     display: none;
-  }
-
-  .product-card__buy.is-added {
-    background: var(--color-black);
-    color: var(--color-white);
   }
 }
 
