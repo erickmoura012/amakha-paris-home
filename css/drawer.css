@@ -12,7 +12,7 @@
   z-index: 70;
   display: flex;
   flex-direction: column;
-  width: min(400px, 100%);   /* % da área visível: 100vw inclui a barra de rolagem e deslocava o painel */
+  width: min(400px, 82%);   /* no celular não cobre a tela toda: sobra a página escurecida à esquerda, como no site oficial */
   background: var(--color-white);
   box-shadow: -8px 0 24px rgb(0 0 0 / 0.15);
   transform: translateX(100%);
