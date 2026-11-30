@@ -8,9 +8,20 @@ export function initNewsletter() {
   const name = form.elements.nome;
   const email = form.elements.email;
 
+  let hideTimer = null;
+
   function showMessage(text, type) {
     feedback.textContent = text;
     feedback.className = `newsletter__feedback is-${type}`;
+
+    // A confirmação some sozinha depois de 5s; erros ficam até a pessoa corrigir
+    clearTimeout(hideTimer);
+    if (type === "success") {
+      hideTimer = setTimeout(() => {
+        feedback.textContent = "";
+        feedback.className = "newsletter__feedback";
+      }, 5000);
+    }
   }
 
   form.addEventListener("submit", (event) => {
