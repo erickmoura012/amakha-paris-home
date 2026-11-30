@@ -108,7 +108,7 @@ Número de páginas no modo scroll: contado por **itens inteiros**, não por lar
 
 ## 10. Contador (countdown.js)
 
-- O prazo vem de `data-duration="2d 12h 25m 45s"`, convertido em milissegundos com uma regex. É calculado uma vez e salvo no `localStorage`; nas próximas visitas, continua de onde parou.
+- O prazo vem de `data-duration="10d 12h 25m 45s"`, convertido em milissegundos com uma regex. É calculado uma vez e salvo no `localStorage`; nas próximas visitas, continua de onde parou.
 - `setInterval` de 1s chama `render()`, que calcula dias/horas/minutos/segundos com divisão e resto (`%`).
 - `padStart(2, "0")` garante "05" em vez de "5".
 - Cada algarismo é uma "janela" (`.digit`, 44px de altura, `overflow: hidden`). Quando muda, o novo número é adicionado embaixo do antigo e a pilha recebe `translateY(-100%)` com transição: o antigo sai por cima e o novo entra por baixo, como no layout. No `transitionend`, o antigo é removido e a classe sai (sem transição, para o novo não "voltar").

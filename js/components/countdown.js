@@ -3,7 +3,7 @@
 // e guardado no localStorage, para a contagem continuar de onde parou ao recarregar.
 // Cada dígito "rola" para cima quando muda, como no layout (o 4 sobe e o 5 entra por baixo).
 
-const STORAGE_KEY = "amakha:oferta-termina-em";
+const STORAGE_KEY = "amakha:oferta-termina-em:v2";
 const UNIT_MS = { d: 86_400_000, h: 3_600_000, m: 60_000, s: 1_000 };
 
 function parseDuration(text) {
