@@ -1,4 +1,4 @@
-// Ferramenta de apoio (não faz parte da página publicada).
+// Ferramenta de apoio (não faz parte da página publicada nem do bundle do Vite).
 // Baixa o JSON do arquivo Figma, todas as imagens usadas como preenchimento
 // e exporta ícones/logos vetoriais em SVG. Tudo vai para a pasta .figma/ (ignorada pelo git).
 //
