@@ -100,24 +100,29 @@
 /* Botão COMPRAR: aparece ao passar o mouse ou focar o card (sempre visível no toque) */
 .product-card__buy {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  top: 188px;   /* pé da imagem: 8px de padding + 210px de área, menos os 30px do botão */
+  left: 8px;
+  width: 210px;
   height: 30px;
+  overflow: hidden;
   background: var(--color-black);
   color: var(--color-white);
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: -0.04em;
   text-transform: uppercase;
+  /* Escondido "dentro" da imagem: desliza para baixo e é recortado pela própria caixa.
+     O clip acompanha o deslocamento inverso, então o botão só aparece ao subir. */
   transform: translateY(100%);
-  transition: transform var(--transition-base), background var(--transition-fast);
+  clip-path: inset(0 0 100% 0);
+  transition: transform var(--transition-base), clip-path var(--transition-base), background var(--transition-fast);
 }
 
 .product-card:hover .product-card__buy,
 .product-card:focus-within .product-card__buy,
 .product-card__buy:focus-visible {
   transform: translateY(0);
+  clip-path: inset(0);
 }
 
 .product-card__buy:hover {
@@ -137,17 +142,27 @@
 @media (max-width: 1023px) {
   /* O desenho inteiro (círculo, sacola e "+") é o SVG oficial; o botão só o posiciona.
      Os estados de hover/adicionado não mudam nada, porque o hover "gruda" no toque. */
+  /* Botão no canto inferior direito do card, na linha do parcelamento, como no site oficial.
+     No HTML ele é filho do card (não da imagem), então "bottom: 8px" é o pé do card. */
   .product-card__buy,
   .product-card__buy:hover,
   .product-card__buy.is-added {
+    position: absolute;
+    top: auto;
     left: auto;
-    right: 6px;
-    bottom: 6px;
+    right: 8px;
+    bottom: 8px;
     width: 34px;    /* o botão oficial tem 30px; a área de toque fica em 34 */
     height: 34px;
+    overflow: visible;
     border-radius: 50%;
     background: transparent;
     transform: none;
+    clip-path: none;
+  }
+
+  .product-card__pricing {
+    padding-right: 40px;   /* o texto do parcelamento não passa por baixo do botão */
   }
 
   .product-card__buy-icon {
